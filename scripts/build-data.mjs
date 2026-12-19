@@ -38,6 +38,7 @@ for (const f of countries.features) {
       continente: p.CONTINENT,
       regione: p.SUBREGION,
       gioca: isPlayable ? 1 : 0,
+      iso2: isPlayable ? p.ISO_A2_EH.toLowerCase() : undefined,
       wikidata: p.WIKIDATAID,
     },
   });
@@ -60,6 +61,11 @@ const ms = (args) => execFileSync(path.join(root, 'node_modules/.bin/mapshaper')
 ms([tmpBig, '-simplify', 'interval=3000', 'keep-shapes', '-o', 'force', tmpBig]);
 ms(['-i', tmpBig, tmpSmall, 'combine-files', '-merge-layers', 'force', 'name=paesi',
     '-o', 'format=topojson', 'quantization=1000000', path.join(outDir, 'countries.topo.json')]);
+// Versione leggera per il globo del menu (ridisegnato a ogni rotazione)
+const tmpAll = path.join(root, 'sources', '_all.geojson');
+fs.writeFileSync(tmpAll, JSON.stringify({ type: 'FeatureCollection', features }));
+ms([tmpAll, '-simplify', 'interval=15000', 'keep-shapes', '-o', 'format=topojson', 'quantization=100000', path.join(outDir, 'globe.topo.json')]);
+fs.unlinkSync(tmpAll);
 fs.unlinkSync(tmpBig);
 fs.unlinkSync(tmpSmall);
 
@@ -92,7 +98,21 @@ for (const iso of [...playable].sort()) {
   if (o?.nota) entry.nota = o.nota;
   capitals[iso] = entry;
 }
-const meta = { fonte: 'Natural Earth (punto di vista Italia)', versione: versions.natural_earth, scaricato: versions.downloaded, generato: new Date().toISOString().slice(0, 10) };
+// Bandiere: SVG dal pacchetto flag-icons (MIT), solo per gli stati giocabili
+const flagSrc = path.join(root, 'node_modules/flag-icons/flags/4x3');
+const flagOut = path.join(root, 'public/flags');
+fs.rmSync(flagOut, { recursive: true, force: true });
+fs.mkdirSync(flagOut, { recursive: true });
+for (const f of features) {
+  const { iso2, gioca, id } = f.properties;
+  if (!gioca) continue;
+  const file = path.join(flagSrc, `${iso2}.svg`);
+  if (!iso2 || !fs.existsSync(file)) { report.errori.push(`${id}: bandiera mancante (${iso2})`); continue; }
+  fs.copyFileSync(file, path.join(flagOut, `${iso2}.svg`));
+}
+const flagVersion = JSON.parse(fs.readFileSync(path.join(root, 'node_modules/flag-icons/package.json'), 'utf8')).version;
+
+const meta = { fonte: 'Natural Earth (punto di vista Italia)', versione: versions.natural_earth, scaricato: versions.downloaded, generato: new Date().toISOString().slice(0, 10), bandiere: `flag-icons ${flagVersion} (MIT)` };
 fs.writeFileSync(path.join(outDir, 'capitals.json'), JSON.stringify({ meta, capitali: capitals }, null, 1));
 fs.writeFileSync(path.join(outDir, 'meta.json'), JSON.stringify(meta, null, 1));
 fs.writeFileSync(path.join(root, 'data', 'report-build.json'), JSON.stringify(report, null, 2));

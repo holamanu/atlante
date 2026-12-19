@@ -83,7 +83,7 @@ export class MapView {
     // Su schermi stretti il pannello copre metà schermo: il mondo va nello spazio sopra.
     const bottom = r.width < 700 ? this.inset.bottom : 0;
     this.projection.fitExtent([[8, 8 + this.inset.top], [r.width - 8, Math.max(this.inset.top + 120, r.height - 8 - bottom)]], { type: 'Sphere' } as any);
-    this.zoomer.translateExtent([[0, 0], [r.width, r.height]]).extent([[0, 0], [r.width, r.height]]);
+    this.zoomer.translateExtent([[-r.width * 0.5, -r.height * 0.5], [r.width * 1.5, r.height * 1.5]]).extent([[0, 0], [r.width, r.height]]);
     this.draw();
   }
 
@@ -204,12 +204,29 @@ export class MapView {
     this.applyTransform(t, animate);
   }
 
-  focusPoints(points: LonLat[], maxK = 6, animate = true) {
-    this.lastFocus = (a) => this.focusPoints(points, maxK, a);
+  /** Inquadra un riquadro [[ovest, sud], [est, nord]] in gradi. */
+  focusBox(box: [[number, number], [number, number]], maxK = 12) {
+    const [[w, so], [e, n]] = box;
+    const pts: LonLat[] = [];
+    for (let i = 0; i <= 8; i++) {
+      const lon = w + ((e - w) * i) / 8, lat = so + ((n - so) * i) / 8;
+      pts.push([lon, so], [lon, n], [w, lat], [e, lat]);
+    }
+    this.focusPoints(pts, maxK, true, 0.92);
+  }
+
+  /** Evidenzia un gruppo di stati e attenua gli altri. */
+  highlight(ids: Set<string> | null) {
+    this.svg.classed('has-region', !!ids);
+    for (const [id] of this.paths) this.mark(id, 'region', !!ids?.has(id));
+  }
+
+  focusPoints(points: LonLat[], maxK = 6, animate = true, fill = 0.6) {
+    this.lastFocus = (a) => this.focusPoints(points, maxK, a, fill);
     const xy = points.map((p) => this.projection(p) ?? [0, 0]);
     const xs = xy.map((p) => p[0]), ys = xy.map((p) => p[1]);
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-    const k = Math.max(1, Math.min(maxK, 0.6 / Math.max((x1 - x0 + 1) / this.width, (y1 - y0 + 1) / this.visibleHeight())));
+    const k = Math.max(1, Math.min(maxK, fill / Math.max((x1 - x0 + 1) / this.width, (y1 - y0 + 1) / this.visibleHeight())));
     const t = zoomIdentity.translate(...this.center()).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
     this.applyTransform(t, animate);
   }

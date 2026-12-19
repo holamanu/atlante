@@ -4,11 +4,12 @@ import { geoArea, geoCentroid } from 'd3-geo';
 
 export interface City { nome: string; lon: number; lat: number; wikidata?: string }
 export interface CapitalInfo { citta?: City[]; nome_mostrato?: string; nota?: string; escludi?: boolean }
-export interface CountryProps { id: string; nome: string; continente: string; regione: string; gioca: number; wikidata?: string }
+export interface CountryProps { id: string; nome: string; continente: string; regione: string; gioca: number; wikidata?: string; iso2?: string }
 export type CountryFeature = Feature<Geometry, CountryProps>;
 
 export interface Country {
   id: string;
+  iso2: string;
   nome: string;
   continente: string;
   regione: string;
@@ -18,7 +19,7 @@ export interface Country {
   capitale?: CapitalInfo;
 }
 
-export interface Meta { fonte: string; versione: string; scaricato: string; generato: string }
+export interface Meta { fonte: string; versione: string; scaricato: string; generato: string; bandiere?: string }
 
 export interface GameData {
   all: CountryFeature[];
@@ -64,6 +65,7 @@ export function buildData(topo: any, caps: any, meta: Meta): GameData {
     if (!f.properties.gioca) continue;
     const c: Country = {
       id: f.properties.id,
+      iso2: f.properties.iso2 ?? '',
       nome: f.properties.nome,
       continente: continenteIt(f.properties.continente),
       regione: regioneIt(f.properties.regione),
@@ -80,3 +82,6 @@ export function buildData(topo: any, caps: any, meta: Meta): GameData {
 
 export const capitalName = (c: Country) =>
   c.capitale?.nome_mostrato ?? c.capitale?.citta?.map((x) => x.nome).join(', ') ?? '';
+
+/** Nome principale della capitale (quello da indovinare). */
+export const capitalPrimary = (c: Country) => c.capitale?.nome_mostrato ?? c.capitale?.citta?.[0]?.nome ?? '';

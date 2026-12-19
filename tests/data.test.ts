@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
-import { buildData } from '../src/data';
+import { buildData, capitalPrimary } from '../src/data';
 import { kmToCountry } from '../src/geo';
-import { dailyQuestions, makeQuestions, pool, scoreCapital, scoreState } from '../src/game';
+import { dailyQuestions, letterTiles, makeQuestions, pool, scoreCapital, scoreState } from '../src/game';
 import { seeded } from '../src/rng';
 
 const read = (p: string) => JSON.parse(fs.readFileSync(new URL('../public/data/' + p, import.meta.url), 'utf8'));
@@ -69,6 +69,32 @@ describe('gioco', () => {
     const bol = data.byId.get('BOL')!;
     const a = scoreCapital({ mode: 'capitale', country: bol }, [-68.15, -16.5]); // La Paz
     expect(a.points).toBe(100);
+  });
+
+  it('capitali: nome sbagliato vale al massimo 50', () => {
+    const fra = data.byId.get('FRA')!;
+    const a = scoreCapital({ mode: 'capitale', country: fra }, [2.35, 48.86], false);
+    expect(a.points).toBe(50);
+    expect(a.correct).toBe(false);
+  });
+
+  it('capitali: le 4 opzioni sono capitali diverse e una è giusta', () => {
+    for (const q of makeQuestions(data, 'capitale', null, seeded(7))) {
+      const names = q.options!.map(capitalPrimary);
+      expect(new Set(names).size).toBe(4);
+      expect(q.options!.some((o) => o.id === q.country.id)).toBe(true);
+    }
+  });
+
+  it('lettere: le tessere sono una permutazione del nome senza spazi', () => {
+    const { slots, tiles } = letterTiles("Città del Capo", seeded(3));
+    expect(slots.filter((x) => x === null).length).toBe(tiles.length);
+    expect([...tiles].sort().join('')).toBe([..."CITTÀDELCAPO"].sort().join(''));
+    expect(slots[5]).toBe(' ');
+  });
+
+  it('ogni stato giocabile ha la sua bandiera', () => {
+    for (const c of data.playable) expect(fs.existsSync(new URL(`../public/flags/${c.iso2}.svg`, import.meta.url)), c.id).toBe(true);
   });
 
   it('capitali: gli stati esclusi non vengono chiesti', () => {
