@@ -78,7 +78,10 @@ for (const iso of [...playable].sort()) {
   const cands = byCountry[iso] ?? [];
   let chosen;
   if (o) {
-    chosen = o.risposte.map((n) => cands.find((c) => c.nome === n) ?? (report.errori.push(`${iso}: città "${n}" non trovata in Natural Earth`), null)).filter(Boolean);
+    const all = [...cands, ...places.features.filter((f) => f.properties.ADM0_A3 === iso).map((f) => ({ nome: f.properties.NAME_IT, lon: +f.properties.LONGITUDE.toFixed(4), lat: +f.properties.LATITUDE.toFixed(4), wikidata: f.properties.WIKIDATAID }))];
+    chosen = o.risposte.map((n) => all.find((c) => c.nome === n) ?? (report.errori.push(`${iso}: città "${n}" non trovata in Natural Earth`), null)).filter(Boolean);
+    // Città assenti da Natural Earth (per esempio capitali nuove): coordinate con fonte dichiarata
+    for (const x of o.citta_extra ?? []) chosen.push({ nome: x.nome, lon: x.lon, lat: x.lat, wikidata: x.wikidata });
   } else {
     const main = (places.features.filter((f) => f.properties.FEATURECLA === 'Admin-0 capital' && (neToIso[f.properties.ADM0_A3] ?? f.properties.ADM0_A3) === iso));
     if (main.length !== 1) { report.errori.push(`${iso}: ${main.length} capitali in Natural Earth e nessuna decisione in capitals-overrides.json`); continue; }

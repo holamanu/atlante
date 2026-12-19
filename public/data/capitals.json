@@ -119,12 +119,19 @@
   "BDI": {
    "citta": [
     {
+     "nome": "Gitega",
+     "lon": 29.8436,
+     "lat": -3.426,
+     "wikidata": "Q167551"
+    },
+    {
      "nome": "Bujumbura",
      "lon": 29.36,
      "lat": -3.3761,
      "wikidata": "Q3854"
     }
-   ]
+   ],
+   "nota": "Dal 2019 la capitale politica è Gitega; Bujumbura resta la capitale economica e la città più grande. Accettiamo entrambe."
   },
   "BEL": {
    "citta": [
@@ -145,7 +152,7 @@
      "wikidata": "Q3799"
     }
    ],
-   "nota": "Porto-Novo è la capitale ufficiale. Cotonou è la sede del governo."
+   "nota": "Porto-Novo è la capitale ufficiale. Cotonou è la sede del governo e la città più grande."
   },
   "BFA": {
    "citta": [
@@ -692,8 +699,15 @@
      "lon": 8.7833,
      "lat": 3.75,
      "wikidata": "Q3818"
+    },
+    {
+     "nome": "Ciudad de la Paz",
+     "lon": 10.8225,
+     "lat": 1.5889,
+     "wikidata": "Q1140136"
     }
-   ]
+   ],
+   "nota": "Con un decreto del gennaio 2026 la capitale passa da Malabo a Ciudad de la Paz, con un anno per trasferire gli uffici. Durante la transizione accettiamo entrambe."
   },
   "GRC": {
    "citta": [
@@ -1936,7 +1950,8 @@
      "lat": 15.3567,
      "wikidata": "Q2471"
     }
-   ]
+   ],
+   "nota": "Sana'a è la capitale per costituzione, ma è controllata dagli Huthi: il governo riconosciuto opera da Aden, indicata come capitale provvisoria."
   },
   "ZAF": {
    "citta": [
