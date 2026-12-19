@@ -209,9 +209,11 @@ function finish() {
       share ? h('button', { class: 'primary', onclick: async (e: Event) => {
         const btn = e.currentTarget as HTMLButtonElement;
         try {
-          if (navigator.share) await navigator.share({ text: share });
-          else { await navigator.clipboard.writeText(share); btn.textContent = 'Copiato!'; }
-        } catch { /* condivisione annullata */ }
+          await navigator.share({ text: share });
+        } catch (err) {
+          if ((err as Error)?.name === 'AbortError') return; // condivisione annullata
+          try { await navigator.clipboard.writeText(share); btn.textContent = 'Copiato!'; } catch { btn.textContent = 'Copia non riuscita'; }
+        }
       } }, 'Condividi') : h('button', { class: 'primary', onclick: () => startGame(session.kind) }, 'Gioca ancora'),
       h('button', { class: 'secondary', onclick: showHome }, 'Atlante')),
   );
