@@ -49,6 +49,20 @@ export class MapView {
     this.svg.call(this.zoomer).on('dblclick.zoom', null);
     this.svg.on('click', (ev: MouseEvent) => this.handleClick(ev));
 
+    // Safari (Mac con trackpad, iPhone): il pizzico arriva come "gesture" e, se non lo fermiamo,
+    // ingrandisce tutta la pagina invece della mappa: il pannello con "Avanti" finisce fuori schermo.
+    let lastScale = 1;
+    const node = this.svg.node()!;
+    node.addEventListener('gesturestart', (e: any) => { e.preventDefault(); lastScale = 1; });
+    node.addEventListener('gesturechange', (e: any) => {
+      e.preventDefault();
+      const r = node.getBoundingClientRect();
+      const at: [number, number] = [e.clientX - r.left, e.clientY - r.top];
+      this.zoomer.scaleBy(this.svg, e.scale / lastScale, at);
+      lastScale = e.scale;
+    });
+    node.addEventListener('gestureend', (e: any) => e.preventDefault());
+
     new ResizeObserver(() => this.layout()).observe(el);
     this.layout();
   }

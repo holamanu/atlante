@@ -787,6 +787,9 @@ function showStats(note?: string) {
 }
 
 // ---------- Avvio ----------
+// Niente zoom della pagina intera (pizzico sul pannello, Ctrl/⌘ + rotella): si ingrandisce solo la mappa.
+for (const ev of ['gesturestart', 'gesturechange']) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+document.addEventListener('wheel', (e) => { if (e.ctrlKey && !(e.target as Element)?.closest?.('svg.map, canvas.globe')) e.preventDefault(); }, { passive: false });
 (async () => {
   panel.className = 'sheet';
   setLang(lang, false);
