@@ -704,9 +704,16 @@ function showStats(note?: string) {
       showStats(T.stats.importFailed());
     }
   });
-  const exportBtn = h('button', { class: 'secondary', onclick: () => {
+  const exportBtn = h('button', { class: 'secondary', onclick: async () => {
+    const filename = `atlante-${todayKey()}.json`;
+    // Dentro il link Claude i download diretti sono bloccati: si passa dalla funzione della piattaforma
+    const dl = await (window as any).claude?.use?.('downloads').catch(() => null);
+    if (dl) {
+      try { await dl.save({ filename, data: exportFile(progress) }); } catch { /* annullato dall'utente */ }
+      return;
+    }
     const url = URL.createObjectURL(new Blob([exportFile(progress)], { type: 'application/json' }));
-    const a = h('a', { href: url, download: `atlante-${todayKey()}.json` });
+    const a = h('a', { href: url, download: filename });
     document.body.append(a);
     a.click();
     a.remove();
