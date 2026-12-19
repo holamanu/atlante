@@ -139,7 +139,11 @@ export function exportFile(p: Progress): string {
 export function importFile(text: string, current: Progress): Progress {
   const f = JSON.parse(text);
   if (f?.app !== 'atlante' || !f.progressi) throw new Error('not an Atlante file');
-  const inc = f.progressi as Partial<Progress>;
+  return mergeProgress(current, f.progressi as Partial<Progress>);
+}
+
+/** Unisce due salvataggi (per esempio questo browser e l'account) senza perdere nulla. */
+export function mergeProgress(current: Progress, inc: Partial<Progress>): Progress {
   const out: Progress = structuredClone(current);
   for (const [id, e] of Object.entries(inc.paesi ?? {})) {
     const c = (out.paesi[id] ??= { giuste: 0, tentativi: 0 });
