@@ -8,6 +8,7 @@ import {
 import { Globe } from './globe';
 import { ROUTE_COST, ROUTE_ROUNDS, borderOf, makeRoutes, scoreRoute, shortestPath, type Borders, type Route } from './borders';
 import { DUEL_ROUNDS, INDICATORS, makeDuels, winner, type Duel, type StatsFile } from './stats';
+import { PAST_MIN, didYouKnow, makePast, oldNameLabel, pastPool, setStoria, type PastQuestion, type StoriaFile } from './past';
 import { addGame, computeStats, exportFile, importFile, type Turno } from './history';
 import { accountConfigured, initAccount, schedulePush, signIn, signOut, signUp, type AccountState } from './account';
 import { icon } from './icons';
@@ -127,14 +128,15 @@ function showHome(refocus = true) {
       modeRow('stato', T.modeSub.stato()),
       modeRow('capitale', T.modeSub.capitale()),
       modeRow('confini', routesOk() ? T.modeSub.confini() : T.modeSub.confiniOff(), !routesOk()),
-      modeRow('chi', T.modeSub.chi())),
+      modeRow('chi', T.modeSub.chi()),
+      modeRow('storia', pastOk() ? T.modeSub.storia() : T.modeSub.storiaOff(), !pastOk())),
     h('button', { class: 'stats-entry', onclick: () => showStats() }, icon('trend'),
       h('span', {}, T.stats.title()), h('span', { class: 'n' }, account.email ?? (progress.partite.length ? T.stats.gamesCount(progress.partite.length) : (accountConfigured() ? T.account.title() : ''))), icon('chevron')),
     h('div', { class: 'foot' }, sourceLine(), langSwitch()),
   );
 }
 
-type Kind = Mode | 'confini' | 'chi';
+type Kind = Mode | 'confini' | 'chi' | 'storia';
 const kindLabel = (k: Kind) => T.mode[k]();
 
 /** Interruttore IT / EN nel menu. */
@@ -145,6 +147,7 @@ function langSwitch() {
   }, label);
   return h('div', { class: 'seg lang', role: 'radiogroup', 'aria-label': T.language() }, opt('it', 'IT'), opt('en', 'EN'));
 }
+const pastOk = () => pastPool(data, continente).length >= PAST_MIN;
 const routesOk = () => makeRoutes(data, borders, continente).length >= ROUTE_ROUNDS;
 
 function modeRow(mode: Kind, sub: string, disabled = false) {
@@ -161,19 +164,20 @@ function modeRow(mode: Kind, sub: string, disabled = false) {
 interface Result { country: Country; label: string; points: number }
 interface Session {
   kind: Kind | 'giornaliera'; n: number; i: number; results: Result[]; turni: Turno[];
-  questions: Question[]; answers: Answer[]; routes: Route[]; duels: Duel[];
+  questions: Question[]; answers: Answer[]; routes: Route[]; duels: Duel[]; past: PastQuestion[];
 }
 let session: Session;
 
 function startGame(kind: Kind | 'giornaliera') {
-  const base = { kind, i: 0, results: [], turni: [], questions: [], answers: [], routes: [], duels: [] };
+  const base = { kind, i: 0, results: [], turni: [], questions: [], answers: [], routes: [], duels: [], past: [] };
   if (kind === 'confini') session = { ...base, routes: makeRoutes(data, borders, continente), n: ROUTE_ROUNDS };
   else if (kind === 'chi') session = { ...base, duels: makeDuels(data, stats, continente), n: DUEL_ROUNDS };
+  else if (kind === 'storia') { const past = makePast(data, continente); session = { ...base, past, n: past.length }; }
   else {
     const questions = kind === 'giornaliera' ? dailyQuestions(data) : makeQuestions(data, kind, continente);
     session = { ...base, questions, n: questions.length };
   }
-  session.n = Math.min(session.n, session.routes.length || session.duels.length || session.questions.length);
+  session.n = Math.min(session.n, session.routes.length || session.duels.length || session.past.length || session.questions.length);
   setView('game');
   next();
 }
@@ -181,6 +185,7 @@ function startGame(kind: Kind | 'giornaliera') {
 function next() {
   if (session.kind === 'confini') askRoute(session.routes[session.i]);
   else if (session.kind === 'chi') askDuel(session.duels[session.i]);
+  else if (session.kind === 'storia') askPast(session.past[session.i]);
   else ask();
 }
 
@@ -224,30 +229,11 @@ function ask() {
   panel.className = 'sheet prompt';
   if (q.mode === 'stato') {
     frameGame();
-    let penalita = 0;
-    const value = h('p', { class: 'hint' }, T.tapCountry());
-    const used = () => (value.textContent = T.worthUpTo(100 - penalita));
-    const zona = helpBtn(T.helpZone(), HELP.zona, () => {
-      const ids = data.playable.filter((c) => c.regione === q.country.regione);
-      map.highlight(new Set(ids.map((c) => c.id)));
-      map.focusPoints(ids.map((c) => c.centroid), 10, true, 0.7);
-      value.before(h('p', { class: 'clue' }, T.itIsIn(), h('strong', {}, q.country.regione)));
-      penalita += HELP.zona;
-      used();
-    });
-    const cand = helpBtn(T.helpCandidates(), HELP.candidati, () => {
-      const cs = candidates(data, q.country);
-      map.highlight(new Set(cs.map((c) => c.id)));
-      map.focusPoints(cs.map((c) => c.centroid), 10, true, 0.6);
-      zona.disabled = true;
-      penalita += HELP.candidati;
-      used();
-    });
+    const helps = mapHelps(q.country);
     panel.replaceChildren(
       h('div', { class: 'ask-row' }, flag(q.country, 'flag big'), h('p', { class: 'ask' }, T.find(), h('strong', {}, q.country.nome))),
-      value,
-      h('div', { class: 'helps' }, zona, cand));
-    map.setTapHandler((p, c) => answer(scoreState(q, c, p, penalita)));
+      helps.value, helps.row);
+    map.setTapHandler((p, c) => answer(scoreState(q, c, p, helps.penalita())));
   } else if (q.mode === 'capitale') {
     map.highlight(null);
     map.mark(q.country.id, 'target');
@@ -255,6 +241,74 @@ function ask() {
     map.setTapHandler(null);
     askCapitalName(q);
   }
+}
+
+/** Aiuti per i giochi in cui si tocca uno stato: zona e 4 candidati. */
+function mapHelps(target: Country) {
+  let penalita = 0;
+  const value = h('p', { class: 'hint' }, T.tapCountry());
+  const used = () => (value.textContent = T.worthUpTo(100 - penalita));
+  const zona = helpBtn(T.helpZone(), HELP.zona, () => {
+    const ids = data.playable.filter((c) => c.regione === target.regione);
+    map.highlight(new Set(ids.map((c) => c.id)));
+    map.focusPoints(ids.map((c) => c.centroid), 10, true, 0.7);
+    value.before(h('p', { class: 'clue' }, T.itIsIn(), h('strong', {}, target.regione)));
+    penalita += HELP.zona;
+    used();
+  });
+  const cand = helpBtn(T.helpCandidates(), HELP.candidati, () => {
+    const cs = candidates(data, target);
+    map.highlight(new Set(cs.map((c) => c.id)));
+    map.focusPoints(cs.map((c) => c.centroid), 10, true, 0.6);
+    zona.disabled = true;
+    penalita += HELP.candidati;
+    used();
+  });
+  return { value, row: h('div', { class: 'helps' }, zona, cand), penalita: () => penalita };
+}
+
+/** Riga "Lo sapevi?" con una chicca storica verificata. */
+function dykLine(iso: string, skipOldName = false) {
+  const f = didYouKnow(iso, skipOldName);
+  return f ? h('p', { class: 'dyk' }, h('strong', {}, T.didYouKnow()), f) : null;
+}
+
+// ---------- Com'era il mondo ----------
+function askPast(q: PastQuestion) {
+  map.clearMarks();
+  updateHud();
+  panel.className = 'sheet prompt';
+  frameGame();
+  const helps = mapHelps(q.country);
+  panel.replaceChildren(
+    h('p', { class: 'ask past-q' }, T.past.ask(), '…', h('strong', { class: 'old-name' }, oldNameLabel(q.name)), h('span', { class: 'until' }, T.past.until(q.name.fino))),
+    helps.value, helps.row);
+  map.setTapHandler((p, c) => pastAnswer(q, scoreState({ mode: 'stato', country: q.country }, c, p, helps.penalita())));
+}
+
+function pastAnswer(q: PastQuestion, a: Answer) {
+  map.setTapHandler(null);
+  const c = q.country;
+  session.results.push({ country: c, label: `${oldNameLabel(q.name)} → ${c.nome}`, points: a.points });
+  session.turni.push({
+    m: 'storia', id: c.id, p: a.points, ok: a.correct,
+    tocco: a.tapped && a.tapped.id !== c.id ? a.tapped.id : undefined,
+    km: a.km != null && Number.isFinite(a.km) ? Math.round(a.km) : undefined,
+  });
+  persist();
+  vibrate(a.correct ? 15 : [30, 40, 30]);
+  map.mark(c.id, 'right');
+  if (a.tapped && a.tapped.id !== c.id) map.mark(a.tapped.id, 'wrong');
+  if (!a.correct && a.tapPoint) map.pin(a.tapPoint, 'tap');
+  map.focus(a.tapped && !a.correct ? [c.feature, a.tapped.feature] : [c.feature], 6);
+  updateHud();
+  const headline = a.correct ? T.exact() : a.tapped ? T.thatIs(a.tapped.nome) : T.offTarget();
+  showCard(h('div', { class: 'card' },
+    h('div', { class: `result ${cls(a)}` }, h('span', {}, headline), h('span', { class: 'pts' }, `+${a.points}`)),
+    !a.correct && a.km != null ? h('p', { class: 'fact' }, T.kmFromBorder(formatKm(a.km))) : null,
+    h('div', { class: 'country-line' }, flag(c), h('p', {}, h('strong', {}, c.nome), h('br'), T.past.was(oldNameLabel(q.name), q.name.fino))),
+    dykLine(c.id, true),
+    nextButton()));
 }
 
 /** Pulsante d'aiuto: si usa una volta, toglie punti. */
@@ -412,6 +466,7 @@ function answer(a: Answer) {
     facts.length ? h('p', { class: 'fact' }, ...facts) : null,
     h('div', { class: 'country-line' }, flag(c), h('p', {}, h('strong', {}, c.nome), h('br'), `${c.regione} · ${capLine}`)),
     c.capitale?.nota && (q.mode === 'capitale' || c.capitale.escludi) ? h('p', { class: 'note' }, capitalNote(c)!) : null,
+    dykLine(c.id),
     nextButton(),
   );
   showCard(card);
@@ -718,7 +773,7 @@ function showStats(note?: string) {
       st.andamento.length > 1 && section(T.stats.trend(), trend(), trendInfo),
       section(T.stats.byGame(), h('table', { class: 'by-game' },
         h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', {}, T.stats.games()), h('th', {}, T.stats.avg()), h('th', {}, T.stats.best()))),
-        h('tbody', {}, ...(['stato', 'capitale', 'confini', 'chi', 'giornaliera'] as const).filter((g) => pg[g]).map((g) =>
+        h('tbody', {}, ...(['stato', 'capitale', 'confini', 'chi', 'storia', 'giornaliera'] as const).filter((g) => pg[g]).map((g) =>
           h('tr', {}, h('th', {}, gameLabel(g)), h('td', {}, String(pg[g]!.partite)), h('td', {}, percent(pg[g]!.media)), h('td', {}, percent(pg[g]!.migliore))))))),
       st.sbagliStati.length > 0 && section(T.stats.missCountries(), missList(st.sbagliStati)),
       st.confusioni.length > 0 && section(T.stats.confusions(), h('ul', { class: 'conf' },
@@ -794,12 +849,15 @@ document.addEventListener('wheel', (e) => { if (e.ctrlKey && !(e.target as Eleme
   setLang(lang, false);
   panel.textContent = T.loading();
   globe = new Globe(document.getElementById('globe')!);
-  [data, borders, stats] = await Promise.all([
+  let storia: StoriaFile | null;
+  [data, borders, stats, storia] = await Promise.all([
     loadData(),
     fetch('./data/borders.json').then((r) => r.json()),
     fetch('./data/stats.json').then((r) => r.json()),
+    fetch('./data/storia.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     globe.load('./data/globe.topo.json'),
   ]);
+  setStoria(storia);
   readPalette();
   globe.fill = globeFill;
   map = new MapView(document.getElementById('map')!, data);

@@ -1,0 +1,604 @@
+{
+ "_fonti": {
+  "onu": "Nazioni Unite, https://www.un.org/en/about-us/member-states (letto il 2026-12-19; SHA-256 della tabella nome/data 2f4735269b7a95fc06eddf13d6dd1454128104df06796d986b899d4f25545369). Wikidata (P463/P580) aveva date sbagliate per 16 stati, quindi qui vale la lista ONU.",
+  "nomi": "Wikidata: P576 (fine) delle entità storiche o P1448 con P582 sullo stato di oggi. Honduras britannico: rinominato Belize nel 1973 (Wikidata dà il 1981, fine della colonia). Persia: il governo chiese di usare Iran dal 1935.",
+  "capitali": "Wikidata: P36 con P580/P582 sullo stato. Esclusi i casi ambigui (sede del governo diversa dalla capitale, date discordanti)."
+ },
+ "onu": {
+  "AFG": "1946-11-19",
+  "AGO": "1976-12-01",
+  "ALB": "1955-12-14",
+  "AND": "1993-07-28",
+  "ARE": "1971-12-09",
+  "ARG": "1945-10-24",
+  "ARM": "1992-03-02",
+  "ATG": "1981-11-11",
+  "AUS": "1945-11-01",
+  "AUT": "1955-12-14",
+  "AZE": "1992-03-02",
+  "BDI": "1962-09-18",
+  "BEL": "1945-12-27",
+  "BEN": "1960-09-20",
+  "BFA": "1960-09-20",
+  "BGD": "1974-09-17",
+  "BGR": "1955-12-14",
+  "BHR": "1971-09-21",
+  "BHS": "1973-09-18",
+  "BIH": "1992-05-22",
+  "BLR": "1945-10-24",
+  "BLZ": "1981-09-25",
+  "BOL": "1945-11-14",
+  "BRA": "1945-10-24",
+  "BRB": "1966-12-09",
+  "BRN": "1984-09-21",
+  "BTN": "1971-09-21",
+  "BWA": "1966-10-17",
+  "CAF": "1960-09-20",
+  "CAN": "1945-11-09",
+  "CHE": "2002-09-10",
+  "CHL": "1945-10-24",
+  "CHN": "1945-10-24",
+  "CIV": "1960-09-20",
+  "CMR": "1960-09-20",
+  "COD": "1960-09-20",
+  "COG": "1960-09-20",
+  "COL": "1945-11-05",
+  "COM": "1975-11-12",
+  "CPV": "1975-09-16",
+  "CRI": "1945-11-02",
+  "CUB": "1945-10-24",
+  "CYP": "1960-09-20",
+  "CZE": "1993-01-19",
+  "DEU": "1973-09-18",
+  "DJI": "1977-09-20",
+  "DMA": "1978-12-18",
+  "DNK": "1945-10-24",
+  "DOM": "1945-10-24",
+  "DZA": "1962-10-08",
+  "ECU": "1945-12-21",
+  "EGY": "1945-10-24",
+  "ERI": "1993-05-28",
+  "ESP": "1955-12-14",
+  "EST": "1991-09-17",
+  "ETH": "1945-11-13",
+  "FIN": "1955-12-14",
+  "FJI": "1970-10-13",
+  "FRA": "1945-10-24",
+  "FSM": "1991-09-17",
+  "GAB": "1960-09-20",
+  "GBR": "1945-10-24",
+  "GEO": "1992-07-31",
+  "GHA": "1957-03-08",
+  "GIN": "1958-12-12",
+  "GMB": "1965-09-21",
+  "GNB": "1974-09-17",
+  "GNQ": "1968-11-12",
+  "GRC": "1945-10-25",
+  "GRD": "1974-09-17",
+  "GTM": "1945-11-21",
+  "GUY": "1966-09-20",
+  "HND": "1945-12-17",
+  "HRV": "1992-05-22",
+  "HTI": "1945-10-24",
+  "HUN": "1955-12-14",
+  "IDN": "1950-09-28",
+  "IND": "1945-10-30",
+  "IRL": "1955-12-14",
+  "IRN": "1945-10-24",
+  "IRQ": "1945-12-21",
+  "ISL": "1946-11-19",
+  "ISR": "1949-05-11",
+  "ITA": "1955-12-14",
+  "JAM": "1962-09-18",
+  "JOR": "1955-12-14",
+  "JPN": "1956-12-18",
+  "KAZ": "1992-03-02",
+  "KEN": "1963-12-16",
+  "KGZ": "1992-03-02",
+  "KHM": "1955-12-14",
+  "KIR": "1999-09-14",
+  "KNA": "1983-09-23",
+  "KOR": "1991-09-17",
+  "KWT": "1963-05-14",
+  "LAO": "1955-12-14",
+  "LBN": "1945-10-24",
+  "LBR": "1945-11-02",
+  "LBY": "1955-12-14",
+  "LCA": "1979-09-18",
+  "LIE": "1990-09-18",
+  "LKA": "1955-12-14",
+  "LSO": "1966-10-17",
+  "LTU": "1991-09-17",
+  "LUX": "1945-10-24",
+  "LVA": "1991-09-17",
+  "MAR": "1956-11-12",
+  "MCO": "1993-05-28",
+  "MDA": "1992-03-02",
+  "MDG": "1960-09-20",
+  "MDV": "1965-09-21",
+  "MEX": "1945-11-07",
+  "MHL": "1991-09-17",
+  "MKD": "1993-04-08",
+  "MLI": "1960-09-28",
+  "MLT": "1964-12-01",
+  "MMR": "1948-04-19",
+  "MNE": "2006-06-28",
+  "MNG": "1961-10-27",
+  "MOZ": "1975-09-16",
+  "MRT": "1961-10-27",
+  "MUS": "1968-04-24",
+  "MWI": "1964-12-01",
+  "MYS": "1957-09-17",
+  "NAM": "1990-04-23",
+  "NER": "1960-09-20",
+  "NGA": "1960-10-07",
+  "NIC": "1945-10-24",
+  "NLD": "1945-12-10",
+  "NOR": "1945-11-27",
+  "NPL": "1955-12-14",
+  "NRU": "1999-09-14",
+  "NZL": "1945-10-24",
+  "OMN": "1971-10-07",
+  "PAK": "1947-09-30",
+  "PAN": "1945-11-13",
+  "PER": "1945-10-31",
+  "PHL": "1945-10-24",
+  "PLW": "1994-12-15",
+  "PNG": "1975-10-10",
+  "POL": "1945-10-24",
+  "PRK": "1991-09-17",
+  "PRT": "1955-12-14",
+  "PRY": "1945-10-24",
+  "QAT": "1971-09-21",
+  "ROU": "1955-12-14",
+  "RUS": "1945-10-24",
+  "RWA": "1962-09-18",
+  "SAU": "1945-10-24",
+  "SDN": "1956-11-12",
+  "SEN": "1960-09-28",
+  "SGP": "1965-09-21",
+  "SLB": "1978-09-19",
+  "SLE": "1961-09-27",
+  "SLV": "1945-10-24",
+  "SMR": "1992-03-02",
+  "SOM": "1960-09-20",
+  "SRB": "2000-11-01",
+  "SSD": "2011-07-14",
+  "STP": "1975-09-16",
+  "SUR": "1975-12-04",
+  "SVK": "1993-01-19",
+  "SVN": "1992-05-22",
+  "SWE": "1946-11-19",
+  "SWZ": "1968-09-24",
+  "SYC": "1976-09-21",
+  "SYR": "1945-10-24",
+  "TCD": "1960-09-20",
+  "TGO": "1960-09-20",
+  "THA": "1946-12-15",
+  "TJK": "1992-03-02",
+  "TKM": "1992-03-02",
+  "TLS": "2002-09-27",
+  "TON": "1999-09-14",
+  "TTO": "1962-09-18",
+  "TUN": "1956-11-12",
+  "TUR": "1945-10-24",
+  "TUV": "2000-09-05",
+  "TZA": "1961-12-14",
+  "UGA": "1962-10-25",
+  "UKR": "1945-10-24",
+  "URY": "1945-12-18",
+  "USA": "1945-10-24",
+  "UZB": "1992-03-02",
+  "VCT": "1980-09-16",
+  "VEN": "1945-11-15",
+  "VNM": "1977-09-20",
+  "VUT": "1981-09-15",
+  "WSM": "1976-12-15",
+  "YEM": "1947-09-30",
+  "ZAF": "1945-11-07",
+  "ZMB": "1964-12-01",
+  "ZWE": "1980-08-25"
+ },
+ "onu_note": {
+  "CHN": {
+   "it": "Il seggio della Cina all'ONU è passato alla Repubblica Popolare nel 1971.",
+   "en": "China's UN seat passed to the People's Republic in 1971."
+  },
+  "RUS": {
+   "it": "Dal 1991 occupa il seggio ONU dell'Unione Sovietica, membro fondatore nel 1945.",
+   "en": "Since 1991 it has held the UN seat of the Soviet Union, a founding member in 1945."
+  },
+  "DEU": {
+   "it": "Le due Germanie entrarono all'ONU nel 1973 e sono unite dal 1990.",
+   "en": "The two German states joined the UN in 1973 and have been united since 1990."
+  }
+ },
+ "nomi": [
+  {
+   "iso": "LKA",
+   "it": "Ceylon",
+   "en": "Ceylon",
+   "fino": 1972,
+   "wikidata": "Q2670092"
+  },
+  {
+   "iso": "MMR",
+   "it": "Birmania",
+   "en": "Burma",
+   "fino": 1989,
+   "wikidata": "Q836"
+  },
+  {
+   "iso": "COD",
+   "it": "Zaire",
+   "en": "Zaire",
+   "fino": 1997,
+   "wikidata": "Q6500954"
+  },
+  {
+   "iso": "BFA",
+   "it": "Alto Volta",
+   "en": "Upper Volta",
+   "fino": 1984,
+   "wikidata": "Q797422"
+  },
+  {
+   "iso": "BEN",
+   "it": "Dahomey",
+   "en": "Dahomey",
+   "fino": 1975,
+   "wikidata": "Q798431"
+  },
+  {
+   "iso": "THA",
+   "it": "Siam",
+   "en": "Siam",
+   "fino": 1939,
+   "wikidata": "Q1081620"
+  },
+  {
+   "iso": "IRN",
+   "it": "Persia",
+   "en": "Persia",
+   "fino": 1935,
+   "wikidata": "Q53796820"
+  },
+  {
+   "iso": "ZWE",
+   "it": "Rhodesia",
+   "en": "Rhodesia",
+   "fino": 1980,
+   "wikidata": "Q954"
+  },
+  {
+   "iso": "ZMB",
+   "it": "Rhodesia Settentrionale",
+   "en": "Northern Rhodesia",
+   "fino": 1964,
+   "wikidata": "Q953903"
+  },
+  {
+   "iso": "MWI",
+   "it": "Nyasaland",
+   "en": "Nyasaland",
+   "fino": 1964,
+   "wikidata": "Q1649306"
+  },
+  {
+   "iso": "BWA",
+   "it": "Bechuanaland",
+   "en": "Bechuanaland",
+   "fino": 1966,
+   "wikidata": "Q747314"
+  },
+  {
+   "iso": "LSO",
+   "it": "Basutoland",
+   "en": "Basutoland",
+   "fino": 1966,
+   "wikidata": "Q2340665"
+  },
+  {
+   "iso": "GHA",
+   "it": "Costa d'Oro",
+   "en": "Gold Coast",
+   "fino": 1957,
+   "wikidata": "Q503623"
+  },
+  {
+   "iso": "TZA",
+   "it": "Tanganica",
+   "en": "Tanganyika",
+   "fino": 1964,
+   "wikidata": "Q431731"
+  },
+  {
+   "iso": "VUT",
+   "it": "Nuove Ebridi",
+   "en": "New Hebrides",
+   "fino": 1980,
+   "wikidata": "Q752431"
+  },
+  {
+   "iso": "NAM",
+   "it": "Africa del Sud-Ovest",
+   "en": "South West Africa",
+   "fino": 1990,
+   "wikidata": "Q953068"
+  },
+  {
+   "iso": "ARE",
+   "it": "Stati della Tregua",
+   "en": "Trucial States",
+   "fino": 1971,
+   "wikidata": "Q1852345"
+  },
+  {
+   "iso": "DJI",
+   "it": "Somalia francese",
+   "en": "French Somaliland",
+   "fino": 1967,
+   "wikidata": "Q333126"
+  },
+  {
+   "iso": "IDN",
+   "it": "Indie orientali olandesi",
+   "en": "Dutch East Indies",
+   "fino": 1949,
+   "wikidata": "Q188161"
+  },
+  {
+   "iso": "GNB",
+   "it": "Guinea portoghese",
+   "en": "Portuguese Guinea",
+   "fino": 1974,
+   "wikidata": "Q2002279"
+  },
+  {
+   "iso": "GNQ",
+   "it": "Guinea spagnola",
+   "en": "Spanish Guinea",
+   "fino": 1968,
+   "wikidata": "Q1232509"
+  },
+  {
+   "iso": "GUY",
+   "it": "Guyana britannica",
+   "en": "British Guiana",
+   "fino": 1966,
+   "wikidata": "Q918126"
+  },
+  {
+   "iso": "BLZ",
+   "it": "Honduras britannico",
+   "en": "British Honduras",
+   "fino": 1973,
+   "wikidata": "Q1643555"
+  },
+  {
+   "iso": "CAF",
+   "it": "Ubangi-Sciari",
+   "en": "Ubangi-Shari",
+   "fino": 1958,
+   "wikidata": "Q1421888"
+  },
+  {
+   "iso": "MDG",
+   "it": "Repubblica Malgascia",
+   "en": "Malagasy Republic",
+   "fino": 1975,
+   "wikidata": "Q6740997"
+  },
+  {
+   "iso": "OMN",
+   "it": "Mascate e Oman",
+   "en": "Muscat and Oman",
+   "fino": 1970,
+   "wikidata": "Q157734"
+  },
+  {
+   "iso": "BGD",
+   "it": "Pakistan orientale",
+   "en": "East Pakistan",
+   "fino": 1971,
+   "wikidata": "Q842931"
+  },
+  {
+   "iso": "KHM",
+   "it": "Kampuchea Democratica",
+   "en": "Democratic Kampuchea",
+   "fino": 1979,
+   "wikidata": "Q330988"
+  },
+  {
+   "iso": "JOR",
+   "it": "Transgiordania",
+   "en": "Transjordan",
+   "fino": 1946,
+   "wikidata": "Q1121819"
+  },
+  {
+   "iso": "WSM",
+   "it": "Samoa Occidentali",
+   "en": "Western Samoa",
+   "fino": 1997,
+   "wikidata": "Q683"
+  },
+  {
+   "iso": "SWZ",
+   "it": "Swaziland",
+   "en": "Swaziland",
+   "fino": 2018,
+   "wikidata": "Q1050"
+  },
+  {
+   "iso": "MKD",
+   "it": "Repubblica di Macedonia",
+   "en": "Republic of Macedonia",
+   "fino": 2019,
+   "wikidata": "Q221"
+  }
+ ],
+ "capitali": [
+  {
+   "iso": "AUS",
+   "it": "Melbourne",
+   "en": "Melbourne",
+   "dal": 1901,
+   "al": 1927,
+   "wikidata": "Q3141"
+  },
+  {
+   "iso": "BRA",
+   "it": "Rio de Janeiro",
+   "en": "Rio de Janeiro",
+   "dal": null,
+   "al": 1960,
+   "wikidata": "Q8678"
+  },
+  {
+   "iso": "CIV",
+   "it": "Abidjan",
+   "en": "Abidjan",
+   "dal": 1933,
+   "al": 1983,
+   "wikidata": "Q1515"
+  },
+  {
+   "iso": "DEU",
+   "it": "Bonn",
+   "en": "Bonn",
+   "dal": 1949,
+   "al": 1990,
+   "wikidata": "Q586",
+   "testo": {
+    "it": "Bonn fu la capitale della Germania Ovest (1949–1990).",
+    "en": "Bonn was the capital of West Germany (1949–1990)."
+   }
+  },
+  {
+   "iso": "ITA",
+   "it": "Torino",
+   "en": "Turin",
+   "dal": 1861,
+   "al": 1865,
+   "wikidata": "Q495"
+  },
+  {
+   "iso": "ITA",
+   "it": "Firenze",
+   "en": "Florence",
+   "dal": 1865,
+   "al": 1871,
+   "wikidata": "Q2044"
+  },
+  {
+   "iso": "KAZ",
+   "it": "Almaty",
+   "en": "Almaty",
+   "dal": 1991,
+   "al": 1997,
+   "wikidata": "Q35493"
+  },
+  {
+   "iso": "MMR",
+   "it": "Yangon",
+   "en": "Yangon",
+   "dal": 1948,
+   "al": 2005,
+   "wikidata": "Q37995"
+  },
+  {
+   "iso": "MWI",
+   "it": "Zomba",
+   "en": "Zomba",
+   "dal": null,
+   "al": 1975,
+   "wikidata": "Q219117"
+  },
+  {
+   "iso": "NGA",
+   "it": "Lagos",
+   "en": "Lagos",
+   "dal": 1914,
+   "al": 1991,
+   "wikidata": "Q8673"
+  },
+  {
+   "iso": "NZL",
+   "it": "Auckland",
+   "en": "Auckland",
+   "dal": 1841,
+   "al": 1865,
+   "wikidata": "Q37100"
+  },
+  {
+   "iso": "RUS",
+   "it": "San Pietroburgo",
+   "en": "Saint Petersburg",
+   "dal": null,
+   "al": 1918,
+   "wikidata": "Q656"
+  },
+  {
+   "iso": "USA",
+   "it": "New York",
+   "en": "New York",
+   "dal": 1785,
+   "al": 1790,
+   "wikidata": "Q60"
+  },
+  {
+   "iso": "USA",
+   "it": "Filadelfia",
+   "en": "Philadelphia",
+   "dal": 1790,
+   "al": 1800,
+   "wikidata": "Q1345"
+  },
+  {
+   "iso": "LTU",
+   "it": "Kaunas",
+   "en": "Kaunas",
+   "dal": 1920,
+   "al": 1939,
+   "wikidata": "Q4115712",
+   "testo": {
+    "it": "Tra il 1920 e il 1939 la capitale provvisoria fu Kaunas.",
+    "en": "From 1920 to 1939 the provisional capital was Kaunas."
+   }
+  },
+  {
+   "iso": "FSM",
+   "it": "Kolonia",
+   "en": "Kolonia",
+   "dal": 1979,
+   "al": 1989,
+   "wikidata": "Q514165"
+  },
+  {
+   "iso": "PLW",
+   "it": "Koror",
+   "en": "Koror",
+   "dal": null,
+   "al": 2006,
+   "wikidata": "Q527748"
+  },
+  {
+   "iso": "FIN",
+   "it": "Turku",
+   "en": "Turku",
+   "dal": 1809,
+   "al": 1812,
+   "wikidata": "Q38511"
+  },
+  {
+   "iso": "IDN",
+   "it": "Yogyakarta",
+   "en": "Yogyakarta",
+   "dal": 1946,
+   "al": 1948,
+   "wikidata": "Q7568"
+  }
+ ]
+}

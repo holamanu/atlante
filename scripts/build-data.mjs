@@ -160,6 +160,20 @@ fs.writeFileSync(path.join(outDir, 'stats.json'), JSON.stringify({
   fonte: 'Banca Mondiale, World Development Indicators', licenza: 'CC BY 4.0', aggiornato: wbUpdated, valori: statValues,
 }));
 
+// Chicche storiche (data/storia.json): ingresso ONU, nomi e capitali di un tempo
+const storia = JSON.parse(fs.readFileSync(path.join(root, 'data/storia.json'), 'utf8'));
+for (const iso of Object.keys(storia.onu)) if (!playable.has(iso)) report.errori.push(`storia.json: ONU ${iso} non è uno stato giocabile`);
+for (const [k, list] of [['nomi', storia.nomi], ['capitali', storia.capitali]]) {
+  for (const x of list) {
+    if (!playable.has(x.iso)) report.errori.push(`storia.json: ${k} ${x.iso} non è uno stato giocabile`);
+    if (!x.it || !x.en || !/^Q\d+$/.test(x.wikidata ?? '')) report.errori.push(`storia.json: ${k} ${x.iso} senza nome IT/EN o Wikidata`);
+    if (k === 'nomi' && !Number.isInteger(x.fino)) report.errori.push(`storia.json: nome ${x.it} senza anno`);
+    if (k === 'capitali' && !Number.isInteger(x.al)) report.errori.push(`storia.json: capitale ${x.it} senza anno di fine`);
+  }
+}
+const { _fonti, ...storiaOut } = storia;
+fs.writeFileSync(path.join(outDir, 'storia.json'), JSON.stringify(storiaOut));
+
 const meta = { fonte: 'Natural Earth (punto di vista Italia)', versione: versions.natural_earth, scaricato: versions.downloaded, generato: new Date().toISOString().slice(0, 10), bandiere: `flag-icons ${flagVersion} (MIT)` };
 fs.writeFileSync(path.join(outDir, 'capitals.json'), JSON.stringify({ meta, capitali: capitals }, null, 1));
 fs.writeFileSync(path.join(outDir, 'meta.json'), JSON.stringify(meta, null, 1));

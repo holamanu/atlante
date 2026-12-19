@@ -2,11 +2,11 @@
 // e si può esportare o importare come file JSON.
 import type { Progress } from './progress';
 
-export type Gioco = 'stato' | 'capitale' | 'confini' | 'chi' | 'giornaliera';
+export type Gioco = 'stato' | 'capitale' | 'confini' | 'chi' | 'storia' | 'giornaliera';
 
 /** Un turno di una partita. I campi dipendono dal gioco. */
 export interface Turno {
-  m: 'stato' | 'capitale' | 'confini' | 'chi';
+  m: 'stato' | 'capitale' | 'confini' | 'chi' | 'storia';
   id: string;        // stato chiesto (confini: partenza; chi: stato vincente)
   p: number;         // punti 0..100
   ok: boolean;

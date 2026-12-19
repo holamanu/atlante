@@ -36,6 +36,7 @@ export const T = {
     capitale: () => L('Capitali', 'Capitals'),
     confini: () => L('Di confine in confine', 'Border to border'),
     chi: () => L('Chi ne ha di più?', 'Who has more?'),
+    storia: () => L("Com'era il mondo", 'The world as it was'),
   },
   modeSub: {
     stato: () => L('Tocca lo stato giusto sulla mappa', 'Tap the right country on the map'),
@@ -43,7 +44,15 @@ export const T = {
     confini: () => L("Da uno stato all'altro passando solo per i confini", 'From one country to another, crossing only land borders'),
     confiniOff: () => L("Qui sono quasi tutte isole: scegli un'altra zona", 'Almost all islands here: pick another region'),
     chi: () => L('Due stati, un dato vero: chi ne ha di più?', 'Two countries, one real figure: who has more?'),
+    storia: () => L('Un nome di un tempo: trova lo stato di oggi', 'A name from the past: find the country today'),
+    storiaOff: () => L('Pochi nomi storici qui: scegli un\'altra zona', 'Few historical names here: pick another region'),
   },
+  past: {
+    ask: () => L('Oggi dove si trova', 'Where is it today'),
+    until: (y: number) => L(`nome usato fino al ${y}`, `name used until ${y}`),
+    was: (old: string, y: number) => L(`Si chiamava ${old} fino al ${y}.`, `It was called ${old} until ${y}.`),
+  },
+  didYouKnow: () => L('Lo sapevi?', 'Did you know?'),
   source: (fonte: string, ver: string, flags: string) => L(
     `Dati: ${fonte} ${ver}, verificati con Wikidata. Bandiere: ${flags}.`,
     `Data: ${fonte.replace('punto di vista Italia', 'Italian point of view')} ${ver}, checked against Wikidata. Flags: ${flags}.`),

@@ -182,6 +182,10 @@ svg.shape path { fill: var(--accent); }
 .result.good { color: var(--good); } .result.ok { color: var(--ok); } .result.bad { color: var(--bad); }
 .pts { font-variant-numeric: tabular-nums; }
 .fact { font-size: 15px; }
+.dyk { font-size: 14px; color: var(--ink-soft); margin: 0; }
+.dyk strong { color: #f0b46a; font-weight: 600; margin-right: 4px; }
+.past-q .old-name { display: block; font-size: 28px; letter-spacing: .01em; color: #f0b46a; margin-top: 2px; }
+.past-q .until { display: block; font-size: 14px; color: var(--ink-soft); font-weight: 400; margin-top: 2px; }
 .note { font-size: 13px; color: var(--ink-soft); border-left: 3px solid var(--accent); padding-left: 10px; }
 .primary, .secondary { padding: 14px 18px; border-radius: 14px; font-weight: 600; margin-top: 10px; min-height: 48px; }
 .primary { background: var(--ink); color: var(--bg); width: 100%; }
@@ -261,6 +265,7 @@ svg.shape path { fill: var(--accent); }
 .mode-capitale { --tint: #6fd6a0; }
 .mode-confini { --tint: #c9a6ff; }
 .mode-chi { --tint: #7cc4ff; }
+.mode-storia { --tint: #f0b46a; }
 .mode .ico:first-child { color: var(--tint); background: color-mix(in srgb, var(--tint) 14%, transparent); }
 .mode:hover .ico:first-child { background: color-mix(in srgb, var(--tint) 22%, transparent); }
 /* le schede entrano dal basso, con un leggero scarto tra le righe */
