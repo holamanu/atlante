@@ -23,6 +23,7 @@ Italiano e inglese, con l'interruttore IT / EN nel menu (la scelta resta salvata
 - **Chi ne ha di più?**: due stati e un dato della Banca Mondiale (abitanti, PIL per abitante, speranza di vita, superficie, densità, foreste, popolazione urbana). Dopo la risposta vedi i valori con anno e fonte.
 - **Sfida del giorno**: 5 domande miste, uguali per tutti, con risultato da condividere.
 - **Il tuo atlante**: nella schermata iniziale gli stati si colorano man mano che li indovini (salvato nel browser).
+- **I tuoi risultati**: storico delle partite (ultime 1000), andamento, risposte giuste per gioco, stati e capitali che sbagli di più, stati che confondi, esito per tipo di dato. Si esporta e importa come file JSON (`src/history.ts`).
 
 ## Dati e verifica
 

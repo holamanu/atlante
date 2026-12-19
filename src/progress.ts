@@ -1,20 +1,21 @@
 import type { Answer } from './game';
+import type { Partita } from './history';
 
 const KEY = 'atlante.progress.v1';
 export interface CountryProgress { giuste: number; tentativi: number }
-export interface Progress { paesi: Record<string, CountryProgress>; giornaliere: Record<string, number>; record: Record<string, number> }
+export interface Progress { paesi: Record<string, CountryProgress>; giornaliere: Record<string, number>; record: Record<string, number>; partite: Partita[] }
 
 export function loadProgress(): Progress {
   try {
     const p = JSON.parse(localStorage.getItem(KEY) ?? '');
-    return { paesi: p.paesi ?? {}, giornaliere: p.giornaliere ?? {}, record: p.record ?? {} };
+    return { paesi: p.paesi ?? {}, giornaliere: p.giornaliere ?? {}, record: p.record ?? {}, partite: Array.isArray(p.partite) ? p.partite : [] };
   } catch {
-    return { paesi: {}, giornaliere: {}, record: {} };
+    return { paesi: {}, giornaliere: {}, record: {}, partite: [] };
   }
 }
 
 export function saveProgress(p: Progress) {
-  localStorage.setItem(KEY, JSON.stringify(p));
+  try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* spazio pieno o archivio non disponibile */ }
 }
 
 export function recordAnswer(p: Progress, a: Answer) {

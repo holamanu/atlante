@@ -7,13 +7,14 @@ import {
 } from './game';
 import { Globe } from './globe';
 import { ROUTE_COST, ROUTE_ROUNDS, borderOf, makeRoutes, scoreRoute, shortestPath, type Borders, type Route } from './borders';
-import { DUEL_ROUNDS, makeDuels, winner, type Duel, type StatsFile } from './stats';
+import { DUEL_ROUNDS, INDICATORS, makeDuels, winner, type Duel, type StatsFile } from './stats';
+import { addGame, computeStats, exportFile, importFile, type Turno } from './history';
 import { icon } from './icons';
 import { MapView } from './map';
 import { loadProgress, mastery, recordAnswer, saveProgress } from './progress';
 import { REGIONS, regionByName } from './regions';
 import { todayKey } from './rng';
-import { T, continentLabel, fmt, lang, setLang, type Lang } from './i18n';
+import { T, continentLabel, fmt, lang, locale, setLang, type Lang } from './i18n';
 
 const app = document.getElementById('app')!;
 const panel = document.getElementById('panel')!;
@@ -103,7 +104,7 @@ function showHome(refocus = true) {
     h('div', { class: 'top' },
       h('div', {}, h('h1', {}, 'Atlante'), h('p', { class: 'tagline' }, T.tagline())),
       langSwitch(),
-      h('div', { class: 'ring', style: `--p:${pct}`, title: T.ringTitle() },
+      h('button', { class: 'ring', style: `--p:${pct}`, title: T.ringTitle(), 'aria-label': T.stats.title(), onclick: () => showStats() },
         h('strong', {}, String(known)), h('span', {}, `/${pool.length}`))),
     h('div', { class: 'chips', role: 'radiogroup', 'aria-label': T.zone() },
       ...[null, ...REGIONS.map((r) => r.nome)].map((n) => h('button', {
@@ -121,6 +122,8 @@ function showHome(refocus = true) {
       modeRow('capitale', T.modeSub.capitale()),
       modeRow('confini', routesOk() ? T.modeSub.confini() : T.modeSub.confiniOff(), !routesOk()),
       modeRow('chi', T.modeSub.chi())),
+    h('button', { class: 'stats-entry', onclick: () => showStats() }, icon('trend'),
+      h('span', {}, T.stats.title()), h('span', { class: 'n' }, progress.partite.length ? T.stats.gamesCount(progress.partite.length) : ''), icon('chevron')),
     sourceLine(),
   );
 }
@@ -151,13 +154,13 @@ function modeRow(mode: Kind, sub: string, disabled = false) {
 /** Esito di un turno, per il riepilogo finale (vale per tutti i giochi). */
 interface Result { country: Country; label: string; points: number }
 interface Session {
-  kind: Kind | 'giornaliera'; n: number; i: number; results: Result[];
+  kind: Kind | 'giornaliera'; n: number; i: number; results: Result[]; turni: Turno[];
   questions: Question[]; answers: Answer[]; routes: Route[]; duels: Duel[];
 }
 let session: Session;
 
 function startGame(kind: Kind | 'giornaliera') {
-  const base = { kind, i: 0, results: [], questions: [], answers: [], routes: [], duels: [] };
+  const base = { kind, i: 0, results: [], turni: [], questions: [], answers: [], routes: [], duels: [] };
   if (kind === 'confini') session = { ...base, routes: makeRoutes(data, borders, continente), n: ROUTE_ROUNDS };
   else if (kind === 'chi') session = { ...base, duels: makeDuels(data, stats, continente), n: DUEL_ROUNDS };
   else {
@@ -364,6 +367,11 @@ function answer(a: Answer) {
   map.setTapHandler(null);
   session.answers.push(a);
   session.results.push({ country: a.question.country, label: a.question.country.nome, points: a.points });
+  session.turni.push({
+    m: a.question.mode, id: a.question.country.id, p: a.points, ok: a.correct,
+    tocco: a.tapped && a.tapped.id !== a.question.country.id ? a.tapped.id : undefined,
+    km: a.km != null && Number.isFinite(a.km) ? Math.round(a.km) : undefined, nome: a.nomeGiusto, saltata: a.saltata || undefined,
+  });
   recordAnswer(progress, a);
   saveProgress(progress);
   vibrate(a.correct ? 15 : [30, 40, 30]);
@@ -461,6 +469,7 @@ function askRoute(route: Route) {
     map.setTapHandler(null);
     const points = resa ? 0 : scoreRoute(route.ottimo, chain.length, errori, aiuti);
     session.results.push({ country: from, label: `${from.nome} → ${to.nome}`, points });
+    session.turni.push({ m: 'confini', id: from.id, a: to.id, p: points, ok: !resa, extra: resa ? undefined : chain.length - route.ottimo, errori, aiuti, resa: resa || undefined });
     vibrate(points >= 80 ? 15 : [30, 40, 30]);
     const mine = [from.id, ...chain, to.id];
     const optimal = !resa && chain.length === route.ottimo;
@@ -508,6 +517,7 @@ function askDuel(d: Duel) {
     const ok = c.id === w.id;
     const points = ok ? 100 : 0;
     session.results.push({ country: w, label: T.or(d.a.nome, d.b.nome), points });
+    session.turni.push({ m: 'chi', id: w.id, a: (w.id === d.a.id ? d.b : d.a).id, p: points, ok, ind: d.ind.codice });
     vibrate(ok ? 15 : [30, 40, 30]);
     for (const [b, cc, v] of [[ba, d.a, d.va], [bb, d.b, d.vb]] as const) {
       b.disabled = true;
@@ -544,6 +554,7 @@ function finish() {
     const key = `${session.kind}:${continente ?? 'mondo'}`;
     if (total > (progress.record[key] ?? -1)) { progress.record[key] = total; recordMsg = T.newRecord(); }
   }
+  addGame(progress, { t: new Date().toISOString(), gioco: session.kind, zona: session.kind === 'giornaliera' ? null : continente, punti: total, max, turni: session.turni });
   saveProgress(progress);
   map.clearMarks();
   map.highlight(null);
@@ -570,7 +581,149 @@ function finish() {
         }
       } }, T.share()) : h('button', { class: 'primary', onclick: () => startGame(session.kind) }, T.playAgain()),
       h('button', { class: 'secondary', onclick: () => showHome() }, T.menu())),
+    h('button', { class: 'ghost stats-link', onclick: () => showStats() }, icon('chi'), T.stats.title()),
   );
+}
+
+
+// ---------- I tuoi risultati ----------
+const percent = (x: number) => `${fmt(x * 100)}%`;
+const gameLabel = (g: Kind | 'giornaliera') => (g === 'giornaliera' ? T.daily() : kindLabel(g));
+const indName = (code: string) => INDICATORS.find((i) => i.codice === code)?.nome ?? code;
+
+function showStats(note?: string) {
+  setView('home');
+  hud.hidden = true;
+  map.setTapHandler(null);
+  const st = computeStats(progress.partite);
+  const known = data.playable.filter((c) => mastery(progress, c.id) > 0).length;
+  const country = (id: string) => data.byId.get(id);
+  const section = (title: string, ...body: (Node | null | false)[]) => h('section', {}, h('h2', {}, title), ...body);
+  const tile = (value: string, label: string) => h('div', { class: 'kpi' }, h('strong', {}, value), h('span', {}, label));
+
+  // andamento: una barra per partita, altezza = punteggio in % del massimo
+  const trendInfo = h('p', { class: 'hint trend-info', 'aria-live': 'polite' }, T.stats.trendNote(st.andamento.length));
+  const trend = () => {
+    const w = 300, hgt = 90, n = st.andamento.length, gap = 2;
+    const bw = Math.max(3, (w - gap * (n - 1)) / Math.max(n, 12));
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${w} ${hgt + 2}`);
+    svg.setAttribute('class', 'trend');
+    svg.setAttribute('preserveAspectRatio', 'xMinYMax meet');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', T.stats.trendAria(n));
+    for (const y of [0.5, 1]) {
+      const l = document.createElementNS(svgNS, 'line');
+      l.setAttribute('x1', '0'); l.setAttribute('x2', String(w));
+      l.setAttribute('y1', String(hgt - y * hgt + 1)); l.setAttribute('y2', String(hgt - y * hgt + 1));
+      l.setAttribute('class', 'grid');
+      svg.append(l);
+    }
+    st.andamento.forEach((g, i) => {
+      const bh = Math.max(2, g.quota * hgt);
+      const r = document.createElementNS(svgNS, 'rect');
+      r.setAttribute('x', String(i * (bw + gap)));
+      r.setAttribute('y', String(hgt - bh + 1));
+      r.setAttribute('width', String(bw));
+      r.setAttribute('height', String(bh));
+      r.setAttribute('rx', String(Math.min(4, bw / 2)));
+      r.setAttribute('class', 'bar');
+      const t = document.createElementNS(svgNS, 'title');
+      t.textContent = `${new Date(g.t).toLocaleDateString(locale())} · ${gameLabel(g.gioco)} · ${percent(g.quota)}`;
+      r.append(t);
+      const show = () => {
+        svg.querySelectorAll('.bar.on').forEach((x) => x.classList.remove('on'));
+        r.classList.add('on');
+        trendInfo.textContent = t.textContent;
+      };
+      r.addEventListener('mouseenter', show);
+      r.addEventListener('click', show);
+      svg.append(r);
+    });
+    return svg;
+  };
+
+  const missList = (items: { id: string; errori: number; tentativi: number }[]) => h('ul', { class: 'miss' },
+    ...items.slice(0, 6).map((e) => {
+      const c = country(e.id);
+      if (!c) return null;
+      const rate = e.errori / e.tentativi;
+      return h('li', {}, flag(c, 'flag tiny'), h('span', { class: 'n' }, c.nome),
+        h('span', { class: 'meter', style: `--v:${rate}`, title: percent(rate) }),
+        h('span', { class: 'v' }, T.stats.missOf(e.errori, e.tentativi)));
+    }));
+
+  const pg = st.perGioco;
+  const body: (Node | null | false)[] = [];
+  if (!st.partite) body.push(h('p', { class: 'empty' }, T.stats.empty()));
+  else {
+    body.push(
+      h('div', { class: 'kpis' },
+        tile(String(st.partite), T.stats.games()),
+        tile(percent(st.precisione), T.stats.accuracy()),
+        tile(String(st.serie), T.stats.streak()),
+        tile(`${known}/${data.playable.length}`, T.stats.known())),
+      st.andamento.length > 1 && section(T.stats.trend(), trend(), trendInfo),
+      section(T.stats.byGame(), h('table', { class: 'by-game' },
+        h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', {}, T.stats.games()), h('th', {}, T.stats.avg()), h('th', {}, T.stats.best()))),
+        h('tbody', {}, ...(['stato', 'capitale', 'confini', 'chi', 'giornaliera'] as const).filter((g) => pg[g]).map((g) =>
+          h('tr', {}, h('th', {}, gameLabel(g)), h('td', {}, String(pg[g]!.partite)), h('td', {}, percent(pg[g]!.media)), h('td', {}, percent(pg[g]!.migliore))))))),
+      st.sbagliStati.length > 0 && section(T.stats.missCountries(), missList(st.sbagliStati)),
+      st.confusioni.length > 0 && section(T.stats.confusions(), h('ul', { class: 'conf' },
+        ...st.confusioni.slice(0, 5).map((c) => {
+          const a = country(c.cercato), b = country(c.toccato);
+          if (!a || !b) return null;
+          return h('li', {}, T.stats.confusion(a.nome, b.nome), h('span', { class: 'v' }, `×${c.volte}`));
+        }))),
+      st.sbagliCapitali.length > 0 && section(T.stats.missCapitals(), missList(st.sbagliCapitali),
+        st.kmCapitale != null ? h('p', { class: 'hint' }, T.stats.medianKm(formatKm(st.kmCapitale))) : null),
+      st.confiniPerfetti != null && section(kindLabel('confini'), h('p', {}, T.stats.perfectRoutes(percent(st.confiniPerfetti)))),
+      st.indicatori.length > 0 && section(T.stats.indicators(), h('ul', { class: 'miss' },
+        ...st.indicatori.map((e) => h('li', {}, h('span', { class: 'n' }, indName(e.ind)),
+          h('span', { class: 'meter good', style: `--v:${e.giusti / e.tentativi}` }),
+          h('span', { class: 'v' }, `${e.giusti}/${e.tentativi}`))))),
+      section(T.stats.recent(), h('ul', { class: 'recent' },
+        ...progress.partite.slice(-10).reverse().map((g) => h('li', {},
+          h('span', { class: 'd' }, new Date(g.t).toLocaleDateString(locale(), { day: 'numeric', month: 'short' })),
+          h('span', { class: 'n' }, gameLabel(g.gioco), g.zona ? h('small', {}, ` · ${continentLabel(g.zona)}`) : null),
+          h('span', { class: 'v ' + cls({ points: (g.punti / g.max) * 100 }) }, `${g.punti}/${g.max}`))))),
+    );
+  }
+
+  // esporta / importa
+  const fileIn = h('input', { type: 'file', accept: 'application/json,.json', hidden: true }) as HTMLInputElement;
+  fileIn.addEventListener('change', async () => {
+    const f = fileIn.files?.[0];
+    if (!f) return;
+    try {
+      progress = importFile(await f.text(), progress);
+      saveProgress(progress);
+      showStats(T.stats.imported());
+    } catch {
+      showStats(T.stats.importFailed());
+    }
+  });
+  const exportBtn = h('button', { class: 'secondary', onclick: () => {
+    const url = URL.createObjectURL(new Blob([exportFile(progress)], { type: 'application/json' }));
+    const a = h('a', { href: url, download: `atlante-${todayKey()}.json` });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } }, T.stats.export());
+
+  panel.className = 'sheet stats';
+  panel.replaceChildren(...[
+    h('div', { class: 'stats-head' },
+      h('button', { class: 'icon-btn', 'aria-label': T.back(), onclick: () => showHome() }, icon('back')),
+      h('h1', {}, T.stats.title())),
+    note ? h('p', { class: 'clue' }, note) : null,
+    ...body,
+    section(T.stats.saveTitle(), h('p', { class: 'hint' }, T.stats.saveNote()),
+      h('div', { class: 'row' }, exportBtn, h('button', { class: 'secondary', onclick: () => fileIn.click() }, T.stats.import()), fileIn)),
+  ].filter((x): x is Node => !!x));
+  panel.scrollTop = 0;
 }
 
 // ---------- Avvio ----------
