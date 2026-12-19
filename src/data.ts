@@ -1,10 +1,11 @@
 import { feature } from 'topojson-client';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { geoArea, geoCentroid } from 'd3-geo';
+import { L } from './i18n';
 
-export interface City { nome: string; lon: number; lat: number; wikidata?: string }
-export interface CapitalInfo { citta?: City[]; nome_mostrato?: string; nota?: string; escludi?: boolean }
-export interface CountryProps { id: string; nome: string; continente: string; regione: string; gioca: number; wikidata?: string; iso2?: string }
+export interface City { nome: string; nome_en?: string; lon: number; lat: number; wikidata?: string }
+export interface CapitalInfo { citta?: City[]; nome_mostrato?: string; nome_mostrato_en?: string; nota?: string; nota_en?: string; escludi?: boolean }
+export interface CountryProps { id: string; nome: string; nome_en?: string; continente: string; regione: string; gioca: number; wikidata?: string; iso2?: string }
 export type CountryFeature = Feature<Geometry, CountryProps>;
 
 export interface Country {
@@ -46,6 +47,8 @@ const REGIONI: Record<string, string> = {
 
 export const continenteIt = (c: string) => CONTINENTI[c] ?? c;
 export const regioneIt = (r: string) => REGIONI[r] ?? r;
+/** Nome della sottoregione nella lingua corrente (Natural Earth li dà in inglese). */
+export const regionLabel = (r: string) => L(regioneIt(r), r === 'Seven seas (open ocean)' ? 'Open ocean' : r);
 
 export async function loadData(base = './data/'): Promise<GameData> {
   const [topo, caps, meta] = await Promise.all([
@@ -63,12 +66,13 @@ export function buildData(topo: any, caps: any, meta: Meta): GameData {
   const byId = new Map<string, Country>();
   for (const f of fc.features) {
     if (!f.properties.gioca) continue;
+    const p = f.properties;
     const c: Country = {
-      id: f.properties.id,
-      iso2: f.properties.iso2 ?? '',
-      nome: f.properties.nome,
-      continente: continenteIt(f.properties.continente),
-      regione: regioneIt(f.properties.regione),
+      id: p.id,
+      iso2: p.iso2 ?? '',
+      get nome() { return L(p.nome, p.nome_en ?? p.nome); },
+      continente: continenteIt(p.continente),
+      get regione() { return regionLabel(p.regione); },
       feature: f,
       centroid: geoCentroid(f) as [number, number],
       area: geoArea(f),
@@ -80,8 +84,14 @@ export function buildData(topo: any, caps: any, meta: Meta): GameData {
   return { all: fc.features, playable, byId, meta };
 }
 
+export const cityName = (x: City) => L(x.nome, x.nome_en ?? x.nome);
+const shownName = (c: Country) => L(c.capitale?.nome_mostrato, c.capitale?.nome_mostrato_en ?? c.capitale?.nome_mostrato);
+
 export const capitalName = (c: Country) =>
-  c.capitale?.nome_mostrato ?? c.capitale?.citta?.map((x) => x.nome).join(', ') ?? '';
+  shownName(c) ?? c.capitale?.citta?.map(cityName).join(', ') ?? '';
 
 /** Nome principale della capitale (quello da indovinare). */
-export const capitalPrimary = (c: Country) => c.capitale?.nome_mostrato ?? c.capitale?.citta?.[0]?.nome ?? '';
+export const capitalPrimary = (c: Country) => shownName(c) ?? (c.capitale?.citta?.[0] ? cityName(c.capitale.citta[0]) : '');
+
+/** Nota sulla capitale nella lingua corrente. */
+export const capitalNote = (c: Country) => L(c.capitale?.nota, c.capitale?.nota_en ?? c.capitale?.nota);

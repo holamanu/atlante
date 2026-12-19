@@ -1,8 +1,8 @@
 import './style.css';
-import { capitalName, capitalPrimary, loadData, type Country, type CountryFeature, type GameData } from './data';
+import { capitalName, capitalNote, capitalPrimary, cityName, loadData, type Country, type CountryFeature, type GameData } from './data';
 import { formatKm } from './geo';
 import {
-  DAILY_ROUNDS, HELP, MODE_LABEL, candidates, dailyQuestions, hintArea, letterTiles, makeQuestions,
+  DAILY_ROUNDS, HELP, candidates, dailyQuestions, hintArea, letterTiles, makeQuestions,
   scoreCapital, scoreState, shareText, skipped, square, type Answer, type Mode, type Question,
 } from './game';
 import { Globe } from './globe';
@@ -13,6 +13,7 @@ import { MapView } from './map';
 import { loadProgress, mastery, recordAnswer, saveProgress } from './progress';
 import { REGIONS, regionByName } from './regions';
 import { todayKey } from './rng';
+import { T, continentLabel, fmt, lang, setLang, type Lang } from './i18n';
 
 const app = document.getElementById('app')!;
 const panel = document.getElementById('panel')!;
@@ -42,11 +43,11 @@ function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, 
 }
 
 const vibrate = (ms: number | number[]) => navigator.vibrate?.(ms);
-const flag = (c: Country, cls = 'flag') => h('img', { class: cls, src: `./flags/${c.iso2}.svg`, alt: `Bandiera: ${c.nome}`, loading: 'lazy', draggable: 'false' });
+const flag = (c: Country, cls = 'flag') => h('img', { class: cls, src: `./flags/${c.iso2}.svg`, alt: T.flagAlt(c.nome), loading: 'lazy', draggable: 'false' });
 const regionIds = () => (continente ? new Set(data.playable.filter((c) => c.continente === continente).map((c) => c.id)) : null);
 
 function sourceLine() {
-  return h('p', { class: 'source' }, `Dati: ${data.meta.fonte} ${data.meta.versione.replace(/^v/, '')}, verificati con Wikidata. Bandiere: ${data.meta.bandiere ?? 'flag-icons'}.`);
+  return h('p', { class: 'source' }, T.source(data.meta.fonte, data.meta.versione.replace(/^v/, ''), data.meta.bandiere ?? 'flag-icons'));
 }
 
 // ---------- Globo e schermata iniziale ----------
@@ -100,38 +101,48 @@ function showHome(refocus = true) {
   panel.className = 'sheet home';
   panel.replaceChildren(
     h('div', { class: 'top' },
-      h('div', {}, h('h1', {}, 'Atlante'), h('p', { class: 'tagline' }, 'Geografia vera. Gira il globo e scegli dove giocare.')),
-      h('div', { class: 'ring', style: `--p:${pct}`, title: 'Stati che hai già indovinato' },
+      h('div', {}, h('h1', {}, 'Atlante'), h('p', { class: 'tagline' }, T.tagline())),
+      langSwitch(),
+      h('div', { class: 'ring', style: `--p:${pct}`, title: T.ringTitle() },
         h('strong', {}, String(known)), h('span', {}, `/${pool.length}`))),
-    h('div', { class: 'chips', role: 'radiogroup', 'aria-label': 'Zona' },
+    h('div', { class: 'chips', role: 'radiogroup', 'aria-label': T.zone() },
       ...[null, ...REGIONS.map((r) => r.nome)].map((n) => h('button', {
         class: 'chip' + (n === continente ? ' on' : ''), role: 'radio', 'aria-checked': String(n === continente),
         onclick: () => selectContinent(n),
-      }, n ?? 'Mondo'))),
+      }, continentLabel(n)))),
     h('button', { class: 'daily', onclick: () => startGame('giornaliera') },
       icon('daily'),
       h('span', { class: 'txt' },
-        h('span', { class: 'title' }, 'Sfida del giorno'),
-        h('span', { class: 'sub' }, doneToday != null ? `Fatta: ${doneToday}/${DAILY_ROUNDS * 100} · rigioca per allenarti` : `${DAILY_ROUNDS} domande, uguali per tutti`)),
+        h('span', { class: 'title' }, T.daily()),
+        h('span', { class: 'sub' }, doneToday != null ? T.dailyDone(doneToday, DAILY_ROUNDS * 100) : T.dailyNew(DAILY_ROUNDS))),
       icon('chevron')),
     h('div', { class: 'modes' },
-      modeRow('stato', 'Tocca lo stato giusto sulla mappa'),
-      modeRow('capitale', 'Riordina le lettere del nome, poi posizionala'),
-      modeRow('confini', routesOk() ? 'Da uno stato all\'altro passando solo per i confini' : 'Qui sono quasi tutte isole: scegli un\'altra zona', !routesOk()),
-      modeRow('chi', 'Due stati, un dato vero: chi ne ha di più?')),
+      modeRow('stato', T.modeSub.stato()),
+      modeRow('capitale', T.modeSub.capitale()),
+      modeRow('confini', routesOk() ? T.modeSub.confini() : T.modeSub.confiniOff(), !routesOk()),
+      modeRow('chi', T.modeSub.chi())),
     sourceLine(),
   );
 }
 
 type Kind = Mode | 'confini' | 'chi';
-const KIND_LABEL: Record<Kind, string> = { ...MODE_LABEL, confini: 'Di confine in confine', chi: 'Chi ne ha di più?' };
+const kindLabel = (k: Kind) => T.mode[k]();
+
+/** Interruttore IT / EN nel menu. */
+function langSwitch() {
+  const opt = (l: Lang, label: string) => h('button', {
+    class: l === lang ? 'on' : '', role: 'radio', 'aria-checked': String(l === lang), lang: l,
+    onclick: () => { if (l !== lang) { setLang(l); showHome(false); } },
+  }, label);
+  return h('div', { class: 'seg lang', role: 'radiogroup', 'aria-label': T.language() }, opt('it', 'IT'), opt('en', 'EN'));
+}
 const routesOk = () => makeRoutes(data, borders, continente).length >= ROUTE_ROUNDS;
 
 function modeRow(mode: Kind, sub: string, disabled = false) {
   const best = progress.record[`${mode}:${continente ?? 'mondo'}`];
   return h('button', { class: `mode mode-${mode}`, disabled, onclick: () => startGame(mode) },
     icon(mode),
-    h('span', { class: 'txt' }, h('span', { class: 'title' }, KIND_LABEL[mode]), h('span', { class: 'sub' }, sub)),
+    h('span', { class: 'txt' }, h('span', { class: 'title' }, kindLabel(mode)), h('span', { class: 'sub' }, sub)),
     best != null ? h('span', { class: 'best' }, String(best)) : null,
     icon('chevron'));
 }
@@ -167,7 +178,7 @@ function next() {
 /** Pulsante "Avanti" / "Vedi il risultato" in fondo alla scheda dell'esito. */
 function nextButton() {
   const isLast = session.i >= session.n - 1;
-  return h('button', { class: 'primary', onclick: () => { if (isLast) finish(); else { session.i++; next(); } } }, isLast ? 'Vedi il risultato' : 'Avanti');
+  return h('button', { class: 'primary', onclick: () => { if (isLast) finish(); else { session.i++; next(); } } }, isLast ? T.seeResult() : T.next());
 }
 
 function showCard(card: HTMLElement) {
@@ -180,7 +191,7 @@ function updateHud() {
   const total = session.results.reduce((s, a) => s + a.points, 0);
   hud.hidden = false;
   hud.replaceChildren(
-    h('button', { class: 'icon-btn', 'aria-label': 'Torna al menu', onclick: () => showHome() }, icon('close')),
+    h('button', { class: 'icon-btn', 'aria-label': T.back(), onclick: () => showHome() }, icon('close')),
     h('span', { class: 'round' }, `${Math.min(session.i + 1, session.n)}/${session.n}`),
     h('span', { class: 'dots-row' }, ...Array.from({ length: session.n }, (_, j) => h('i', { class: j < session.results.length ? 'done ' + cls(session.results[j]) : j === session.i ? 'now' : '' }))),
     h('span', { class: 'score' }, `${total}`),
@@ -205,17 +216,17 @@ function ask() {
   if (q.mode === 'stato') {
     frameGame();
     let penalita = 0;
-    const value = h('p', { class: 'hint' }, 'Tocca lo stato sulla mappa. Puoi ingrandire con due dita.');
-    const used = () => (value.textContent = `Ora vale fino a ${100 - penalita} punti.`);
-    const zona = helpBtn('Zona', HELP.zona, () => {
+    const value = h('p', { class: 'hint' }, T.tapCountry());
+    const used = () => (value.textContent = T.worthUpTo(100 - penalita));
+    const zona = helpBtn(T.helpZone(), HELP.zona, () => {
       const ids = data.playable.filter((c) => c.regione === q.country.regione);
       map.highlight(new Set(ids.map((c) => c.id)));
       map.focusPoints(ids.map((c) => c.centroid), 10, true, 0.7);
-      value.before(h('p', { class: 'clue' }, 'Si trova in: ', h('strong', {}, q.country.regione)));
+      value.before(h('p', { class: 'clue' }, T.itIsIn(), h('strong', {}, q.country.regione)));
       penalita += HELP.zona;
       used();
     });
-    const cand = helpBtn('4 candidati', HELP.candidati, () => {
+    const cand = helpBtn(T.helpCandidates(), HELP.candidati, () => {
       const cs = candidates(data, q.country);
       map.highlight(new Set(cs.map((c) => c.id)));
       map.focusPoints(cs.map((c) => c.centroid), 10, true, 0.6);
@@ -224,7 +235,7 @@ function ask() {
       used();
     });
     panel.replaceChildren(
-      h('div', { class: 'ask-row' }, flag(q.country, 'flag big'), h('p', { class: 'ask' }, 'Trova ', h('strong', {}, q.country.nome))),
+      h('div', { class: 'ask-row' }, flag(q.country, 'flag big'), h('p', { class: 'ask' }, T.find(), h('strong', {}, q.country.nome))),
       value,
       h('div', { class: 'helps' }, zona, cand));
     map.setTapHandler((p, c) => answer(scoreState(q, c, p, penalita)));
@@ -247,10 +258,10 @@ function helpBtn(label: string, cost: number, use: () => void) {
 function askCapitalName(q: Question) {
   const right = capitalPrimary(q.country);
   const head = h('div', { class: 'ask-row' }, flag(q.country, 'flag big'),
-    h('p', { class: 'ask' }, 'Qual è la capitale di ', h('strong', {}, q.country.nome), '?'));
+    h('p', { class: 'ask' }, T.whatCapital(), h('strong', {}, q.country.nome), '?'));
   let revealed = 0;
   const value = h('p', { class: 'hint' });
-  const updValue = () => (value.textContent = `Il nome vale ${puntiNome()} punti.`);
+  const updValue = () => (value.textContent = T.nameWorth(puntiNome()));
   const puntiNome = () => Math.max(10, 50 - revealed * HELP.lettera);
   const done = (ok: boolean) => {
     vibrate(ok ? 15 : [30, 40, 30]);
@@ -275,7 +286,7 @@ function askCapitalName(q: Question) {
       words.at(-1)!.append(fixed !== null ? h('span', { class: 'fixed' }, fixed)
         : locked.has(i) ? h('span', { class: 'fixed hinted' }, tiles[t!])
         : h('button', {
-          class: 'slot' + (t != null ? ' full' : ''), 'aria-label': t != null ? `Togli ${tiles[t]}` : 'Casella vuota',
+          class: 'slot' + (t != null ? ' full' : ''), 'aria-label': t != null ? T.removeLetter(tiles[t]) : T.emptySlot(),
           onclick: () => { if (t != null) { filled[i] = null; render(); } },
         }, t != null ? tiles[t] : ''));
     });
@@ -297,7 +308,7 @@ function askCapitalName(q: Question) {
     const ok = guess === right.toLocaleUpperCase('it-IT');
     slotRow.classList.add(ok ? 'right' : 'wrong');
     panel.querySelectorAll('button').forEach((b) => ((b as HTMLButtonElement).disabled = true));
-    if (!ok) panel.append(h('p', { class: 'reveal' }, 'Era ', h('strong', {}, right)));
+    if (!ok) panel.append(h('p', { class: 'reveal' }, T.itWas(), h('strong', {}, right)));
     done(ok);
   };
   // Aiuto: mette al suo posto la prossima lettera (libera prima le caselle non bloccate)
@@ -312,15 +323,15 @@ function askCapitalName(q: Question) {
     render();
     if (open().length > 1) letterBtn.disabled = false;
   };
-  const letterBtn = helpBtn('Rivela una lettera', HELP.lettera, reveal);
+  const letterBtn = helpBtn(T.revealLetter(), HELP.lettera, reveal);
   if (open().length <= 1) letterBtn.disabled = true;
   updValue();
   render();
   panel.replaceChildren(head, slotRow, tileRow, value,
     h('div', { class: 'helps' }, letterBtn),
     h('div', { class: 'row small' },
-      h('button', { class: 'ghost', onclick: () => { for (const i of open()) filled[i] = null; render(); } }, 'Cancella'),
-      h('button', { class: 'ghost', onclick: () => answer(skipped(q)) }, 'Salta la domanda')));
+      h('button', { class: 'ghost', onclick: () => { for (const i of open()) filled[i] = null; render(); } }, T.clear()),
+      h('button', { class: 'ghost', onclick: () => answer(skipped(q)) }, T.skipQuestion())));
 }
 
 // Capitali, passo 2: posizionarla sulla mappa
@@ -328,14 +339,14 @@ function askCapitalPlace(q: Question, nomeGiusto: boolean, puntiNome: number) {
   const name = capitalPrimary(q.country);
   let penalita = 0;
   const value = h('p', { class: 'hint' });
-  const upd = () => (value.textContent = `${nomeGiusto ? `${puntiNome} punti per il nome. ` : 'Nome sbagliato. '}La posizione vale fino a ${50 - penalita} punti.`);
+  const upd = () => (value.textContent = T.placeValue(nomeGiusto, puntiNome, 50 - penalita));
   upd();
   panel.className = 'sheet prompt';
   panel.replaceChildren(
     h('div', { class: 'ask-row' }, flag(q.country, 'flag big'),
-      h('p', { class: 'ask' }, nomeGiusto ? 'Giusto! ' : '', 'Ora tocca dove si trova ', h('strong', {}, name))),
+      h('p', { class: 'ask' }, nomeGiusto ? T.right() : '', T.nowTapWhere(), h('strong', {}, name))),
     value,
-    h('div', { class: 'helps' }, helpBtn("Mostra l'area", HELP.area, () => {
+    h('div', { class: 'helps' }, helpBtn(T.showArea(), HELP.area, () => {
       const c = q.country.capitale!.citta![0];
       const area = hintArea([c.lon, c.lat]);
       map.hintCircle(area.center, area.rKm);
@@ -345,7 +356,7 @@ function askCapitalPlace(q: Question, nomeGiusto: boolean, puntiNome: number) {
       penalita += HELP.area;
       upd();
     })),
-    h('div', { class: 'row small' }, h('button', { class: 'ghost', onclick: () => answer({ ...skipped(q), nomeGiusto, points: nomeGiusto ? puntiNome : 0 }) }, 'Salta')));
+    h('div', { class: 'row small' }, h('button', { class: 'ghost', onclick: () => answer({ ...skipped(q), nomeGiusto, points: nomeGiusto ? puntiNome : 0 }) }, T.skip())));
   map.setTapHandler((p) => answer(scoreCapital(q, p, nomeGiusto, puntiNome, penalita)));
 }
 
@@ -365,28 +376,28 @@ function answer(a: Answer) {
 
   let headline: string;
   if (q.mode === 'stato') {
-    headline = a.correct ? 'Esatto!' : a.tapped ? `Quello è ${a.tapped.nome}` : 'Fuori bersaglio';
+    headline = a.correct ? T.exact() : a.tapped ? T.thatIs(a.tapped.nome) : T.offTarget();
     if (!a.correct && a.tapPoint) map.pin(a.tapPoint, 'tap');
     map.focus(a.tapped && !a.correct ? [c.feature, a.tapped.feature] : [c.feature], 6);
   } else {
-    headline = a.saltata ? 'Domanda saltata' : a.points >= 95 ? 'Perfetto!' : a.correct ? 'Molto bene' : a.nomeGiusto ? 'Nome giusto, posizione lontana' : 'Da ripassare';
+    headline = a.saltata ? T.skipped() : a.points >= 95 ? T.perfect() : a.correct ? T.veryGood() : a.nomeGiusto ? T.nameOkFar() : T.toReview();
     const cities = c.capitale!.citta!.map((x) => [x.lon, x.lat] as [number, number]);
-    for (const city of c.capitale!.citta!) map.pin([city.lon, city.lat], 'capital', c.capitale!.nome_mostrato ?? city.nome);
+    for (const city of c.capitale!.citta!) map.pin([city.lon, city.lat], 'capital', c.capitale!.citta!.length === 1 ? capitalName(c) : cityName(city));
     if (a.tapPoint) map.pin(a.tapPoint, 'tap', undefined, a.nearestCapital);
     map.focusPoints(a.tapPoint ? [a.tapPoint, ...cities] : cities);
   }
   updateHud();
 
   const facts: (string | Node)[] = [];
-  if (q.mode === 'stato' && !a.correct && a.km != null) facts.push(`Eri a ${formatKm(a.km)} dal confine.`);
-  if (q.mode === 'capitale' && a.km != null) facts.push(`Nome ${a.nomeGiusto ? 'giusto' : 'sbagliato'} · distanza ${formatKm(a.km)}.`);
-  const capLine = c.capitale?.escludi ? 'Capitale: vedi nota' : `Capitale: ${capitalName(c)}`;
+  if (q.mode === 'stato' && !a.correct && a.km != null) facts.push(T.kmFromBorder(formatKm(a.km)));
+  if (q.mode === 'capitale' && a.km != null) facts.push(T.nameDistance(!!a.nomeGiusto, formatKm(a.km)));
+  const capLine = c.capitale?.escludi ? T.capitalSeeNote() : T.capital(capitalName(c));
 
   const card = h('div', { class: 'card' },
     h('div', { class: `result ${cls(a)}` }, h('span', {}, headline), h('span', { class: 'pts' }, `+${a.points}`)),
     facts.length ? h('p', { class: 'fact' }, ...facts) : null,
     h('div', { class: 'country-line' }, flag(c), h('p', {}, h('strong', {}, c.nome), h('br'), `${c.regione} · ${capLine}`)),
-    c.capitale?.nota && (q.mode === 'capitale' || c.capitale.escludi) ? h('p', { class: 'note' }, c.capitale.nota) : null,
+    c.capitale?.nota && (q.mode === 'capitale' || c.capitale.escludi) ? h('p', { class: 'note' }, capitalNote(c)!) : null,
     nextButton(),
   );
   showCard(card);
@@ -416,7 +427,7 @@ function askRoute(route: Route) {
       ...chain.map((id) => h('span', { class: 'step' }, name(id))),
       h('span', { class: 'step goal' + (chain.length ? '' : ' far') }, to.nome));
     msg.className = bad ? 'hint bad' : 'hint';
-    msg.textContent = text ?? `Bastano ${route.ottimo} stati in mezzo. Ora vale fino a ${value()} punti.`;
+    msg.textContent = text ?? T.routeHint(route.ottimo, value());
     undo.disabled = !chain.length;
   };
   const add = (id: string) => {
@@ -438,13 +449,13 @@ function askRoute(route: Route) {
     vibrate([30, 40, 30]);
     map.mark(c.id, 'wrong');
     setTimeout(() => map.mark(c.id, 'wrong', false), 700);
-    render(`${c.nome} non confina con ${name(last())} (via terra). −${ROUTE_COST.errore}`, true);
+    render(T.noBorder(c.nome, name(last()), ROUTE_COST.errore), true);
   };
-  const undo = h('button', { class: 'ghost', onclick: () => { const id = chain.pop(); if (id) map.mark(id, 'path', false); render(); } }, 'Annulla');
+  const undo = h('button', { class: 'ghost', onclick: () => { const id = chain.pop(); if (id) map.mark(id, 'path', false); render(); } }, T.undo());
   const helpNext = h('button', { class: 'help', onclick: () => {
     aiuti++;
     add(shortestPath(borders, last(), to.id)![1]);
-  } }, icon('bulb'), `Prossimo passo · −${ROUTE_COST.aiuto}`);
+  } }, icon('bulb'), `${T.nextStep()} · −${ROUTE_COST.aiuto}`);
 
   const done = (resa: boolean) => {
     map.setTapHandler(null);
@@ -461,21 +472,21 @@ function askRoute(route: Route) {
     const line = (ids: string[]) => ids.map(name).join(' → ');
     showCard(h('div', { class: 'card' },
       h('div', { class: `result ${cls({ points })}` },
-        h('span', {}, resa ? 'Ecco la strada' : optimal ? 'Percorso perfetto!' : 'Arrivato!'), h('span', { class: 'pts' }, `+${points}`)),
-      !resa ? h('p', { class: 'fact' }, `Il tuo percorso (${chain.length} ${chain.length === 1 ? 'stato' : 'stati'} in mezzo): `, h('strong', {}, line(mine))) : null,
-      !optimal ? h('p', { class: 'fact' }, `Il più breve (${route.ottimo} in mezzo): `, h('strong', {}, line(best))) : null,
-      errori || aiuti ? h('p', { class: 'hint' }, [errori ? `${errori} ${errori === 1 ? 'tentativo' : 'tentativi'} senza confine` : '', aiuti ? `${aiuti} ${aiuti === 1 ? 'aiuto' : 'aiuti'}` : ''].filter(Boolean).join(' · ')) : null,
-      h('p', { class: 'source' }, 'Confini terrestri da Natural Earth, verificati con Wikidata.'),
+        h('span', {}, resa ? T.routeShown() : optimal ? T.routePerfect() : T.arrived()), h('span', { class: 'pts' }, `+${points}`)),
+      !resa ? h('p', { class: 'fact' }, T.yourRoute(chain.length), h('strong', {}, line(mine))) : null,
+      !optimal ? h('p', { class: 'fact' }, T.shortest(route.ottimo), h('strong', {}, line(best))) : null,
+      errori || aiuti ? h('p', { class: 'hint' }, T.mistakes(errori, aiuti)) : null,
+      h('p', { class: 'source' }, T.bordersSource()),
       nextButton()));
   };
 
   panel.className = 'sheet prompt';
   panel.replaceChildren(
     h('div', { class: 'ask-row route' }, flag(from, 'flag big'),
-      h('p', { class: 'ask' }, 'Da ', h('strong', {}, from.nome), ' a ', h('strong', {}, to.nome)), flag(to, 'flag big')),
+      h('p', { class: 'ask' }, T.routeAsk()[0], h('strong', {}, from.nome), T.routeAsk()[1], h('strong', {}, to.nome)), flag(to, 'flag big')),
     trail, msg,
     h('div', { class: 'helps' }, helpNext),
-    h('div', { class: 'row small' }, undo, h('button', { class: 'ghost', onclick: () => done(true) }, 'Mostra la strada')));
+    h('div', { class: 'row small' }, undo, h('button', { class: 'ghost', onclick: () => done(true) }, T.showRoute())));
   render();
   map.setTapHandler((_, c) => tap(c));
 }
@@ -496,7 +507,7 @@ function askDuel(d: Duel) {
     const w = winner(d);
     const ok = c.id === w.id;
     const points = ok ? 100 : 0;
-    session.results.push({ country: w, label: `${d.a.nome} o ${d.b.nome}`, points });
+    session.results.push({ country: w, label: T.or(d.a.nome, d.b.nome), points });
     vibrate(ok ? 15 : [30, 40, 30]);
     for (const [b, cc, v] of [[ba, d.a, d.va], [bb, d.b, d.vb]] as const) {
       b.disabled = true;
@@ -508,12 +519,12 @@ function askDuel(d: Duel) {
     if (!ok) map.mark(c.id, 'wrong');
     updateHud();
     const [hi, lo] = d.va[0] > d.vb[0] ? [d.va[0], d.vb[0]] : [d.vb[0], d.va[0]];
-    const volte = lo > 0 && hi / lo >= 2 && !/%|anni/.test(d.ind.unita(1)) ? `${w.nome} ne ha circa ${new Intl.NumberFormat('it-IT', { maximumFractionDigits: hi / lo < 10 ? 1 : 0 }).format(hi / lo)} volte tanto.` : null;
-    const anni = d.va[1] === d.vb[1] ? `dato ${d.va[1]}` : `dati ${d.a.nome} ${d.va[1]}, ${d.b.nome} ${d.vb[1]}`;
+    const volte = d.ind.multiplo && lo > 0 && hi / lo >= 2 ? T.times(w.nome, fmt(hi / lo, hi / lo < 10 ? 1 : 0)) : null;
+    const anni = T.years(d.a.nome, d.va[1], d.b.nome, d.vb[1]);
     panel.append(h('div', { class: 'card duel-card' },
-      h('div', { class: `result ${ok ? 'good' : 'bad'}` }, h('span', {}, ok ? 'Esatto!' : `No, è ${w.nome}`), h('span', { class: 'pts' }, `+${points}`)),
+      h('div', { class: `result ${ok ? 'good' : 'bad'}` }, h('span', {}, ok ? T.exact() : T.noItIs(w.nome)), h('span', { class: 'pts' }, `+${points}`)),
       volte ? h('p', { class: 'fact' }, volte) : null,
-      h('p', { class: 'source' }, `${d.ind.nome}, ${anni}. Fonte: ${stats.fonte} (${stats.licenza}).`),
+      h('p', { class: 'source' }, T.statSource(d.ind.nome, anni, stats.fonte, stats.licenza)),
       nextButton()));
     panel.className = 'sheet answer';
     panel.querySelector<HTMLButtonElement>('button.primary')?.focus({ preventScroll: true });
@@ -531,7 +542,7 @@ function finish() {
     if (progress.giornaliere[day] == null) progress.giornaliere[day] = total;
   } else {
     const key = `${session.kind}:${continente ?? 'mondo'}`;
-    if (total > (progress.record[key] ?? -1)) { progress.record[key] = total; recordMsg = 'Nuovo record!'; }
+    if (total > (progress.record[key] ?? -1)) { progress.record[key] = total; recordMsg = T.newRecord(); }
   }
   saveProgress(progress);
   map.clearMarks();
@@ -543,7 +554,7 @@ function finish() {
   const share = session.kind === 'giornaliera' ? shareText(day, session.answers) : null;
   panel.className = 'sheet end';
   panel.replaceChildren(
-    h('p', { class: 'end-title' }, session.kind === 'giornaliera' ? 'Sfida del giorno' : KIND_LABEL[session.kind]),
+    h('p', { class: 'end-title' }, session.kind === 'giornaliera' ? T.daily() : kindLabel(session.kind)),
     h('p', { class: 'end-score' }, h('strong', {}, String(total)), ` / ${max}`),
     recordMsg ? h('p', { class: 'record' }, recordMsg) : '',
     h('p', { class: 'squares' }, session.results.map(square).join('')),
@@ -555,17 +566,18 @@ function finish() {
           await navigator.share({ text: share });
         } catch (err) {
           if ((err as Error)?.name === 'AbortError') return; // condivisione annullata
-          try { await navigator.clipboard.writeText(share); btn.textContent = 'Copiato!'; } catch { btn.textContent = 'Copia non riuscita'; }
+          try { await navigator.clipboard.writeText(share); btn.textContent = T.copied(); } catch { btn.textContent = T.copyFailed(); }
         }
-      } }, 'Condividi') : h('button', { class: 'primary', onclick: () => startGame(session.kind) }, 'Gioca ancora'),
-      h('button', { class: 'secondary', onclick: () => showHome() }, 'Menu')),
+      } }, T.share()) : h('button', { class: 'primary', onclick: () => startGame(session.kind) }, T.playAgain()),
+      h('button', { class: 'secondary', onclick: () => showHome() }, T.menu())),
   );
 }
 
 // ---------- Avvio ----------
 (async () => {
   panel.className = 'sheet';
-  panel.textContent = 'Carico la mappa…';
+  setLang(lang, false);
+  panel.textContent = T.loading();
   globe = new Globe(document.getElementById('globe')!);
   [data, borders, stats] = await Promise.all([
     loadData(),
@@ -594,5 +606,5 @@ function finish() {
   syncInsets();
   showHome();
 })().catch((e) => {
-  panel.textContent = 'Errore nel caricamento dei dati: ' + e.message;
+  panel.textContent = T.loadError(e.message);
 });

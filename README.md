@@ -11,6 +11,10 @@ npm test           # test su dati e logica di gioco
 npm run build      # versione statica in dist/
 ```
 
+## Lingue
+
+Italiano e inglese, con l'interruttore IT / EN nel menu (la scelta resta salvata nel browser; la prima volta si usa la lingua del browser). I nomi inglesi di stati e capitali vengono da Natural Earth (`NAME_EN`), con pochi ritocchi in `scripts/build-data.mjs`; note e testi delle capitali hanno la versione `*_en` in `data/capitals-overrides.json`.
+
 ## Modalità
 
 - **Trova lo stato**: ti appare un nome, tocchi lo stato. Se sbagli conta quanto eri lontano.

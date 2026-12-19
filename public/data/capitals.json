@@ -11,6 +11,7 @@
    "citta": [
     {
      "nome": "Kabul",
+     "nome_en": "Kabul",
      "lon": 69.1813,
      "lat": 34.5186,
      "wikidata": "Q5838"
@@ -21,6 +22,7 @@
    "citta": [
     {
      "nome": "Luanda",
+     "nome_en": "Luanda",
      "lon": 13.2325,
      "lat": -8.8363,
      "wikidata": "Q3897"
@@ -31,6 +33,7 @@
    "citta": [
     {
      "nome": "Tirana",
+     "nome_en": "Tirana",
      "lon": 19.8189,
      "lat": 41.3275,
      "wikidata": "Q19689"
@@ -41,6 +44,7 @@
    "citta": [
     {
      "nome": "Andorra la Vella",
+     "nome_en": "Andorra la Vella",
      "lon": 1.5165,
      "lat": 42.5,
      "wikidata": "Q1863"
@@ -51,6 +55,7 @@
    "citta": [
     {
      "nome": "Abu Dhabi",
+     "nome_en": "Abu Dhabi",
      "lon": 54.3666,
      "lat": 24.4667,
      "wikidata": "Q1519"
@@ -61,6 +66,7 @@
    "citta": [
     {
      "nome": "Buenos Aires",
+     "nome_en": "Buenos Aires",
      "lon": -58.3995,
      "lat": -34.6006,
      "wikidata": "Q1486"
@@ -71,6 +77,7 @@
    "citta": [
     {
      "nome": "Erevan",
+     "nome_en": "Yerevan",
      "lon": 44.5116,
      "lat": 40.1831,
      "wikidata": "Q1953"
@@ -81,6 +88,7 @@
    "citta": [
     {
      "nome": "Saint John's",
+     "nome_en": "Saint John's",
      "lon": -61.85,
      "lat": 17.118,
      "wikidata": "Q36262"
@@ -91,6 +99,7 @@
    "citta": [
     {
      "nome": "Canberra",
+     "nome_en": "Canberra",
      "lon": 149.129,
      "lat": -35.283,
      "wikidata": "Q3114"
@@ -101,6 +110,7 @@
    "citta": [
     {
      "nome": "Vienna",
+     "nome_en": "Vienna",
      "lon": 16.3647,
      "lat": 48.202,
      "wikidata": "Q1741"
@@ -111,6 +121,7 @@
    "citta": [
     {
      "nome": "Baku",
+     "nome_en": "Baku",
      "lon": 49.8603,
      "lat": 40.3972,
      "wikidata": "Q9248"
@@ -121,23 +132,27 @@
    "citta": [
     {
      "nome": "Gitega",
+     "nome_en": "Gitega",
      "lon": 29.8436,
      "lat": -3.426,
      "wikidata": "Q167551"
     },
     {
      "nome": "Bujumbura",
+     "nome_en": "Bujumbura",
      "lon": 29.36,
      "lat": -3.3761,
      "wikidata": "Q3854"
     }
    ],
-   "nota": "Dal 2019 la capitale politica è Gitega; Bujumbura resta la capitale economica e la città più grande. Accettiamo entrambe."
+   "nota": "Dal 2019 la capitale politica è Gitega; Bujumbura resta la capitale economica e la città più grande. Accettiamo entrambe.",
+   "nota_en": "Since 2019 the political capital is Gitega; Bujumbura remains the economic capital and largest city. Both are accepted."
   },
   "BEL": {
    "citta": [
     {
      "nome": "Bruxelles",
+     "nome_en": "Brussels",
      "lon": 4.3314,
      "lat": 50.8353,
      "wikidata": "Q239"
@@ -148,17 +163,20 @@
    "citta": [
     {
      "nome": "Porto-Novo",
+     "nome_en": "Porto-Novo",
      "lon": 2.6166,
      "lat": 6.4833,
      "wikidata": "Q3799"
     }
    ],
-   "nota": "Porto-Novo è la capitale ufficiale. Cotonou è la sede del governo e la città più grande."
+   "nota": "Porto-Novo è la capitale ufficiale. Cotonou è la sede del governo e la città più grande.",
+   "nota_en": "Porto-Novo is the official capital. Cotonou is the seat of government and the largest city."
   },
   "BFA": {
    "citta": [
     {
      "nome": "Ouagadougou",
+     "nome_en": "Ouagadougou",
      "lon": -1.5267,
      "lat": 12.3723,
      "wikidata": "Q3777"
@@ -169,6 +187,7 @@
    "citta": [
     {
      "nome": "Dacca",
+     "nome_en": "Dhaka",
      "lon": 90.4066,
      "lat": 23.725,
      "wikidata": "Q1354"
@@ -179,6 +198,7 @@
    "citta": [
     {
      "nome": "Sofia",
+     "nome_en": "Sofia",
      "lon": 23.3147,
      "lat": 42.6853,
      "wikidata": "Q472"
@@ -189,6 +209,7 @@
    "citta": [
     {
      "nome": "Manama",
+     "nome_en": "Manama",
      "lon": 50.5831,
      "lat": 26.2361,
      "wikidata": "Q3882"
@@ -199,6 +220,7 @@
    "citta": [
     {
      "nome": "Nassau",
+     "nome_en": "Nassau",
      "lon": -77.35,
      "lat": 25.0834,
      "wikidata": "Q2467"
@@ -209,6 +231,7 @@
    "citta": [
     {
      "nome": "Sarajevo",
+     "nome_en": "Sarajevo",
      "lon": 18.383,
      "lat": 43.85,
      "wikidata": "Q11194"
@@ -219,6 +242,7 @@
    "citta": [
     {
      "nome": "Minsk",
+     "nome_en": "Minsk",
      "lon": 27.5647,
      "lat": 53.9019,
      "wikidata": "Q2280"
@@ -229,6 +253,7 @@
    "citta": [
     {
      "nome": "Belmopan",
+     "nome_en": "Belmopan",
      "lon": -88.7671,
      "lat": 17.252,
      "wikidata": "Q3043"
@@ -239,23 +264,27 @@
    "citta": [
     {
      "nome": "Sucre",
+     "nome_en": "Sucre",
      "lon": -65.2595,
      "lat": -19.041,
      "wikidata": "Q2907"
     },
     {
      "nome": "La Paz",
+     "nome_en": "La Paz",
      "lon": -68.1519,
      "lat": -16.496,
      "wikidata": "Q1491"
     }
    ],
-   "nota": "Sucre è la capitale costituzionale, La Paz la sede del governo."
+   "nota": "Sucre è la capitale costituzionale, La Paz la sede del governo.",
+   "nota_en": "Sucre is the constitutional capital, La Paz is the seat of government."
   },
   "BRA": {
    "citta": [
     {
      "nome": "Brasilia",
+     "nome_en": "Brasília",
      "lon": -47.918,
      "lat": -15.7814,
      "wikidata": "Q2844"
@@ -266,6 +295,7 @@
    "citta": [
     {
      "nome": "Bridgetown",
+     "nome_en": "Bridgetown",
      "lon": -59.6165,
      "lat": 13.102,
      "wikidata": "Q36168"
@@ -276,6 +306,7 @@
    "citta": [
     {
      "nome": "Bandar Seri Begawan",
+     "nome_en": "Bandar Seri Begawan",
      "lon": 114.9333,
      "lat": 4.8833,
      "wikidata": "Q9279"
@@ -286,6 +317,7 @@
    "citta": [
     {
      "nome": "Thimphu",
+     "nome_en": "Thimphu",
      "lon": 89.639,
      "lat": 27.473,
      "wikidata": "Q9270"
@@ -296,6 +328,7 @@
    "citta": [
     {
      "nome": "Gaborone",
+     "nome_en": "Gaborone",
      "lon": 25.9119,
      "lat": -24.6463,
      "wikidata": "Q3919"
@@ -306,6 +339,7 @@
    "citta": [
     {
      "nome": "Bangui",
+     "nome_en": "Bangui",
      "lon": 18.5583,
      "lat": 4.3666,
      "wikidata": "Q3832"
@@ -316,6 +350,7 @@
    "citta": [
     {
      "nome": "Ottawa",
+     "nome_en": "Ottawa",
      "lon": -75.702,
      "lat": 45.4186,
      "wikidata": "Q1930"
@@ -326,6 +361,7 @@
    "citta": [
     {
      "nome": "Berna",
+     "nome_en": "Bern",
      "lon": 7.467,
      "lat": 46.9167,
      "wikidata": "Q70"
@@ -336,6 +372,7 @@
    "citta": [
     {
      "nome": "Santiago del Cile",
+     "nome_en": "Santiago",
      "lon": -70.669,
      "lat": -33.4481,
      "wikidata": "Q2887"
@@ -346,6 +383,7 @@
    "citta": [
     {
      "nome": "Pechino",
+     "nome_en": "Beijing",
      "lon": 116.3863,
      "lat": 39.9308,
      "wikidata": "Q956"
@@ -356,17 +394,20 @@
    "citta": [
     {
      "nome": "Yamoussoukro",
+     "nome_en": "Yamoussoukro",
      "lon": -5.2755,
      "lat": 6.8184,
      "wikidata": "Q3768"
     }
    ],
-   "nota": "Yamoussoukro è la capitale ufficiale dal 1983. Abidjan è la città più grande e ospita molti uffici di governo."
+   "nota": "Yamoussoukro è la capitale ufficiale dal 1983. Abidjan è la città più grande e ospita molti uffici di governo.",
+   "nota_en": "Yamoussoukro has been the official capital since 1983. Abidjan is the largest city and hosts many government offices."
   },
   "CMR": {
    "citta": [
     {
      "nome": "Yaoundé",
+     "nome_en": "Yaoundé",
      "lon": 11.5147,
      "lat": 3.8686,
      "wikidata": "Q3808"
@@ -377,6 +418,7 @@
    "citta": [
     {
      "nome": "Kinshasa",
+     "nome_en": "Kinshasa",
      "lon": 15.313,
      "lat": -4.3278,
      "wikidata": "Q3838"
@@ -387,6 +429,7 @@
    "citta": [
     {
      "nome": "Brazzaville",
+     "nome_en": "Brazzaville",
      "lon": 15.2827,
      "lat": -4.2572,
      "wikidata": "Q3844"
@@ -397,6 +440,7 @@
    "citta": [
     {
      "nome": "Bogotà",
+     "nome_en": "Bogotá",
      "lon": -74.0853,
      "lat": 4.5984,
      "wikidata": "Q2841"
@@ -407,6 +451,7 @@
    "citta": [
     {
      "nome": "Moroni",
+     "nome_en": "Moroni",
      "lon": 43.2402,
      "lat": -11.7042,
      "wikidata": "Q3901"
@@ -417,6 +462,7 @@
    "citta": [
     {
      "nome": "Praia",
+     "nome_en": "Praia",
      "lon": -23.5167,
      "lat": 14.9167,
      "wikidata": "Q3751"
@@ -427,6 +473,7 @@
    "citta": [
     {
      "nome": "San José",
+     "nome_en": "San José",
      "lon": -84.086,
      "lat": 9.937,
      "wikidata": "Q3070"
@@ -437,6 +484,7 @@
    "citta": [
     {
      "nome": "L'Avana",
+     "nome_en": "Havana",
      "lon": -82.3661,
      "lat": 23.1339,
      "wikidata": "Q1563"
@@ -447,6 +495,7 @@
    "citta": [
     {
      "nome": "Nicosia",
+     "nome_en": "Nicosia",
      "lon": 33.3666,
      "lat": 35.1667,
      "wikidata": "Q3856"
@@ -457,6 +506,7 @@
    "citta": [
     {
      "nome": "Praga",
+     "nome_en": "Prague",
      "lon": 14.464,
      "lat": 50.0853,
      "wikidata": "Q1085"
@@ -467,6 +517,7 @@
    "citta": [
     {
      "nome": "Berlino",
+     "nome_en": "Berlin",
      "lon": 13.3996,
      "lat": 52.5238,
      "wikidata": "Q64"
@@ -477,6 +528,7 @@
    "citta": [
     {
      "nome": "Gibuti",
+     "nome_en": "Djibouti",
      "lon": 43.148,
      "lat": 11.595,
      "wikidata": "Q3604"
@@ -487,6 +539,7 @@
    "citta": [
     {
      "nome": "Roseau",
+     "nome_en": "Roseau",
      "lon": -61.387,
      "lat": 15.301,
      "wikidata": "Q36281"
@@ -497,6 +550,7 @@
    "citta": [
     {
      "nome": "Copenaghen",
+     "nome_en": "Copenhagen",
      "lon": 12.5615,
      "lat": 55.6805,
      "wikidata": "Q1748"
@@ -507,6 +561,7 @@
    "citta": [
     {
      "nome": "Santo Domingo",
+     "nome_en": "Santo Domingo",
      "lon": -69.902,
      "lat": 18.472,
      "wikidata": "Q34820"
@@ -517,6 +572,7 @@
    "citta": [
     {
      "nome": "Algeri",
+     "nome_en": "Algiers",
      "lon": 3.0486,
      "lat": 36.765,
      "wikidata": "Q3561"
@@ -527,6 +583,7 @@
    "citta": [
     {
      "nome": "Quito",
+     "nome_en": "Quito",
      "lon": -78.502,
      "lat": -0.213,
      "wikidata": "Q2900"
@@ -537,6 +594,7 @@
    "citta": [
     {
      "nome": "Il Cairo",
+     "nome_en": "Cairo",
      "lon": 31.248,
      "lat": 30.0519,
      "wikidata": "Q85"
@@ -547,6 +605,7 @@
    "citta": [
     {
      "nome": "Asmara",
+     "nome_en": "Asmara",
      "lon": 38.9333,
      "lat": 15.3333,
      "wikidata": "Q3642"
@@ -557,6 +616,7 @@
    "citta": [
     {
      "nome": "Madrid",
+     "nome_en": "Madrid",
      "lon": -3.6853,
      "lat": 40.402,
      "wikidata": "Q2807"
@@ -567,6 +627,7 @@
    "citta": [
     {
      "nome": "Tallinn",
+     "nome_en": "Tallinn",
      "lon": 24.728,
      "lat": 59.4339,
      "wikidata": "Q1770"
@@ -577,6 +638,7 @@
    "citta": [
     {
      "nome": "Addis Abeba",
+     "nome_en": "Addis Ababa",
      "lon": 38.6981,
      "lat": 9.0353,
      "wikidata": "Q3624"
@@ -587,6 +649,7 @@
    "citta": [
     {
      "nome": "Helsinki",
+     "nome_en": "Helsinki",
      "lon": 24.9322,
      "lat": 60.1775,
      "wikidata": "Q1757"
@@ -597,6 +660,7 @@
    "citta": [
     {
      "nome": "Suva",
+     "nome_en": "Suva",
      "lon": 178.4417,
      "lat": -18.133,
      "wikidata": "Q38807"
@@ -607,6 +671,7 @@
    "citta": [
     {
      "nome": "Parigi",
+     "nome_en": "Paris",
      "lon": 2.3314,
      "lat": 48.8686,
      "wikidata": "Q90"
@@ -617,6 +682,7 @@
    "citta": [
     {
      "nome": "Palikir",
+     "nome_en": "Palikir",
      "lon": 158.15,
      "lat": 6.9166,
      "wikidata": "Q42751"
@@ -627,6 +693,7 @@
    "citta": [
     {
      "nome": "Libreville",
+     "nome_en": "Libreville",
      "lon": 9.458,
      "lat": 0.3854,
      "wikidata": "Q3825"
@@ -637,6 +704,7 @@
    "citta": [
     {
      "nome": "Londra",
+     "nome_en": "London",
      "lon": -0.1187,
      "lat": 51.5019,
      "wikidata": "Q84"
@@ -647,6 +715,7 @@
    "citta": [
     {
      "nome": "Tbilisi",
+     "nome_en": "Tbilisi",
      "lon": 44.7888,
      "lat": 41.727,
      "wikidata": "Q994"
@@ -657,6 +726,7 @@
    "citta": [
     {
      "nome": "Accra",
+     "nome_en": "Accra",
      "lon": -0.2187,
      "lat": 5.552,
      "wikidata": "Q3761"
@@ -667,6 +737,7 @@
    "citta": [
     {
      "nome": "Conakry",
+     "nome_en": "Conakry",
      "lon": -13.6822,
      "lat": 9.5335,
      "wikidata": "Q3733"
@@ -677,6 +748,7 @@
    "citta": [
     {
      "nome": "Banjul",
+     "nome_en": "Banjul",
      "lon": -16.5917,
      "lat": 13.4539,
      "wikidata": "Q3726"
@@ -687,6 +759,7 @@
    "citta": [
     {
      "nome": "Bissau",
+     "nome_en": "Bissau",
      "lon": -15.5984,
      "lat": 11.865,
      "wikidata": "Q3739"
@@ -697,23 +770,27 @@
    "citta": [
     {
      "nome": "Malabo",
+     "nome_en": "Malabo",
      "lon": 8.7833,
      "lat": 3.75,
      "wikidata": "Q3818"
     },
     {
      "nome": "Ciudad de la Paz",
+     "nome_en": "Ciudad de la Paz",
      "lon": 10.8225,
      "lat": 1.5889,
      "wikidata": "Q1140136"
     }
    ],
-   "nota": "Con un decreto del gennaio 2026 la capitale passa da Malabo a Ciudad de la Paz, con un anno per trasferire gli uffici. Durante la transizione accettiamo entrambe."
+   "nota": "Con un decreto del gennaio 2026 la capitale passa da Malabo a Ciudad de la Paz, con un anno per trasferire gli uffici. Durante la transizione accettiamo entrambe.",
+   "nota_en": "A January 2026 decree moves the capital from Malabo to Ciudad de la Paz, with one year to relocate offices. Both are accepted during the transition."
   },
   "GRC": {
    "citta": [
     {
      "nome": "Atene",
+     "nome_en": "Athens",
      "lon": 23.7314,
      "lat": 37.9853,
      "wikidata": "Q1524"
@@ -724,6 +801,7 @@
    "citta": [
     {
      "nome": "Saint George's",
+     "nome_en": "St. George's",
      "lon": -61.7416,
      "lat": 12.0526,
      "wikidata": "Q41547"
@@ -734,6 +812,7 @@
    "citta": [
     {
      "nome": "Città del Guatemala",
+     "nome_en": "Guatemala City",
      "lon": -90.5289,
      "lat": 14.6231,
      "wikidata": "Q1555"
@@ -744,6 +823,7 @@
    "citta": [
     {
      "nome": "Georgetown",
+     "nome_en": "Georgetown",
      "lon": -58.167,
      "lat": 6.802,
      "wikidata": "Q10717"
@@ -754,6 +834,7 @@
    "citta": [
     {
      "nome": "Tegucigalpa",
+     "nome_en": "Tegucigalpa",
      "lon": -87.2195,
      "lat": 14.104,
      "wikidata": "Q3238"
@@ -764,6 +845,7 @@
    "citta": [
     {
      "nome": "Zagabria",
+     "nome_en": "Zagreb",
      "lon": 16,
      "lat": 45.8,
      "wikidata": "Q1435"
@@ -774,6 +856,7 @@
    "citta": [
     {
      "nome": "Port-au-Prince",
+     "nome_en": "Port-au-Prince",
      "lon": -72.338,
      "lat": 18.543,
      "wikidata": "Q34261"
@@ -784,6 +867,7 @@
    "citta": [
     {
      "nome": "Budapest",
+     "nome_en": "Budapest",
      "lon": 19.0814,
      "lat": 47.502,
      "wikidata": "Q1781"
@@ -794,17 +878,20 @@
    "citta": [
     {
      "nome": "Giacarta",
+     "nome_en": "Jakarta",
      "lon": 106.8275,
      "lat": -6.1725,
      "wikidata": "Q3630"
     }
    ],
-   "nota": "Giacarta resta la capitale: il trasferimento a Nusantara attende ancora un decreto presidenziale (dicembre 2026)."
+   "nota": "Giacarta resta la capitale: il trasferimento a Nusantara attende ancora un decreto presidenziale (dicembre 2026).",
+   "nota_en": "Jakarta is still the capital: the move to Nusantara is still waiting for a presidential decree (December 2026)."
   },
   "IND": {
    "citta": [
     {
      "nome": "Nuova Delhi",
+     "nome_en": "New Delhi",
      "lon": 77.2,
      "lat": 28.6,
      "wikidata": "Q987"
@@ -815,6 +902,7 @@
    "citta": [
     {
      "nome": "Dublino",
+     "nome_en": "Dublin",
      "lon": -6.2509,
      "lat": 53.335,
      "wikidata": "Q1761"
@@ -825,6 +913,7 @@
    "citta": [
     {
      "nome": "Teheran",
+     "nome_en": "Tehran",
      "lon": 51.4224,
      "lat": 35.6739,
      "wikidata": "Q3616"
@@ -835,6 +924,7 @@
    "citta": [
     {
      "nome": "Baghdad",
+     "nome_en": "Baghdad",
      "lon": 44.3919,
      "lat": 33.3406,
      "wikidata": "Q1530"
@@ -845,6 +935,7 @@
    "citta": [
     {
      "nome": "Reykjavík",
+     "nome_en": "Reykjavík",
      "lon": -21.95,
      "lat": 64.15,
      "wikidata": "Q1764"
@@ -853,12 +944,14 @@
   },
   "ISR": {
    "escludi": true,
-   "nota": "Israele ha proclamato capitale Gerusalemme, ma lo status è conteso e gran parte degli stati, Italia compresa, ha l'ambasciata a Tel Aviv. Escluso dal quiz Capitali."
+   "nota": "Israele ha proclamato capitale Gerusalemme, ma lo status è conteso e gran parte degli stati, Italia compresa, ha l'ambasciata a Tel Aviv. Escluso dal quiz Capitali.",
+   "nota_en": "Israel has proclaimed Jerusalem its capital, but its status is disputed and most countries keep their embassy in Tel Aviv. Not included in the Capitals quiz."
   },
   "ITA": {
    "citta": [
     {
      "nome": "Roma",
+     "nome_en": "Rome",
      "lon": 12.4813,
      "lat": 41.8979,
      "wikidata": "Q220"
@@ -869,6 +962,7 @@
    "citta": [
     {
      "nome": "Kingston",
+     "nome_en": "Kingston",
      "lon": -76.7674,
      "lat": 17.9771,
      "wikidata": "Q34692"
@@ -879,6 +973,7 @@
    "citta": [
     {
      "nome": "Amman",
+     "nome_en": "Amman",
      "lon": 35.9314,
      "lat": 31.952,
      "wikidata": "Q3805"
@@ -889,6 +984,7 @@
    "citta": [
     {
      "nome": "Tokyo",
+     "nome_en": "Tokyo",
      "lon": 139.7495,
      "lat": 35.687,
      "wikidata": "Q1490"
@@ -899,16 +995,22 @@
    "citta": [
     {
      "nome": "Nur-Sultan",
+     "nome_en": "Nur-Sultan",
      "lon": 71.4278,
      "lat": 51.1811,
      "wikidata": "Q1520"
     }
-   ]
+   ],
+   "nome_mostrato": "Astana",
+   "nome_mostrato_en": "Astana",
+   "nota": "Dal settembre 2022 la capitale è tornata a chiamarsi Astana (era Nur-Sultan dal 2019). Natural Earth 5.1.2 usa ancora il nome vecchio.",
+   "nota_en": "Since September 2022 the capital is called Astana again (it was Nur-Sultan from 2019). Natural Earth 5.1.2 still uses the old name."
   },
   "KEN": {
    "citta": [
     {
      "nome": "Nairobi",
+     "nome_en": "Nairobi",
      "lon": 36.8147,
      "lat": -1.2814,
      "wikidata": "Q3870"
@@ -919,6 +1021,7 @@
    "citta": [
     {
      "nome": "Biškek",
+     "nome_en": "Bishkek",
      "lon": 74.5833,
      "lat": 42.875,
      "wikidata": "Q9361"
@@ -929,6 +1032,7 @@
    "citta": [
     {
      "nome": "Phnom Penh",
+     "nome_en": "Phnom Penh",
      "lon": 104.9147,
      "lat": 11.552,
      "wikidata": "Q1850"
@@ -939,6 +1043,7 @@
    "citta": [
     {
      "nome": "Tarawa Sud",
+     "nome_en": "South Tarawa",
      "lon": 173.0176,
      "lat": 1.3382,
      "wikidata": "Q131233"
@@ -949,6 +1054,7 @@
    "citta": [
     {
      "nome": "Basseterre",
+     "nome_en": "Basseterre",
      "lon": -62.717,
      "lat": 17.302,
      "wikidata": "Q41295"
@@ -959,6 +1065,7 @@
    "citta": [
     {
      "nome": "Seul",
+     "nome_en": "Seoul",
      "lon": 126.9978,
      "lat": 37.5683,
      "wikidata": "Q8684"
@@ -969,6 +1076,7 @@
    "citta": [
     {
      "nome": "Al Kuwait",
+     "nome_en": "Kuwait City",
      "lon": 47.9764,
      "lat": 29.3717,
      "wikidata": "Q35178"
@@ -979,6 +1087,7 @@
    "citta": [
     {
      "nome": "Vientiane",
+     "nome_en": "Vientiane",
      "lon": 102.6,
      "lat": 17.9667,
      "wikidata": "Q9326"
@@ -989,6 +1098,7 @@
    "citta": [
     {
      "nome": "Beirut",
+     "nome_en": "Beirut",
      "lon": 35.5078,
      "lat": 33.8739,
      "wikidata": "Q3820"
@@ -999,6 +1109,7 @@
    "citta": [
     {
      "nome": "Monrovia",
+     "nome_en": "Monrovia",
      "lon": -10.7997,
      "lat": 6.3146,
      "wikidata": "Q3748"
@@ -1009,6 +1120,7 @@
    "citta": [
     {
      "nome": "Tripoli",
+     "nome_en": "Tripoli",
      "lon": 13.18,
      "lat": 32.8925,
      "wikidata": "Q3579"
@@ -1019,6 +1131,7 @@
    "citta": [
     {
      "nome": "Castries",
+     "nome_en": "Castries",
      "lon": -61,
      "lat": 14.002,
      "wikidata": "Q41699"
@@ -1029,6 +1142,7 @@
    "citta": [
     {
      "nome": "Vaduz",
+     "nome_en": "Vaduz",
      "lon": 9.5167,
      "lat": 47.1337,
      "wikidata": "Q1844"
@@ -1039,23 +1153,27 @@
    "citta": [
     {
      "nome": "Sri Jayawardenapura Kotte",
+     "nome_en": "Sri Jayawardenepura Kotte",
      "lon": 79.95,
      "lat": 6.9,
      "wikidata": "Q41963"
     },
     {
      "nome": "Colombo",
+     "nome_en": "Colombo",
      "lon": 79.8578,
      "lat": 6.932,
      "wikidata": "Q35381"
     }
    ],
-   "nota": "Sri Jayawardenapura Kotte è la capitale legislativa, Colombo quella esecutiva e commerciale."
+   "nota": "Sri Jayawardenapura Kotte è la capitale legislativa, Colombo quella esecutiva e commerciale.",
+   "nota_en": "Sri Jayawardenepura Kotte is the legislative capital, Colombo the executive and commercial one."
   },
   "LSO": {
    "citta": [
     {
      "nome": "Maseru",
+     "nome_en": "Maseru",
      "lon": 27.4833,
      "lat": -29.3167,
      "wikidata": "Q3909"
@@ -1066,6 +1184,7 @@
    "citta": [
     {
      "nome": "Vilnius",
+     "nome_en": "Vilnius",
      "lon": 25.3166,
      "lat": 54.6834,
      "wikidata": "Q216"
@@ -1076,6 +1195,7 @@
    "citta": [
     {
      "nome": "Lussemburgo",
+     "nome_en": "Luxembourg",
      "lon": 6.13,
      "lat": 49.6117,
      "wikidata": "Q1842"
@@ -1086,6 +1206,7 @@
    "citta": [
     {
      "nome": "Riga",
+     "nome_en": "Riga",
      "lon": 24.1,
      "lat": 56.95,
      "wikidata": "Q1773"
@@ -1096,6 +1217,7 @@
    "citta": [
     {
      "nome": "Rabat",
+     "nome_en": "Rabat",
      "lon": -6.8364,
      "lat": 34.0253,
      "wikidata": "Q3551"
@@ -1106,6 +1228,7 @@
    "citta": [
     {
      "nome": "Principato di Monaco",
+     "nome_en": "Monaco",
      "lon": 7.4069,
      "lat": 43.7396,
      "wikidata": "Q235"
@@ -1116,6 +1239,7 @@
    "citta": [
     {
      "nome": "Chișinău",
+     "nome_en": "Chișinău",
      "lon": 28.8577,
      "lat": 47.005,
      "wikidata": "Q21197"
@@ -1126,6 +1250,7 @@
    "citta": [
     {
      "nome": "Antananarivo",
+     "nome_en": "Antananarivo",
      "lon": 47.5147,
      "lat": -18.9147,
      "wikidata": "Q3915"
@@ -1136,6 +1261,7 @@
    "citta": [
     {
      "nome": "Male",
+     "nome_en": "Malé",
      "lon": 73.4999,
      "lat": 4.1667,
      "wikidata": "Q9347"
@@ -1146,6 +1272,7 @@
    "citta": [
     {
      "nome": "Città del Messico",
+     "nome_en": "Mexico City",
      "lon": -99.1329,
      "lat": 19.4444,
      "wikidata": "Q1489"
@@ -1156,6 +1283,7 @@
    "citta": [
     {
      "nome": "Majuro",
+     "nome_en": "Majuro",
      "lon": 171.38,
      "lat": 7.103,
      "wikidata": "Q12919"
@@ -1166,6 +1294,7 @@
    "citta": [
     {
      "nome": "Skopje",
+     "nome_en": "Skopje",
      "lon": 21.4335,
      "lat": 42,
      "wikidata": "Q384"
@@ -1176,6 +1305,7 @@
    "citta": [
     {
      "nome": "Bamako",
+     "nome_en": "Bamako",
      "lon": -8.002,
      "lat": 12.652,
      "wikidata": "Q3703"
@@ -1186,6 +1316,7 @@
    "citta": [
     {
      "nome": "La Valletta",
+     "nome_en": "Valletta",
      "lon": 14.5147,
      "lat": 35.8997,
      "wikidata": "Q23800"
@@ -1196,17 +1327,20 @@
    "citta": [
     {
      "nome": "Naypyidaw",
+     "nome_en": "Naypyidaw",
      "lon": 96.1167,
      "lat": 19.7685,
      "wikidata": "Q37400"
     }
    ],
-   "nota": "Naypyidaw è la capitale dal 2005-2006. Yangon (Rangoon) era la capitale precedente."
+   "nota": "Naypyidaw è la capitale dal 2005-2006. Yangon (Rangoon) era la capitale precedente.",
+   "nota_en": "Naypyidaw has been the capital since 2005-2006. Yangon (Rangoon) was the previous capital."
   },
   "MNE": {
    "citta": [
     {
      "nome": "Podgorica",
+     "nome_en": "Podgorica",
      "lon": 19.2663,
      "lat": 42.466,
      "wikidata": "Q23564"
@@ -1217,6 +1351,7 @@
    "citta": [
     {
      "nome": "Ulan Bator",
+     "nome_en": "Ulaanbaatar",
      "lon": 106.9147,
      "lat": 47.9186,
      "wikidata": "Q23430"
@@ -1227,6 +1362,7 @@
    "citta": [
     {
      "nome": "Maputo",
+     "nome_en": "Maputo",
      "lon": 32.5872,
      "lat": -25.9533,
      "wikidata": "Q3889"
@@ -1237,6 +1373,7 @@
    "citta": [
     {
      "nome": "Nouakchott",
+     "nome_en": "Nouakchott",
      "lon": -15.9753,
      "lat": 18.0864,
      "wikidata": "Q3688"
@@ -1247,6 +1384,7 @@
    "citta": [
     {
      "nome": "Port Louis",
+     "nome_en": "Port Louis",
      "lon": 57.5,
      "lat": -20.1666,
      "wikidata": "Q3929"
@@ -1257,6 +1395,7 @@
    "citta": [
     {
      "nome": "Lilongwe",
+     "nome_en": "Lilongwe",
      "lon": 33.7833,
      "lat": -13.9833,
      "wikidata": "Q3876"
@@ -1267,17 +1406,20 @@
    "citta": [
     {
      "nome": "Kuala Lumpur",
+     "nome_en": "Kuala Lumpur",
      "lon": 101.698,
      "lat": 3.1686,
      "wikidata": "Q1865"
     }
    ],
-   "nota": "Kuala Lumpur è la capitale. Il governo federale ha sede a Putrajaya."
+   "nota": "Kuala Lumpur è la capitale. Il governo federale ha sede a Putrajaya.",
+   "nota_en": "Kuala Lumpur is the capital. The federal government sits in Putrajaya."
   },
   "NAM": {
    "citta": [
     {
      "nome": "Windhoek",
+     "nome_en": "Windhoek",
      "lon": 17.0835,
      "lat": -22.57,
      "wikidata": "Q3935"
@@ -1288,6 +1430,7 @@
    "citta": [
     {
      "nome": "Niamey",
+     "nome_en": "Niamey",
      "lon": 2.1147,
      "lat": 13.5187,
      "wikidata": "Q3674"
@@ -1298,6 +1441,7 @@
    "citta": [
     {
      "nome": "Abuja",
+     "nome_en": "Abuja",
      "lon": 7.5314,
      "lat": 9.0853,
      "wikidata": "Q3787"
@@ -1308,6 +1452,7 @@
    "citta": [
     {
      "nome": "Managua",
+     "nome_en": "Managua",
      "lon": -86.2704,
      "lat": 12.155,
      "wikidata": "Q3274"
@@ -1318,17 +1463,20 @@
    "citta": [
     {
      "nome": "Amsterdam",
+     "nome_en": "Amsterdam",
      "lon": 4.9147,
      "lat": 52.3519,
      "wikidata": "Q727"
     }
    ],
-   "nota": "Amsterdam è la capitale per costituzione. Governo e parlamento hanno sede all'Aia."
+   "nota": "Amsterdam è la capitale per costituzione. Governo e parlamento hanno sede all'Aia.",
+   "nota_en": "Amsterdam is the capital under the constitution. Government and parliament sit in The Hague."
   },
   "NOR": {
    "citta": [
     {
      "nome": "Oslo",
+     "nome_en": "Oslo",
      "lon": 10.748,
      "lat": 59.9186,
      "wikidata": "Q585"
@@ -1339,6 +1487,7 @@
    "citta": [
     {
      "nome": "Katmandu",
+     "nome_en": "Kathmandu",
      "lon": 85.3147,
      "lat": 27.7186,
      "wikidata": "Q3037"
@@ -1347,12 +1496,14 @@
   },
   "NRU": {
    "escludi": true,
-   "nota": "Nauru non ha una capitale ufficiale. Gli uffici di governo sono nel distretto di Yaren."
+   "nota": "Nauru non ha una capitale ufficiale. Gli uffici di governo sono nel distretto di Yaren.",
+   "nota_en": "Nauru has no official capital. Government offices are in the Yaren district."
   },
   "NZL": {
    "citta": [
     {
      "nome": "Wellington",
+     "nome_en": "Wellington",
      "lon": 174.7833,
      "lat": -41.3,
      "wikidata": "Q23661"
@@ -1363,6 +1514,7 @@
    "citta": [
     {
      "nome": "Mascate",
+     "nome_en": "Muscat",
      "lon": 58.5933,
      "lat": 23.6133,
      "wikidata": "Q3826"
@@ -1373,6 +1525,7 @@
    "citta": [
     {
      "nome": "Islamabad",
+     "nome_en": "Islamabad",
      "lon": 73.1647,
      "lat": 33.7019,
      "wikidata": "Q1362"
@@ -1383,6 +1536,7 @@
    "citta": [
     {
      "nome": "Panama",
+     "nome_en": "Panama City",
      "lon": -79.535,
      "lat": 8.97,
      "wikidata": "Q3306"
@@ -1393,6 +1547,7 @@
    "citta": [
     {
      "nome": "Lima",
+     "nome_en": "Lima",
      "lon": -77.052,
      "lat": -12.0461,
      "wikidata": "Q2868"
@@ -1403,6 +1558,7 @@
    "citta": [
     {
      "nome": "Manila",
+     "nome_en": "Manila",
      "lon": 120.9803,
      "lat": 14.6061,
      "wikidata": "Q1461"
@@ -1413,18 +1569,22 @@
    "citta": [
     {
      "nome": "Melekeok",
+     "nome_en": "Melekeok",
      "lon": 134.6265,
      "lat": 7.4874,
      "wikidata": "Q154002"
     }
    ],
    "nome_mostrato": "Ngerulmud",
-   "nota": "La capitale è Ngerulmud, nello stato di Melekeok (dal 2006). Il punto usato è quello di Melekeok in Natural Earth, a circa 1,5 km. Da verificare con Wikidata."
+   "nome_mostrato_en": "Ngerulmud",
+   "nota": "La capitale è Ngerulmud, nello stato di Melekeok (dal 2006). Il punto usato è quello di Melekeok in Natural Earth, a circa 1,5 km.",
+   "nota_en": "The capital is Ngerulmud, in the state of Melekeok (since 2006). The point used is Melekeok's in Natural Earth, about 1.5 km away."
   },
   "PNG": {
    "citta": [
     {
      "nome": "Port Moresby",
+     "nome_en": "Port Moresby",
      "lon": 147.1925,
      "lat": -9.4647,
      "wikidata": "Q36526"
@@ -1435,6 +1595,7 @@
    "citta": [
     {
      "nome": "Varsavia",
+     "nome_en": "Warsaw",
      "lon": 20.9981,
      "lat": 52.2519,
      "wikidata": "Q270"
@@ -1445,6 +1606,7 @@
    "citta": [
     {
      "nome": "Pyongyang",
+     "nome_en": "Pyongyang",
      "lon": 125.7527,
      "lat": 39.0214,
      "wikidata": "Q18808"
@@ -1455,6 +1617,7 @@
    "citta": [
     {
      "nome": "Lisbona",
+     "nome_en": "Lisbon",
      "lon": -9.1468,
      "lat": 38.7247,
      "wikidata": "Q597"
@@ -1465,6 +1628,7 @@
    "citta": [
     {
      "nome": "Asunción",
+     "nome_en": "Asunción",
      "lon": -57.6435,
      "lat": -25.2945,
      "wikidata": "Q2933"
@@ -1473,12 +1637,14 @@
   },
   "PSE": {
    "escludi": true,
-   "nota": "La Palestina rivendica Gerusalemme Est come capitale; gli uffici amministrativi sono a Ramallah. Escluso dal quiz Capitali."
+   "nota": "La Palestina rivendica Gerusalemme Est come capitale; gli uffici amministrativi sono a Ramallah. Escluso dal quiz Capitali.",
+   "nota_en": "Palestine claims East Jerusalem as its capital; the administrative offices are in Ramallah. Not included in the Capitals quiz."
   },
   "QAT": {
    "citta": [
     {
      "nome": "Doha",
+     "nome_en": "Doha",
      "lon": 51.533,
      "lat": 25.2866,
      "wikidata": "Q3861"
@@ -1489,6 +1655,7 @@
    "citta": [
     {
      "nome": "Bucarest",
+     "nome_en": "Bucharest",
      "lon": 26.098,
      "lat": 44.4353,
      "wikidata": "Q19660"
@@ -1499,6 +1666,7 @@
    "citta": [
     {
      "nome": "Mosca",
+     "nome_en": "Moscow",
      "lon": 37.6136,
      "lat": 55.7541,
      "wikidata": "Q649"
@@ -1509,6 +1677,7 @@
    "citta": [
     {
      "nome": "Kigali",
+     "nome_en": "Kigali",
      "lon": 30.0586,
      "lat": -1.9516,
      "wikidata": "Q3859"
@@ -1519,6 +1688,7 @@
    "citta": [
     {
      "nome": "Riad",
+     "nome_en": "Riyadh",
      "lon": 46.7708,
      "lat": 24.6428,
      "wikidata": "Q3692"
@@ -1529,6 +1699,7 @@
    "citta": [
     {
      "nome": "Khartum",
+     "nome_en": "Khartoum",
      "lon": 32.5322,
      "lat": 15.59,
      "wikidata": "Q1963"
@@ -1539,6 +1710,7 @@
    "citta": [
     {
      "nome": "Dakar",
+     "nome_en": "Dakar",
      "lon": -17.4751,
      "lat": 14.7178,
      "wikidata": "Q3718"
@@ -1549,6 +1721,7 @@
    "citta": [
     {
      "nome": "Singapore",
+     "nome_en": "Singapore",
      "lon": 103.8539,
      "lat": 1.295,
      "wikidata": "Q334"
@@ -1559,6 +1732,7 @@
    "citta": [
     {
      "nome": "Honiara",
+     "nome_en": "Honiara",
      "lon": 159.9498,
      "lat": -9.438,
      "wikidata": "Q40921"
@@ -1569,6 +1743,7 @@
    "citta": [
     {
      "nome": "Freetown",
+     "nome_en": "Freetown",
      "lon": -13.2362,
      "lat": 8.472,
      "wikidata": "Q3780"
@@ -1579,6 +1754,7 @@
    "citta": [
     {
      "nome": "San Salvador",
+     "nome_en": "San Salvador",
      "lon": -89.205,
      "lat": 13.7119,
      "wikidata": "Q3110"
@@ -1589,6 +1765,7 @@
    "citta": [
     {
      "nome": "Città di San Marino",
+     "nome_en": "San Marino",
      "lon": 12.4418,
      "lat": 43.9361,
      "wikidata": "Q1848"
@@ -1599,6 +1776,7 @@
    "citta": [
     {
      "nome": "Mogadiscio",
+     "nome_en": "Mogadishu",
      "lon": 45.3647,
      "lat": 2.0686,
      "wikidata": "Q2449"
@@ -1609,6 +1787,7 @@
    "citta": [
     {
      "nome": "Belgrado",
+     "nome_en": "Belgrade",
      "lon": 20.466,
      "lat": 44.8206,
      "wikidata": "Q3711"
@@ -1619,6 +1798,7 @@
    "citta": [
     {
      "nome": "Giuba",
+     "nome_en": "Juba",
      "lon": 31.58,
      "lat": 4.83,
      "wikidata": "Q1947"
@@ -1629,6 +1809,7 @@
    "citta": [
     {
      "nome": "São Tomé",
+     "nome_en": "São Tomé",
      "lon": 6.7333,
      "lat": 0.3334,
      "wikidata": "Q3932"
@@ -1639,6 +1820,7 @@
    "citta": [
     {
      "nome": "Paramaribo",
+     "nome_en": "Paramaribo",
      "lon": -55.167,
      "lat": 5.835,
      "wikidata": "Q3001"
@@ -1649,6 +1831,7 @@
    "citta": [
     {
      "nome": "Bratislava",
+     "nome_en": "Bratislava",
      "lon": 17.117,
      "lat": 48.15,
      "wikidata": "Q1780"
@@ -1659,6 +1842,7 @@
    "citta": [
     {
      "nome": "Lubiana",
+     "nome_en": "Ljubljana",
      "lon": 14.515,
      "lat": 46.0553,
      "wikidata": "Q437"
@@ -1669,6 +1853,7 @@
    "citta": [
     {
      "nome": "Stoccolma",
+     "nome_en": "Stockholm",
      "lon": 18.0954,
      "lat": 59.3527,
      "wikidata": "Q1754"
@@ -1679,23 +1864,27 @@
    "citta": [
     {
      "nome": "Mbabane",
+     "nome_en": "Mbabane",
      "lon": 31.1333,
      "lat": -26.3167,
      "wikidata": "Q3904"
     },
     {
      "nome": "Lobamba",
+     "nome_en": "Lobamba",
      "lon": 31.2,
      "lat": -26.4667,
      "wikidata": "Q101418"
     }
    ],
-   "nota": "Mbabane è la capitale amministrativa, Lobamba quella reale e legislativa."
+   "nota": "Mbabane è la capitale amministrativa, Lobamba quella reale e legislativa.",
+   "nota_en": "Mbabane is the administrative capital, Lobamba the royal and legislative one."
   },
   "SYC": {
    "citta": [
     {
      "nome": "Victoria",
+     "nome_en": "Victoria",
      "lon": 55.45,
      "lat": -4.6166,
      "wikidata": "Q3940"
@@ -1706,6 +1895,7 @@
    "citta": [
     {
      "nome": "Damasco",
+     "nome_en": "Damascus",
      "lon": 36.2981,
      "lat": 33.502,
      "wikidata": "Q3766"
@@ -1716,6 +1906,7 @@
    "citta": [
     {
      "nome": "N’Djamena",
+     "nome_en": "N'Djamena",
      "lon": 15.0472,
      "lat": 12.115,
      "wikidata": "Q3659"
@@ -1726,6 +1917,7 @@
    "citta": [
     {
      "nome": "Lomé",
+     "nome_en": "Lomé",
      "lon": 1.2208,
      "lat": 6.1339,
      "wikidata": "Q3792"
@@ -1736,6 +1928,7 @@
    "citta": [
     {
      "nome": "Bangkok",
+     "nome_en": "Bangkok",
      "lon": 100.5147,
      "lat": 13.7519,
      "wikidata": "Q1861"
@@ -1746,6 +1939,7 @@
    "citta": [
     {
      "nome": "Dušanbe",
+     "nome_en": "Dushanbe",
      "lon": 68.7739,
      "lat": 38.56,
      "wikidata": "Q9365"
@@ -1756,6 +1950,7 @@
    "citta": [
     {
      "nome": "Aşgabat",
+     "nome_en": "Ashgabat",
      "lon": 58.3833,
      "lat": 37.95,
      "wikidata": "Q23438"
@@ -1766,6 +1961,7 @@
    "citta": [
     {
      "nome": "Dili",
+     "nome_en": "Dili",
      "lon": 125.5795,
      "lat": -8.5594,
      "wikidata": "Q9310"
@@ -1776,6 +1972,7 @@
    "citta": [
     {
      "nome": "Nukuʻalofa",
+     "nome_en": "Nuku'alofa",
      "lon": -175.2206,
      "lat": -21.1385,
      "wikidata": "Q38834"
@@ -1786,6 +1983,7 @@
    "citta": [
     {
      "nome": "Port of Spain",
+     "nome_en": "Port of Spain",
      "lon": -61.517,
      "lat": 10.652,
      "wikidata": "Q39178"
@@ -1796,6 +1994,7 @@
    "citta": [
     {
      "nome": "Tunisi",
+     "nome_en": "Tunis",
      "lon": 10.1797,
      "lat": 36.8028,
      "wikidata": "Q3572"
@@ -1806,6 +2005,7 @@
    "citta": [
     {
      "nome": "Ankara",
+     "nome_en": "Ankara",
      "lon": 32.8624,
      "lat": 39.9292,
      "wikidata": "Q3640"
@@ -1816,6 +2016,7 @@
    "citta": [
     {
      "nome": "Funafuti",
+     "nome_en": "Funafuti",
      "lon": 179.2166,
      "lat": -8.5167,
      "wikidata": "Q34126"
@@ -1826,17 +2027,20 @@
    "citta": [
     {
      "nome": "Dodoma",
+     "nome_en": "Dodoma",
      "lon": 35.75,
      "lat": -6.1833,
      "wikidata": "Q3866"
     }
    ],
-   "nota": "Dodoma è la capitale ufficiale. Dar es Salaam è la città più grande ed era la capitale precedente."
+   "nota": "Dodoma è la capitale ufficiale. Dar es Salaam è la città più grande ed era la capitale precedente.",
+   "nota_en": "Dodoma is the official capital. Dar es Salaam is the largest city and the former capital."
   },
   "UGA": {
    "citta": [
     {
      "nome": "Kampala",
+     "nome_en": "Kampala",
      "lon": 32.5814,
      "lat": 0.3186,
      "wikidata": "Q3894"
@@ -1847,6 +2051,7 @@
    "citta": [
     {
      "nome": "Kiev",
+     "nome_en": "Kyiv",
      "lon": 30.5147,
      "lat": 50.4353,
      "wikidata": "Q1899"
@@ -1857,6 +2062,7 @@
    "citta": [
     {
      "nome": "Montevideo",
+     "nome_en": "Montevideo",
      "lon": -56.173,
      "lat": -34.8561,
      "wikidata": "Q1335"
@@ -1867,6 +2073,7 @@
    "citta": [
     {
      "nome": "Washington",
+     "nome_en": "Washington",
      "lon": -77.0114,
      "lat": 38.9015,
      "wikidata": "Q61"
@@ -1877,6 +2084,7 @@
    "citta": [
     {
      "nome": "Tashkent",
+     "nome_en": "Tashkent",
      "lon": 69.293,
      "lat": 41.3136,
      "wikidata": "Q269"
@@ -1887,6 +2095,7 @@
    "citta": [
     {
      "nome": "Città del Vaticano",
+     "nome_en": "Vatican City",
      "lon": 12.4534,
      "lat": 41.9033,
      "wikidata": "Q237"
@@ -1897,6 +2106,7 @@
    "citta": [
     {
      "nome": "Kingstown",
+     "nome_en": "Kingstown",
      "lon": -61.2121,
      "lat": 13.1483,
      "wikidata": "Q41474"
@@ -1907,6 +2117,7 @@
    "citta": [
     {
      "nome": "Caracas",
+     "nome_en": "Caracas",
      "lon": -66.919,
      "lat": 10.5029,
      "wikidata": "Q1533"
@@ -1917,6 +2128,7 @@
    "citta": [
     {
      "nome": "Hanoi",
+     "nome_en": "Hanoi",
      "lon": 105.8481,
      "lat": 21.0353,
      "wikidata": "Q1858"
@@ -1927,6 +2139,7 @@
    "citta": [
     {
      "nome": "Port Vila",
+     "nome_en": "Port Vila",
      "lon": 168.3166,
      "lat": -17.7334,
      "wikidata": "Q37806"
@@ -1937,6 +2150,7 @@
    "citta": [
     {
      "nome": "Apia",
+     "nome_en": "Apia",
      "lon": -171.7386,
      "lat": -13.8415,
      "wikidata": "Q36260"
@@ -1947,40 +2161,47 @@
    "citta": [
     {
      "nome": "Sana'a",
+     "nome_en": "Sanaa",
      "lon": 44.2046,
      "lat": 15.3567,
      "wikidata": "Q2471"
     }
    ],
-   "nota": "Sana'a è la capitale per costituzione, ma è controllata dagli Huthi: il governo riconosciuto opera da Aden, indicata come capitale provvisoria."
+   "nota": "Sana'a è la capitale per costituzione, ma è controllata dagli Huthi: il governo riconosciuto opera da Aden, indicata come capitale provvisoria.",
+   "nota_en": "Sana'a is the capital under the constitution, but it is held by the Houthis: the recognised government works from Aden, named the provisional capital."
   },
   "ZAF": {
    "citta": [
     {
      "nome": "Pretoria",
+     "nome_en": "Pretoria",
      "lon": 28.2275,
      "lat": -25.705,
      "wikidata": "Q3926"
     },
     {
      "nome": "Città del Capo",
+     "nome_en": "Cape Town",
      "lon": 18.433,
      "lat": -33.9181,
      "wikidata": "Q5465"
     },
     {
      "nome": "Bloemfontein",
+     "nome_en": "Bloemfontein",
      "lon": 26.2299,
      "lat": -29.12,
      "wikidata": "Q37701"
     }
    ],
-   "nota": "Il Sudafrica ha tre capitali: Pretoria (governo), Città del Capo (parlamento), Bloemfontein (giustizia). Johannesburg, segnata come capitale in Natural Earth, non lo è."
+   "nota": "Il Sudafrica ha tre capitali: Pretoria (governo), Città del Capo (parlamento), Bloemfontein (giustizia). Johannesburg, segnata come capitale in Natural Earth, non lo è.",
+   "nota_en": "South Africa has three capitals: Pretoria (executive), Cape Town (parliament), Bloemfontein (judiciary). Johannesburg, marked as a capital in Natural Earth, is not one."
   },
   "ZMB": {
    "citta": [
     {
      "nome": "Lusaka",
+     "nome_en": "Lusaka",
      "lon": 28.2814,
      "lat": -15.4147,
      "wikidata": "Q3881"
@@ -1991,6 +2212,7 @@
    "citta": [
     {
      "nome": "Harare",
+     "nome_en": "Harare",
      "lon": 31.0428,
      "lat": -17.8158,
      "wikidata": "Q3921"

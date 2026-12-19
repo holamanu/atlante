@@ -273,3 +273,5 @@ svg.shape path { fill: var(--accent); }
 .dots-row i { transition: background .3s, opacity .3s, transform .3s; }
 .dots-row i.now { transform: scale(1.35); }
 .end-score strong { background: linear-gradient(180deg, #fff, #f5d48a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.home .top .lang { margin-left: auto; align-self: flex-start; }
+.seg.lang button { padding: 5px 10px; font-size: 12px; font-weight: 600; letter-spacing: .04em; }

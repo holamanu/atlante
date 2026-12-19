@@ -1,3 +1,4 @@
+import { T } from './i18n';
 import { geoContains, geoDistance } from 'd3-geo';
 import type { CountryFeature } from './data';
 
@@ -35,5 +36,4 @@ function kmToSegment(p: LonLat, a: LonLat, b: LonLat): number {
   return best;
 }
 
-export const formatKm = (km: number) =>
-  km < 1 ? 'meno di 1 km' : `${Math.round(km).toLocaleString('it-IT')} km`;
+export const formatKm = (km: number) => T.km(km);

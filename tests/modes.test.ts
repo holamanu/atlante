@@ -5,6 +5,9 @@ import { borderOf, makeRoutes, minSteps, scoreRoute, shortestPath, type Borders 
 import { INDICATORS, makeDuels, statOf, winner, type StatsFile } from '../src/stats';
 import { REGIONS } from '../src/regions';
 import { seeded } from '../src/rng';
+import { setLang } from '../src/i18n';
+
+setLang('it', false);
 
 const read = (p: string) => JSON.parse(fs.readFileSync(new URL('../public/data/' + p, import.meta.url), 'utf8'));
 const data = buildData(read('countries.topo.json'), read('capitals.json'), read('meta.json'));
@@ -93,5 +96,31 @@ describe('statistiche della Banca Mondiale', () => {
     expect(f('SP.POP.TOTL', 34109)).toBe('34.109 abitanti');
     expect(f('AG.SRF.TOTL.K2', 302070)).toBe('302.070 km²');
     expect(f('SP.DYN.LE00.IN', 84)).toBe('84 anni');
+  });
+});
+
+describe('inglese', () => {
+  it('ogni stato e ogni capitale ha il nome inglese', async () => {
+    const { capitalPrimary, capitalNote } = await import('../src/data');
+    setLang('en', false);
+    try {
+      for (const c of data.playable) {
+        expect(c.feature.properties.nome_en, c.id).toBeTruthy();
+        if (!c.capitale?.escludi) expect(capitalPrimary(c), c.id).toMatch(/\S/);
+        if (c.capitale?.nota) expect(c.capitale.nota_en, c.id).toBeTruthy();
+      }
+      const by = (id: string) => data.byId.get(id)!;
+      expect(by('ITA').nome).toBe('Italy');
+      expect(capitalPrimary(by('ITA'))).toBe('Rome');
+      expect(capitalPrimary(by('KAZ'))).toBe('Astana');
+      expect(by('DEU').regione).toBe('Western Europe');
+      expect(capitalNote(by('NRU'))).toMatch(/Nauru has no official capital/);
+      expect(INDICATORS[0].unita(58943146)).toBe('58.9 million people');
+      expect(INDICATORS[0].domanda).toBe('Which has more people?');
+    } finally {
+      setLang('it', false);
+    }
+    expect(data.byId.get('ITA')!.nome).toBe('Italia');
+    expect(capitalPrimary(data.byId.get('KAZ')!)).toBe('Astana');
   });
 });

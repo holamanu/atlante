@@ -17,6 +17,8 @@ const playable = new Set([...un.membri, ...un.osservatori]);
 // Codici Natural Earth che differiscono da ISO 3166-1
 const neToIso = { SDS: 'SSD', PSX: 'PSE' };
 const isoOf = (p) => neToIso[p.ADM0_A3] ?? p.ADM0_A3;
+// Nome inglese: NAME_EN di Natural Earth, con il nome corrente più comune dove NE usa una forma lunga o vecchia
+const nameEn = { CHN: 'China', USA: 'United States', CZE: 'Czechia', FSM: 'Micronesia', TLS: 'Timor-Leste' };
 
 const countries = readJSON(src('ne_10m_admin_0_countries_ita.geojson'));
 const places = readJSON(src('ne_10m_populated_places.geojson'));
@@ -36,6 +38,7 @@ for (const f of countries.features) {
     properties: {
       id: iso,
       nome: p.NAME_IT,
+      nome_en: nameEn[iso] ?? p.NAME_EN,
       continente: p.CONTINENT,
       regione: p.SUBREGION,
       gioca: isPlayable ? 1 : 0,
@@ -95,19 +98,19 @@ for (const f of places.features) {
   const p = f.properties;
   if (!['Admin-0 capital', 'Admin-0 capital alt'].includes(p.FEATURECLA)) continue;
   const iso = neToIso[p.ADM0_A3] ?? p.ADM0_A3;
-  (byCountry[iso] ??= []).push({ nome: p.NAME_IT, lon: +p.LONGITUDE.toFixed(4), lat: +p.LATITUDE.toFixed(4), wikidata: p.WIKIDATAID });
+  (byCountry[iso] ??= []).push({ nome: p.NAME_IT, nome_en: p.NAME_EN, lon: +p.LONGITUDE.toFixed(4), lat: +p.LATITUDE.toFixed(4), wikidata: p.WIKIDATAID });
 }
 const capitals = {};
 for (const iso of [...playable].sort()) {
   const o = overrides[iso];
-  if (o?.escludi) { capitals[iso] = { escludi: true, nota: o.nota }; continue; }
+  if (o?.escludi) { capitals[iso] = { escludi: true, nota: o.nota, nota_en: o.nota_en }; continue; }
   const cands = byCountry[iso] ?? [];
   let chosen;
   if (o) {
-    const all = [...cands, ...places.features.filter((f) => f.properties.ADM0_A3 === iso).map((f) => ({ nome: f.properties.NAME_IT, lon: +f.properties.LONGITUDE.toFixed(4), lat: +f.properties.LATITUDE.toFixed(4), wikidata: f.properties.WIKIDATAID }))];
+    const all = [...cands, ...places.features.filter((f) => f.properties.ADM0_A3 === iso).map((f) => ({ nome: f.properties.NAME_IT, nome_en: f.properties.NAME_EN, lon: +f.properties.LONGITUDE.toFixed(4), lat: +f.properties.LATITUDE.toFixed(4), wikidata: f.properties.WIKIDATAID }))];
     chosen = o.risposte.map((n) => all.find((c) => c.nome === n) ?? (report.errori.push(`${iso}: città "${n}" non trovata in Natural Earth`), null)).filter(Boolean);
     // Città assenti da Natural Earth (per esempio capitali nuove): coordinate con fonte dichiarata
-    for (const x of o.citta_extra ?? []) chosen.push({ nome: x.nome, lon: x.lon, lat: x.lat, wikidata: x.wikidata });
+    for (const x of o.citta_extra ?? []) chosen.push({ nome: x.nome, nome_en: x.nome_en, lon: x.lon, lat: x.lat, wikidata: x.wikidata });
   } else {
     const main = (places.features.filter((f) => f.properties.FEATURECLA === 'Admin-0 capital' && (neToIso[f.properties.ADM0_A3] ?? f.properties.ADM0_A3) === iso));
     if (main.length !== 1) { report.errori.push(`${iso}: ${main.length} capitali in Natural Earth e nessuna decisione in capitals-overrides.json`); continue; }
@@ -115,7 +118,11 @@ for (const iso of [...playable].sort()) {
   }
   const entry = { citta: chosen };
   if (o?.nome_mostrato) entry.nome_mostrato = o.nome_mostrato;
+  if (o?.nome_mostrato_en) entry.nome_mostrato_en = o.nome_mostrato_en;
   if (o?.nota) entry.nota = o.nota;
+  if (o?.nota_en) entry.nota_en = o.nota_en;
+  if (o?.nota && !o.nota_en) report.errori.push(`${iso}: nota senza versione inglese`);
+  for (const c of chosen) if (!c.nome_en) report.errori.push(`${iso}: ${c.nome} senza nome inglese`);
   capitals[iso] = entry;
 }
 // Bandiere: SVG dal pacchetto flag-icons (MIT), solo per gli stati giocabili

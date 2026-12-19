@@ -1,6 +1,7 @@
 // "Chi ne ha di più?": confronta due stati su un dato della Banca Mondiale.
 import type { Country, GameData } from './data';
 import { shuffle } from './rng';
+import { L, fmt } from './i18n';
 
 export interface StatsFile { fonte: string; licenza: string; aggiornato: string; valori: Record<string, Record<string, [number, number]>> }
 
@@ -13,22 +14,31 @@ export interface Indicator {
   vicini: (a: number, b: number) => boolean;
   /** Dati più vecchi di così non si usano (anni prima dell'aggiornamento). */
   maxEta?: number;
+  /** Ha senso dire "N volte tanto" (non per percentuali e anni). */
+  multiplo?: boolean;
 }
 
-const nf = (d = 0) => new Intl.NumberFormat('it-IT', { maximumFractionDigits: d, minimumFractionDigits: 0 });
 const big = (v: number) =>
-  v >= 1e9 ? `${nf(2).format(v / 1e9)} miliardi` : v >= 1e6 ? `${nf(1).format(v / 1e6)} milioni` : nf().format(Math.round(v));
+  v >= 1e9 ? `${fmt(v / 1e9, 2)} ${L('miliardi', 'billion')}` : v >= 1e6 ? `${fmt(v / 1e6, 1)} ${L('milioni', 'million')}` : fmt(Math.round(v));
 const ratio = (min: number) => (a: number, b: number) => Math.max(a, b) < Math.min(a, b) * min;
 const diff = (min: number) => (a: number, b: number) => Math.abs(a - b) < min;
+const di = (v: number) => (v >= 1e6 ? L(' di', '') : '');
 
 export const INDICATORS: Indicator[] = [
-  { codice: 'SP.POP.TOTL', domanda: 'Chi ha più abitanti?', nome: 'Popolazione', unita: (v) => `${big(v)}${v >= 1e6 ? ' di' : ''} abitanti`, vicini: ratio(1.15) },
-  { codice: 'NY.GDP.PCAP.CD', domanda: 'Chi ha il PIL per abitante più alto?', nome: 'PIL per abitante (US$ correnti)', unita: (v) => `${nf().format(Math.round(v))} $ a testa`, vicini: ratio(1.2), maxEta: 5 },
-  { codice: 'SP.DYN.LE00.IN', domanda: 'Dove si vive più a lungo?', nome: 'Speranza di vita alla nascita', unita: (v) => `${nf(1).format(v)} anni`, vicini: diff(2) },
-  { codice: 'AG.SRF.TOTL.K2', domanda: 'Chi è più grande?', nome: 'Superficie totale', unita: (v) => `${big(v)}${v >= 1e6 ? ' di' : ''} km²`, vicini: ratio(1.15) },
-  { codice: 'EN.POP.DNST', domanda: 'Chi è più densamente popolato?', nome: 'Densità di popolazione', unita: (v) => `${nf(v < 10 ? 1 : 0).format(v)} abitanti per km²`, vicini: ratio(1.2) },
-  { codice: 'AG.LND.FRST.ZS', domanda: 'Chi ha più foreste, in proporzione al territorio?', nome: 'Foreste (% del territorio)', unita: (v) => `${nf(1).format(v)}% di foreste`, vicini: diff(6) },
-  { codice: 'SP.URB.TOTL.IN.ZS', domanda: 'Chi ha più abitanti in città, in proporzione?', nome: 'Popolazione urbana (% del totale)', unita: (v) => `${nf(1).format(v)}% in città`, vicini: diff(6) },
+  { codice: 'SP.POP.TOTL', get domanda() { return L('Chi ha più abitanti?', 'Which has more people?'); }, get nome() { return L('Popolazione', 'Population'); },
+    unita: (v) => `${big(v)}${di(v)} ${L('abitanti', 'people')}`, vicini: ratio(1.15), multiplo: true },
+  { codice: 'NY.GDP.PCAP.CD', get domanda() { return L('Chi ha il PIL per abitante più alto?', 'Which has the higher GDP per person?'); }, get nome() { return L('PIL per abitante (US$ correnti)', 'GDP per person (current US$)'); },
+    unita: (v) => L(`${fmt(Math.round(v))} $ a testa`, `$${fmt(Math.round(v))} per person`), vicini: ratio(1.2), maxEta: 5, multiplo: true },
+  { codice: 'SP.DYN.LE00.IN', get domanda() { return L('Dove si vive più a lungo?', 'Where do people live longer?'); }, get nome() { return L('Speranza di vita alla nascita', 'Life expectancy at birth'); },
+    unita: (v) => `${fmt(v, 1)} ${L('anni', 'years')}`, vicini: diff(2) },
+  { codice: 'AG.SRF.TOTL.K2', get domanda() { return L('Chi è più grande?', 'Which is bigger?'); }, get nome() { return L('Superficie totale', 'Total area'); },
+    unita: (v) => `${big(v)}${di(v)} km²`, vicini: ratio(1.15), multiplo: true },
+  { codice: 'EN.POP.DNST', get domanda() { return L('Chi è più densamente popolato?', 'Which is more densely populated?'); }, get nome() { return L('Densità di popolazione', 'Population density'); },
+    unita: (v) => `${fmt(v, v < 10 ? 1 : 0)} ${L('abitanti per km²', 'people per km²')}`, vicini: ratio(1.2), multiplo: true },
+  { codice: 'AG.LND.FRST.ZS', get domanda() { return L('Chi ha più foreste, in proporzione al territorio?', 'Which has more forest, as a share of its land?'); }, get nome() { return L('Foreste (% del territorio)', 'Forest (% of land area)'); },
+    unita: (v) => `${fmt(v, 1)}% ${L('di foreste', 'forest')}`, vicini: diff(6) },
+  { codice: 'SP.URB.TOTL.IN.ZS', get domanda() { return L('Chi ha più abitanti in città, in proporzione?', 'Which has more of its people living in cities?'); }, get nome() { return L('Popolazione urbana (% del totale)', 'Urban population (% of total)'); },
+    unita: (v) => `${fmt(v, 1)}% ${L('in città', 'in cities')}`, vicini: diff(6) },
 ];
 
 export interface Duel { ind: Indicator; a: Country; b: Country; va: [number, number]; vb: [number, number] }

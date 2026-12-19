@@ -1,101 +1,118 @@
 {
-  "_nota": "Correzioni e decisioni sulle capitali rispetto a Natural Earth. Ogni voce dice perché. 'risposte' = città accettate come risposta giusta (nomi italiani di Natural Earth). 'escludi' = lo stato non compare nel quiz Capitali.",
+  "_nota": "Correzioni e decisioni sulle capitali rispetto a Natural Earth. Ogni voce dice perché. 'risposte' = città accettate come risposta giusta (nomi italiani di Natural Earth). 'escludi' = lo stato non compare nel quiz Capitali. I campi *_en sono la versione inglese mostrata nel gioco in inglese.",
   "ZAF": {
     "risposte": [
       "Pretoria",
       "Città del Capo",
       "Bloemfontein"
     ],
-    "nota": "Il Sudafrica ha tre capitali: Pretoria (governo), Città del Capo (parlamento), Bloemfontein (giustizia). Johannesburg, segnata come capitale in Natural Earth, non lo è."
+    "nota": "Il Sudafrica ha tre capitali: Pretoria (governo), Città del Capo (parlamento), Bloemfontein (giustizia). Johannesburg, segnata come capitale in Natural Earth, non lo è.",
+    "nota_en": "South Africa has three capitals: Pretoria (executive), Cape Town (parliament), Bloemfontein (judiciary). Johannesburg, marked as a capital in Natural Earth, is not one."
   },
   "BOL": {
     "risposte": [
       "Sucre",
       "La Paz"
     ],
-    "nota": "Sucre è la capitale costituzionale, La Paz la sede del governo."
+    "nota": "Sucre è la capitale costituzionale, La Paz la sede del governo.",
+    "nota_en": "Sucre is the constitutional capital, La Paz is the seat of government."
   },
   "CIV": {
     "risposte": [
       "Yamoussoukro"
     ],
-    "nota": "Yamoussoukro è la capitale ufficiale dal 1983. Abidjan è la città più grande e ospita molti uffici di governo."
+    "nota": "Yamoussoukro è la capitale ufficiale dal 1983. Abidjan è la città più grande e ospita molti uffici di governo.",
+    "nota_en": "Yamoussoukro has been the official capital since 1983. Abidjan is the largest city and hosts many government offices."
   },
   "MMR": {
     "risposte": [
       "Naypyidaw"
     ],
-    "nota": "Naypyidaw è la capitale dal 2005-2006. Yangon (Rangoon) era la capitale precedente."
+    "nota": "Naypyidaw è la capitale dal 2005-2006. Yangon (Rangoon) era la capitale precedente.",
+    "nota_en": "Naypyidaw has been the capital since 2005-2006. Yangon (Rangoon) was the previous capital."
   },
   "TZA": {
     "risposte": [
       "Dodoma"
     ],
-    "nota": "Dodoma è la capitale ufficiale. Dar es Salaam è la città più grande ed era la capitale precedente."
+    "nota": "Dodoma è la capitale ufficiale. Dar es Salaam è la città più grande ed era la capitale precedente.",
+    "nota_en": "Dodoma is the official capital. Dar es Salaam is the largest city and the former capital."
   },
   "BEN": {
     "risposte": [
       "Porto-Novo"
     ],
-    "nota": "Porto-Novo è la capitale ufficiale. Cotonou è la sede del governo e la città più grande."
+    "nota": "Porto-Novo è la capitale ufficiale. Cotonou è la sede del governo e la città più grande.",
+    "nota_en": "Porto-Novo is the official capital. Cotonou is the seat of government and the largest city."
   },
   "NLD": {
     "risposte": [
       "Amsterdam"
     ],
-    "nota": "Amsterdam è la capitale per costituzione. Governo e parlamento hanno sede all'Aia."
+    "nota": "Amsterdam è la capitale per costituzione. Governo e parlamento hanno sede all'Aia.",
+    "nota_en": "Amsterdam is the capital under the constitution. Government and parliament sit in The Hague."
   },
   "LKA": {
     "risposte": [
       "Sri Jayawardenapura Kotte",
       "Colombo"
     ],
-    "nota": "Sri Jayawardenapura Kotte è la capitale legislativa, Colombo quella esecutiva e commerciale."
+    "nota": "Sri Jayawardenapura Kotte è la capitale legislativa, Colombo quella esecutiva e commerciale.",
+    "nota_en": "Sri Jayawardenepura Kotte is the legislative capital, Colombo the executive and commercial one."
   },
   "SWZ": {
     "risposte": [
       "Mbabane",
       "Lobamba"
     ],
-    "nota": "Mbabane è la capitale amministrativa, Lobamba quella reale e legislativa."
+    "nota": "Mbabane è la capitale amministrativa, Lobamba quella reale e legislativa.",
+    "nota_en": "Mbabane is the administrative capital, Lobamba the royal and legislative one."
   },
   "MYS": {
     "risposte": [
       "Kuala Lumpur"
     ],
-    "nota": "Kuala Lumpur è la capitale. Il governo federale ha sede a Putrajaya."
+    "nota": "Kuala Lumpur è la capitale. Il governo federale ha sede a Putrajaya.",
+    "nota_en": "Kuala Lumpur is the capital. The federal government sits in Putrajaya."
   },
   "IDN": {
     "risposte": [
       "Giacarta"
     ],
-    "nota": "Giacarta resta la capitale: il trasferimento a Nusantara attende ancora un decreto presidenziale (dicembre 2026)."
+    "nota": "Giacarta resta la capitale: il trasferimento a Nusantara attende ancora un decreto presidenziale (dicembre 2026).",
+    "nota_en": "Jakarta is still the capital: the move to Nusantara is still waiting for a presidential decree (December 2026)."
   },
   "PLW": {
     "risposte": [
       "Melekeok"
     ],
     "nome_mostrato": "Ngerulmud",
-    "nota": "La capitale è Ngerulmud, nello stato di Melekeok (dal 2006). Il punto usato è quello di Melekeok in Natural Earth, a circa 1,5 km. Da verificare con Wikidata."
+    "nota": "La capitale è Ngerulmud, nello stato di Melekeok (dal 2006). Il punto usato è quello di Melekeok in Natural Earth, a circa 1,5 km.",
+    "nome_mostrato_en": "Ngerulmud",
+    "nota_en": "The capital is Ngerulmud, in the state of Melekeok (since 2006). The point used is Melekeok's in Natural Earth, about 1.5 km away."
   },
   "ISR": {
     "escludi": true,
-    "nota": "Israele ha proclamato capitale Gerusalemme, ma lo status è conteso e gran parte degli stati, Italia compresa, ha l'ambasciata a Tel Aviv. Escluso dal quiz Capitali."
+    "nota": "Israele ha proclamato capitale Gerusalemme, ma lo status è conteso e gran parte degli stati, Italia compresa, ha l'ambasciata a Tel Aviv. Escluso dal quiz Capitali.",
+    "nota_en": "Israel has proclaimed Jerusalem its capital, but its status is disputed and most countries keep their embassy in Tel Aviv. Not included in the Capitals quiz."
   },
   "PSE": {
     "escludi": true,
-    "nota": "La Palestina rivendica Gerusalemme Est come capitale; gli uffici amministrativi sono a Ramallah. Escluso dal quiz Capitali."
+    "nota": "La Palestina rivendica Gerusalemme Est come capitale; gli uffici amministrativi sono a Ramallah. Escluso dal quiz Capitali.",
+    "nota_en": "Palestine claims East Jerusalem as its capital; the administrative offices are in Ramallah. Not included in the Capitals quiz."
   },
   "NRU": {
     "escludi": true,
-    "nota": "Nauru non ha una capitale ufficiale. Gli uffici di governo sono nel distretto di Yaren."
+    "nota": "Nauru non ha una capitale ufficiale. Gli uffici di governo sono nel distretto di Yaren.",
+    "nota_en": "Nauru has no official capital. Government offices are in the Yaren district."
   },
   "BDI": {
     "risposte": [
       "Gitega",
       "Bujumbura"
     ],
-    "nota": "Dal 2019 la capitale politica è Gitega; Bujumbura resta la capitale economica e la città più grande. Accettiamo entrambe."
+    "nota": "Dal 2019 la capitale politica è Gitega; Bujumbura resta la capitale economica e la città più grande. Accettiamo entrambe.",
+    "nota_en": "Since 2019 the political capital is Gitega; Bujumbura remains the economic capital and largest city. Both are accepted."
   },
   "GNQ": {
     "risposte": [
@@ -107,16 +124,28 @@
         "lon": 10.8225,
         "lat": 1.5889,
         "wikidata": "Q1140136",
-        "fonte": "https://en.wikipedia.org/wiki/Ciudad_de_la_Paz"
+        "fonte": "https://en.wikipedia.org/wiki/Ciudad_de_la_Paz",
+        "nome_en": "Ciudad de la Paz"
       }
     ],
     "nota": "Con un decreto del gennaio 2026 la capitale passa da Malabo a Ciudad de la Paz, con un anno per trasferire gli uffici. Durante la transizione accettiamo entrambe.",
-    "fonte": "https://www.africanews.com/2026/01/05/equatorial-guinea-relocates-capital/"
+    "fonte": "https://www.africanews.com/2026/01/05/equatorial-guinea-relocates-capital/",
+    "nota_en": "A January 2026 decree moves the capital from Malabo to Ciudad de la Paz, with one year to relocate offices. Both are accepted during the transition."
   },
   "YEM": {
     "risposte": [
       "Sana'a"
     ],
-    "nota": "Sana'a è la capitale per costituzione, ma è controllata dagli Huthi: il governo riconosciuto opera da Aden, indicata come capitale provvisoria."
+    "nota": "Sana'a è la capitale per costituzione, ma è controllata dagli Huthi: il governo riconosciuto opera da Aden, indicata come capitale provvisoria.",
+    "nota_en": "Sana'a is the capital under the constitution, but it is held by the Houthis: the recognised government works from Aden, named the provisional capital."
+  },
+  "KAZ": {
+    "risposte": [
+      "Nur-Sultan"
+    ],
+    "nome_mostrato": "Astana",
+    "nome_mostrato_en": "Astana",
+    "nota": "Dal settembre 2022 la capitale è tornata a chiamarsi Astana (era Nur-Sultan dal 2019). Natural Earth 5.1.2 usa ancora il nome vecchio.",
+    "nota_en": "Since September 2022 the capital is called Astana again (it was Nur-Sultan from 2019). Natural Earth 5.1.2 still uses the old name."
   }
 }

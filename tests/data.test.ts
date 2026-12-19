@@ -4,6 +4,9 @@ import { buildData } from '../src/data';
 import { kmBetween, kmToCountry } from '../src/geo';
 import { candidates, dailyQuestions, hintArea, letterTiles, pool, scoreCapital, scoreState } from '../src/game';
 import { seeded } from '../src/rng';
+import { setLang } from '../src/i18n';
+
+setLang('it', false);
 
 const read = (p: string) => JSON.parse(fs.readFileSync(new URL('../public/data/' + p, import.meta.url), 'utf8'));
 const caps = read('capitals.json');

@@ -1,9 +1,9 @@
+import { locale } from './i18n';
 import { capitalPrimary, type Country, type GameData } from './data';
 import { EARTH_RADIUS_KM, kmBetween, kmToCountry, type LonLat } from './geo';
 import { hashString, seeded, shuffle, todayKey } from './rng';
 
 export type Mode = 'stato' | 'capitale';
-export const MODE_LABEL: Record<Mode, string> = { stato: 'Trova lo stato', capitale: 'Capitali' };
 
 export interface Question {
   mode: Mode;
@@ -126,6 +126,6 @@ export const square = (a: { points: number }) => (a.points >= 80 ? '🟩' : a.po
 export function shareText(day: string, answers: Answer[]): string {
   const total = answers.reduce((s, a) => s + a.points, 0);
   const d = new Date(day + 'T12:00:00');
-  const date = d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+  const date = d.toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' });
   return `Atlante · ${date}\n${answers.map(square).join('')} ${total}/${answers.length * 100}`;
 }
