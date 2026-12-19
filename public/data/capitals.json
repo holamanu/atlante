@@ -1,0 +1,1985 @@
+{
+ "meta": {
+  "fonte": "Natural Earth (punto di vista Italia)",
+  "versione": "v5.1.2",
+  "scaricato": "2026-12-19",
+  "generato": "2026-12-19"
+ },
+ "capitali": {
+  "AFG": {
+   "citta": [
+    {
+     "nome": "Kabul",
+     "lon": 69.1813,
+     "lat": 34.5186,
+     "wikidata": "Q5838"
+    }
+   ]
+  },
+  "AGO": {
+   "citta": [
+    {
+     "nome": "Luanda",
+     "lon": 13.2325,
+     "lat": -8.8363,
+     "wikidata": "Q3897"
+    }
+   ]
+  },
+  "ALB": {
+   "citta": [
+    {
+     "nome": "Tirana",
+     "lon": 19.8189,
+     "lat": 41.3275,
+     "wikidata": "Q19689"
+    }
+   ]
+  },
+  "AND": {
+   "citta": [
+    {
+     "nome": "Andorra la Vella",
+     "lon": 1.5165,
+     "lat": 42.5,
+     "wikidata": "Q1863"
+    }
+   ]
+  },
+  "ARE": {
+   "citta": [
+    {
+     "nome": "Abu Dhabi",
+     "lon": 54.3666,
+     "lat": 24.4667,
+     "wikidata": "Q1519"
+    }
+   ]
+  },
+  "ARG": {
+   "citta": [
+    {
+     "nome": "Buenos Aires",
+     "lon": -58.3995,
+     "lat": -34.6006,
+     "wikidata": "Q1486"
+    }
+   ]
+  },
+  "ARM": {
+   "citta": [
+    {
+     "nome": "Erevan",
+     "lon": 44.5116,
+     "lat": 40.1831,
+     "wikidata": "Q1953"
+    }
+   ]
+  },
+  "ATG": {
+   "citta": [
+    {
+     "nome": "Saint John's",
+     "lon": -61.85,
+     "lat": 17.118,
+     "wikidata": "Q36262"
+    }
+   ]
+  },
+  "AUS": {
+   "citta": [
+    {
+     "nome": "Canberra",
+     "lon": 149.129,
+     "lat": -35.283,
+     "wikidata": "Q3114"
+    }
+   ]
+  },
+  "AUT": {
+   "citta": [
+    {
+     "nome": "Vienna",
+     "lon": 16.3647,
+     "lat": 48.202,
+     "wikidata": "Q1741"
+    }
+   ]
+  },
+  "AZE": {
+   "citta": [
+    {
+     "nome": "Baku",
+     "lon": 49.8603,
+     "lat": 40.3972,
+     "wikidata": "Q9248"
+    }
+   ]
+  },
+  "BDI": {
+   "citta": [
+    {
+     "nome": "Bujumbura",
+     "lon": 29.36,
+     "lat": -3.3761,
+     "wikidata": "Q3854"
+    }
+   ]
+  },
+  "BEL": {
+   "citta": [
+    {
+     "nome": "Bruxelles",
+     "lon": 4.3314,
+     "lat": 50.8353,
+     "wikidata": "Q239"
+    }
+   ]
+  },
+  "BEN": {
+   "citta": [
+    {
+     "nome": "Porto-Novo",
+     "lon": 2.6166,
+     "lat": 6.4833,
+     "wikidata": "Q3799"
+    }
+   ],
+   "nota": "Porto-Novo è la capitale ufficiale. Cotonou è la sede del governo."
+  },
+  "BFA": {
+   "citta": [
+    {
+     "nome": "Ouagadougou",
+     "lon": -1.5267,
+     "lat": 12.3723,
+     "wikidata": "Q3777"
+    }
+   ]
+  },
+  "BGD": {
+   "citta": [
+    {
+     "nome": "Dacca",
+     "lon": 90.4066,
+     "lat": 23.725,
+     "wikidata": "Q1354"
+    }
+   ]
+  },
+  "BGR": {
+   "citta": [
+    {
+     "nome": "Sofia",
+     "lon": 23.3147,
+     "lat": 42.6853,
+     "wikidata": "Q472"
+    }
+   ]
+  },
+  "BHR": {
+   "citta": [
+    {
+     "nome": "Manama",
+     "lon": 50.5831,
+     "lat": 26.2361,
+     "wikidata": "Q3882"
+    }
+   ]
+  },
+  "BHS": {
+   "citta": [
+    {
+     "nome": "Nassau",
+     "lon": -77.35,
+     "lat": 25.0834,
+     "wikidata": "Q2467"
+    }
+   ]
+  },
+  "BIH": {
+   "citta": [
+    {
+     "nome": "Sarajevo",
+     "lon": 18.383,
+     "lat": 43.85,
+     "wikidata": "Q11194"
+    }
+   ]
+  },
+  "BLR": {
+   "citta": [
+    {
+     "nome": "Minsk",
+     "lon": 27.5647,
+     "lat": 53.9019,
+     "wikidata": "Q2280"
+    }
+   ]
+  },
+  "BLZ": {
+   "citta": [
+    {
+     "nome": "Belmopan",
+     "lon": -88.7671,
+     "lat": 17.252,
+     "wikidata": "Q3043"
+    }
+   ]
+  },
+  "BOL": {
+   "citta": [
+    {
+     "nome": "Sucre",
+     "lon": -65.2595,
+     "lat": -19.041,
+     "wikidata": "Q2907"
+    },
+    {
+     "nome": "La Paz",
+     "lon": -68.1519,
+     "lat": -16.496,
+     "wikidata": "Q1491"
+    }
+   ],
+   "nota": "Sucre è la capitale costituzionale, La Paz la sede del governo."
+  },
+  "BRA": {
+   "citta": [
+    {
+     "nome": "Brasilia",
+     "lon": -47.918,
+     "lat": -15.7814,
+     "wikidata": "Q2844"
+    }
+   ]
+  },
+  "BRB": {
+   "citta": [
+    {
+     "nome": "Bridgetown",
+     "lon": -59.6165,
+     "lat": 13.102,
+     "wikidata": "Q36168"
+    }
+   ]
+  },
+  "BRN": {
+   "citta": [
+    {
+     "nome": "Bandar Seri Begawan",
+     "lon": 114.9333,
+     "lat": 4.8833,
+     "wikidata": "Q9279"
+    }
+   ]
+  },
+  "BTN": {
+   "citta": [
+    {
+     "nome": "Thimphu",
+     "lon": 89.639,
+     "lat": 27.473,
+     "wikidata": "Q9270"
+    }
+   ]
+  },
+  "BWA": {
+   "citta": [
+    {
+     "nome": "Gaborone",
+     "lon": 25.9119,
+     "lat": -24.6463,
+     "wikidata": "Q3919"
+    }
+   ]
+  },
+  "CAF": {
+   "citta": [
+    {
+     "nome": "Bangui",
+     "lon": 18.5583,
+     "lat": 4.3666,
+     "wikidata": "Q3832"
+    }
+   ]
+  },
+  "CAN": {
+   "citta": [
+    {
+     "nome": "Ottawa",
+     "lon": -75.702,
+     "lat": 45.4186,
+     "wikidata": "Q1930"
+    }
+   ]
+  },
+  "CHE": {
+   "citta": [
+    {
+     "nome": "Berna",
+     "lon": 7.467,
+     "lat": 46.9167,
+     "wikidata": "Q70"
+    }
+   ]
+  },
+  "CHL": {
+   "citta": [
+    {
+     "nome": "Santiago del Cile",
+     "lon": -70.669,
+     "lat": -33.4481,
+     "wikidata": "Q2887"
+    }
+   ]
+  },
+  "CHN": {
+   "citta": [
+    {
+     "nome": "Pechino",
+     "lon": 116.3863,
+     "lat": 39.9308,
+     "wikidata": "Q956"
+    }
+   ]
+  },
+  "CIV": {
+   "citta": [
+    {
+     "nome": "Yamoussoukro",
+     "lon": -5.2755,
+     "lat": 6.8184,
+     "wikidata": "Q3768"
+    }
+   ],
+   "nota": "Yamoussoukro è la capitale ufficiale dal 1983. Abidjan è la città più grande e ospita molti uffici di governo."
+  },
+  "CMR": {
+   "citta": [
+    {
+     "nome": "Yaoundé",
+     "lon": 11.5147,
+     "lat": 3.8686,
+     "wikidata": "Q3808"
+    }
+   ]
+  },
+  "COD": {
+   "citta": [
+    {
+     "nome": "Kinshasa",
+     "lon": 15.313,
+     "lat": -4.3278,
+     "wikidata": "Q3838"
+    }
+   ]
+  },
+  "COG": {
+   "citta": [
+    {
+     "nome": "Brazzaville",
+     "lon": 15.2827,
+     "lat": -4.2572,
+     "wikidata": "Q3844"
+    }
+   ]
+  },
+  "COL": {
+   "citta": [
+    {
+     "nome": "Bogotà",
+     "lon": -74.0853,
+     "lat": 4.5984,
+     "wikidata": "Q2841"
+    }
+   ]
+  },
+  "COM": {
+   "citta": [
+    {
+     "nome": "Moroni",
+     "lon": 43.2402,
+     "lat": -11.7042,
+     "wikidata": "Q3901"
+    }
+   ]
+  },
+  "CPV": {
+   "citta": [
+    {
+     "nome": "Praia",
+     "lon": -23.5167,
+     "lat": 14.9167,
+     "wikidata": "Q3751"
+    }
+   ]
+  },
+  "CRI": {
+   "citta": [
+    {
+     "nome": "San José",
+     "lon": -84.086,
+     "lat": 9.937,
+     "wikidata": "Q3070"
+    }
+   ]
+  },
+  "CUB": {
+   "citta": [
+    {
+     "nome": "L'Avana",
+     "lon": -82.3661,
+     "lat": 23.1339,
+     "wikidata": "Q1563"
+    }
+   ]
+  },
+  "CYP": {
+   "citta": [
+    {
+     "nome": "Nicosia",
+     "lon": 33.3666,
+     "lat": 35.1667,
+     "wikidata": "Q3856"
+    }
+   ]
+  },
+  "CZE": {
+   "citta": [
+    {
+     "nome": "Praga",
+     "lon": 14.464,
+     "lat": 50.0853,
+     "wikidata": "Q1085"
+    }
+   ]
+  },
+  "DEU": {
+   "citta": [
+    {
+     "nome": "Berlino",
+     "lon": 13.3996,
+     "lat": 52.5238,
+     "wikidata": "Q64"
+    }
+   ]
+  },
+  "DJI": {
+   "citta": [
+    {
+     "nome": "Gibuti",
+     "lon": 43.148,
+     "lat": 11.595,
+     "wikidata": "Q3604"
+    }
+   ]
+  },
+  "DMA": {
+   "citta": [
+    {
+     "nome": "Roseau",
+     "lon": -61.387,
+     "lat": 15.301,
+     "wikidata": "Q36281"
+    }
+   ]
+  },
+  "DNK": {
+   "citta": [
+    {
+     "nome": "Copenaghen",
+     "lon": 12.5615,
+     "lat": 55.6805,
+     "wikidata": "Q1748"
+    }
+   ]
+  },
+  "DOM": {
+   "citta": [
+    {
+     "nome": "Santo Domingo",
+     "lon": -69.902,
+     "lat": 18.472,
+     "wikidata": "Q34820"
+    }
+   ]
+  },
+  "DZA": {
+   "citta": [
+    {
+     "nome": "Algeri",
+     "lon": 3.0486,
+     "lat": 36.765,
+     "wikidata": "Q3561"
+    }
+   ]
+  },
+  "ECU": {
+   "citta": [
+    {
+     "nome": "Quito",
+     "lon": -78.502,
+     "lat": -0.213,
+     "wikidata": "Q2900"
+    }
+   ]
+  },
+  "EGY": {
+   "citta": [
+    {
+     "nome": "Il Cairo",
+     "lon": 31.248,
+     "lat": 30.0519,
+     "wikidata": "Q85"
+    }
+   ]
+  },
+  "ERI": {
+   "citta": [
+    {
+     "nome": "Asmara",
+     "lon": 38.9333,
+     "lat": 15.3333,
+     "wikidata": "Q3642"
+    }
+   ]
+  },
+  "ESP": {
+   "citta": [
+    {
+     "nome": "Madrid",
+     "lon": -3.6853,
+     "lat": 40.402,
+     "wikidata": "Q2807"
+    }
+   ]
+  },
+  "EST": {
+   "citta": [
+    {
+     "nome": "Tallinn",
+     "lon": 24.728,
+     "lat": 59.4339,
+     "wikidata": "Q1770"
+    }
+   ]
+  },
+  "ETH": {
+   "citta": [
+    {
+     "nome": "Addis Abeba",
+     "lon": 38.6981,
+     "lat": 9.0353,
+     "wikidata": "Q3624"
+    }
+   ]
+  },
+  "FIN": {
+   "citta": [
+    {
+     "nome": "Helsinki",
+     "lon": 24.9322,
+     "lat": 60.1775,
+     "wikidata": "Q1757"
+    }
+   ]
+  },
+  "FJI": {
+   "citta": [
+    {
+     "nome": "Suva",
+     "lon": 178.4417,
+     "lat": -18.133,
+     "wikidata": "Q38807"
+    }
+   ]
+  },
+  "FRA": {
+   "citta": [
+    {
+     "nome": "Parigi",
+     "lon": 2.3314,
+     "lat": 48.8686,
+     "wikidata": "Q90"
+    }
+   ]
+  },
+  "FSM": {
+   "citta": [
+    {
+     "nome": "Palikir",
+     "lon": 158.15,
+     "lat": 6.9166,
+     "wikidata": "Q42751"
+    }
+   ]
+  },
+  "GAB": {
+   "citta": [
+    {
+     "nome": "Libreville",
+     "lon": 9.458,
+     "lat": 0.3854,
+     "wikidata": "Q3825"
+    }
+   ]
+  },
+  "GBR": {
+   "citta": [
+    {
+     "nome": "Londra",
+     "lon": -0.1187,
+     "lat": 51.5019,
+     "wikidata": "Q84"
+    }
+   ]
+  },
+  "GEO": {
+   "citta": [
+    {
+     "nome": "Tbilisi",
+     "lon": 44.7888,
+     "lat": 41.727,
+     "wikidata": "Q994"
+    }
+   ]
+  },
+  "GHA": {
+   "citta": [
+    {
+     "nome": "Accra",
+     "lon": -0.2187,
+     "lat": 5.552,
+     "wikidata": "Q3761"
+    }
+   ]
+  },
+  "GIN": {
+   "citta": [
+    {
+     "nome": "Conakry",
+     "lon": -13.6822,
+     "lat": 9.5335,
+     "wikidata": "Q3733"
+    }
+   ]
+  },
+  "GMB": {
+   "citta": [
+    {
+     "nome": "Banjul",
+     "lon": -16.5917,
+     "lat": 13.4539,
+     "wikidata": "Q3726"
+    }
+   ]
+  },
+  "GNB": {
+   "citta": [
+    {
+     "nome": "Bissau",
+     "lon": -15.5984,
+     "lat": 11.865,
+     "wikidata": "Q3739"
+    }
+   ]
+  },
+  "GNQ": {
+   "citta": [
+    {
+     "nome": "Malabo",
+     "lon": 8.7833,
+     "lat": 3.75,
+     "wikidata": "Q3818"
+    }
+   ]
+  },
+  "GRC": {
+   "citta": [
+    {
+     "nome": "Atene",
+     "lon": 23.7314,
+     "lat": 37.9853,
+     "wikidata": "Q1524"
+    }
+   ]
+  },
+  "GRD": {
+   "citta": [
+    {
+     "nome": "Saint George's",
+     "lon": -61.7416,
+     "lat": 12.0526,
+     "wikidata": "Q41547"
+    }
+   ]
+  },
+  "GTM": {
+   "citta": [
+    {
+     "nome": "Città del Guatemala",
+     "lon": -90.5289,
+     "lat": 14.6231,
+     "wikidata": "Q1555"
+    }
+   ]
+  },
+  "GUY": {
+   "citta": [
+    {
+     "nome": "Georgetown",
+     "lon": -58.167,
+     "lat": 6.802,
+     "wikidata": "Q10717"
+    }
+   ]
+  },
+  "HND": {
+   "citta": [
+    {
+     "nome": "Tegucigalpa",
+     "lon": -87.2195,
+     "lat": 14.104,
+     "wikidata": "Q3238"
+    }
+   ]
+  },
+  "HRV": {
+   "citta": [
+    {
+     "nome": "Zagabria",
+     "lon": 16,
+     "lat": 45.8,
+     "wikidata": "Q1435"
+    }
+   ]
+  },
+  "HTI": {
+   "citta": [
+    {
+     "nome": "Port-au-Prince",
+     "lon": -72.338,
+     "lat": 18.543,
+     "wikidata": "Q34261"
+    }
+   ]
+  },
+  "HUN": {
+   "citta": [
+    {
+     "nome": "Budapest",
+     "lon": 19.0814,
+     "lat": 47.502,
+     "wikidata": "Q1781"
+    }
+   ]
+  },
+  "IDN": {
+   "citta": [
+    {
+     "nome": "Giacarta",
+     "lon": 106.8275,
+     "lat": -6.1725,
+     "wikidata": "Q3630"
+    }
+   ],
+   "nota": "Giacarta resta la capitale: il trasferimento a Nusantara attende ancora un decreto presidenziale (dicembre 2026)."
+  },
+  "IND": {
+   "citta": [
+    {
+     "nome": "Nuova Delhi",
+     "lon": 77.2,
+     "lat": 28.6,
+     "wikidata": "Q987"
+    }
+   ]
+  },
+  "IRL": {
+   "citta": [
+    {
+     "nome": "Dublino",
+     "lon": -6.2509,
+     "lat": 53.335,
+     "wikidata": "Q1761"
+    }
+   ]
+  },
+  "IRN": {
+   "citta": [
+    {
+     "nome": "Teheran",
+     "lon": 51.4224,
+     "lat": 35.6739,
+     "wikidata": "Q3616"
+    }
+   ]
+  },
+  "IRQ": {
+   "citta": [
+    {
+     "nome": "Baghdad",
+     "lon": 44.3919,
+     "lat": 33.3406,
+     "wikidata": "Q1530"
+    }
+   ]
+  },
+  "ISL": {
+   "citta": [
+    {
+     "nome": "Reykjavík",
+     "lon": -21.95,
+     "lat": 64.15,
+     "wikidata": "Q1764"
+    }
+   ]
+  },
+  "ISR": {
+   "escludi": true,
+   "nota": "Israele ha proclamato capitale Gerusalemme, ma lo status è conteso e gran parte degli stati, Italia compresa, ha l'ambasciata a Tel Aviv. Escluso dal quiz Capitali."
+  },
+  "ITA": {
+   "citta": [
+    {
+     "nome": "Roma",
+     "lon": 12.4813,
+     "lat": 41.8979,
+     "wikidata": "Q220"
+    }
+   ]
+  },
+  "JAM": {
+   "citta": [
+    {
+     "nome": "Kingston",
+     "lon": -76.7674,
+     "lat": 17.9771,
+     "wikidata": "Q34692"
+    }
+   ]
+  },
+  "JOR": {
+   "citta": [
+    {
+     "nome": "Amman",
+     "lon": 35.9314,
+     "lat": 31.952,
+     "wikidata": "Q3805"
+    }
+   ]
+  },
+  "JPN": {
+   "citta": [
+    {
+     "nome": "Tokyo",
+     "lon": 139.7495,
+     "lat": 35.687,
+     "wikidata": "Q1490"
+    }
+   ]
+  },
+  "KAZ": {
+   "citta": [
+    {
+     "nome": "Nur-Sultan",
+     "lon": 71.4278,
+     "lat": 51.1811,
+     "wikidata": "Q1520"
+    }
+   ]
+  },
+  "KEN": {
+   "citta": [
+    {
+     "nome": "Nairobi",
+     "lon": 36.8147,
+     "lat": -1.2814,
+     "wikidata": "Q3870"
+    }
+   ]
+  },
+  "KGZ": {
+   "citta": [
+    {
+     "nome": "Biškek",
+     "lon": 74.5833,
+     "lat": 42.875,
+     "wikidata": "Q9361"
+    }
+   ]
+  },
+  "KHM": {
+   "citta": [
+    {
+     "nome": "Phnom Penh",
+     "lon": 104.9147,
+     "lat": 11.552,
+     "wikidata": "Q1850"
+    }
+   ]
+  },
+  "KIR": {
+   "citta": [
+    {
+     "nome": "Tarawa Sud",
+     "lon": 173.0176,
+     "lat": 1.3382,
+     "wikidata": "Q131233"
+    }
+   ]
+  },
+  "KNA": {
+   "citta": [
+    {
+     "nome": "Basseterre",
+     "lon": -62.717,
+     "lat": 17.302,
+     "wikidata": "Q41295"
+    }
+   ]
+  },
+  "KOR": {
+   "citta": [
+    {
+     "nome": "Seul",
+     "lon": 126.9978,
+     "lat": 37.5683,
+     "wikidata": "Q8684"
+    }
+   ]
+  },
+  "KWT": {
+   "citta": [
+    {
+     "nome": "Al Kuwait",
+     "lon": 47.9764,
+     "lat": 29.3717,
+     "wikidata": "Q35178"
+    }
+   ]
+  },
+  "LAO": {
+   "citta": [
+    {
+     "nome": "Vientiane",
+     "lon": 102.6,
+     "lat": 17.9667,
+     "wikidata": "Q9326"
+    }
+   ]
+  },
+  "LBN": {
+   "citta": [
+    {
+     "nome": "Beirut",
+     "lon": 35.5078,
+     "lat": 33.8739,
+     "wikidata": "Q3820"
+    }
+   ]
+  },
+  "LBR": {
+   "citta": [
+    {
+     "nome": "Monrovia",
+     "lon": -10.7997,
+     "lat": 6.3146,
+     "wikidata": "Q3748"
+    }
+   ]
+  },
+  "LBY": {
+   "citta": [
+    {
+     "nome": "Tripoli",
+     "lon": 13.18,
+     "lat": 32.8925,
+     "wikidata": "Q3579"
+    }
+   ]
+  },
+  "LCA": {
+   "citta": [
+    {
+     "nome": "Castries",
+     "lon": -61,
+     "lat": 14.002,
+     "wikidata": "Q41699"
+    }
+   ]
+  },
+  "LIE": {
+   "citta": [
+    {
+     "nome": "Vaduz",
+     "lon": 9.5167,
+     "lat": 47.1337,
+     "wikidata": "Q1844"
+    }
+   ]
+  },
+  "LKA": {
+   "citta": [
+    {
+     "nome": "Sri Jayawardenapura Kotte",
+     "lon": 79.95,
+     "lat": 6.9,
+     "wikidata": "Q41963"
+    },
+    {
+     "nome": "Colombo",
+     "lon": 79.8578,
+     "lat": 6.932,
+     "wikidata": "Q35381"
+    }
+   ],
+   "nota": "Sri Jayawardenapura Kotte è la capitale legislativa, Colombo quella esecutiva e commerciale."
+  },
+  "LSO": {
+   "citta": [
+    {
+     "nome": "Maseru",
+     "lon": 27.4833,
+     "lat": -29.3167,
+     "wikidata": "Q3909"
+    }
+   ]
+  },
+  "LTU": {
+   "citta": [
+    {
+     "nome": "Vilnius",
+     "lon": 25.3166,
+     "lat": 54.6834,
+     "wikidata": "Q216"
+    }
+   ]
+  },
+  "LUX": {
+   "citta": [
+    {
+     "nome": "Lussemburgo",
+     "lon": 6.13,
+     "lat": 49.6117,
+     "wikidata": "Q1842"
+    }
+   ]
+  },
+  "LVA": {
+   "citta": [
+    {
+     "nome": "Riga",
+     "lon": 24.1,
+     "lat": 56.95,
+     "wikidata": "Q1773"
+    }
+   ]
+  },
+  "MAR": {
+   "citta": [
+    {
+     "nome": "Rabat",
+     "lon": -6.8364,
+     "lat": 34.0253,
+     "wikidata": "Q3551"
+    }
+   ]
+  },
+  "MCO": {
+   "citta": [
+    {
+     "nome": "Principato di Monaco",
+     "lon": 7.4069,
+     "lat": 43.7396,
+     "wikidata": "Q235"
+    }
+   ]
+  },
+  "MDA": {
+   "citta": [
+    {
+     "nome": "Chișinău",
+     "lon": 28.8577,
+     "lat": 47.005,
+     "wikidata": "Q21197"
+    }
+   ]
+  },
+  "MDG": {
+   "citta": [
+    {
+     "nome": "Antananarivo",
+     "lon": 47.5147,
+     "lat": -18.9147,
+     "wikidata": "Q3915"
+    }
+   ]
+  },
+  "MDV": {
+   "citta": [
+    {
+     "nome": "Male",
+     "lon": 73.4999,
+     "lat": 4.1667,
+     "wikidata": "Q9347"
+    }
+   ]
+  },
+  "MEX": {
+   "citta": [
+    {
+     "nome": "Città del Messico",
+     "lon": -99.1329,
+     "lat": 19.4444,
+     "wikidata": "Q1489"
+    }
+   ]
+  },
+  "MHL": {
+   "citta": [
+    {
+     "nome": "Majuro",
+     "lon": 171.38,
+     "lat": 7.103,
+     "wikidata": "Q12919"
+    }
+   ]
+  },
+  "MKD": {
+   "citta": [
+    {
+     "nome": "Skopje",
+     "lon": 21.4335,
+     "lat": 42,
+     "wikidata": "Q384"
+    }
+   ]
+  },
+  "MLI": {
+   "citta": [
+    {
+     "nome": "Bamako",
+     "lon": -8.002,
+     "lat": 12.652,
+     "wikidata": "Q3703"
+    }
+   ]
+  },
+  "MLT": {
+   "citta": [
+    {
+     "nome": "La Valletta",
+     "lon": 14.5147,
+     "lat": 35.8997,
+     "wikidata": "Q23800"
+    }
+   ]
+  },
+  "MMR": {
+   "citta": [
+    {
+     "nome": "Naypyidaw",
+     "lon": 96.1167,
+     "lat": 19.7685,
+     "wikidata": "Q37400"
+    }
+   ],
+   "nota": "Naypyidaw è la capitale dal 2005-2006. Yangon (Rangoon) era la capitale precedente."
+  },
+  "MNE": {
+   "citta": [
+    {
+     "nome": "Podgorica",
+     "lon": 19.2663,
+     "lat": 42.466,
+     "wikidata": "Q23564"
+    }
+   ]
+  },
+  "MNG": {
+   "citta": [
+    {
+     "nome": "Ulan Bator",
+     "lon": 106.9147,
+     "lat": 47.9186,
+     "wikidata": "Q23430"
+    }
+   ]
+  },
+  "MOZ": {
+   "citta": [
+    {
+     "nome": "Maputo",
+     "lon": 32.5872,
+     "lat": -25.9533,
+     "wikidata": "Q3889"
+    }
+   ]
+  },
+  "MRT": {
+   "citta": [
+    {
+     "nome": "Nouakchott",
+     "lon": -15.9753,
+     "lat": 18.0864,
+     "wikidata": "Q3688"
+    }
+   ]
+  },
+  "MUS": {
+   "citta": [
+    {
+     "nome": "Port Louis",
+     "lon": 57.5,
+     "lat": -20.1666,
+     "wikidata": "Q3929"
+    }
+   ]
+  },
+  "MWI": {
+   "citta": [
+    {
+     "nome": "Lilongwe",
+     "lon": 33.7833,
+     "lat": -13.9833,
+     "wikidata": "Q3876"
+    }
+   ]
+  },
+  "MYS": {
+   "citta": [
+    {
+     "nome": "Kuala Lumpur",
+     "lon": 101.698,
+     "lat": 3.1686,
+     "wikidata": "Q1865"
+    }
+   ],
+   "nota": "Kuala Lumpur è la capitale. Il governo federale ha sede a Putrajaya."
+  },
+  "NAM": {
+   "citta": [
+    {
+     "nome": "Windhoek",
+     "lon": 17.0835,
+     "lat": -22.57,
+     "wikidata": "Q3935"
+    }
+   ]
+  },
+  "NER": {
+   "citta": [
+    {
+     "nome": "Niamey",
+     "lon": 2.1147,
+     "lat": 13.5187,
+     "wikidata": "Q3674"
+    }
+   ]
+  },
+  "NGA": {
+   "citta": [
+    {
+     "nome": "Abuja",
+     "lon": 7.5314,
+     "lat": 9.0853,
+     "wikidata": "Q3787"
+    }
+   ]
+  },
+  "NIC": {
+   "citta": [
+    {
+     "nome": "Managua",
+     "lon": -86.2704,
+     "lat": 12.155,
+     "wikidata": "Q3274"
+    }
+   ]
+  },
+  "NLD": {
+   "citta": [
+    {
+     "nome": "Amsterdam",
+     "lon": 4.9147,
+     "lat": 52.3519,
+     "wikidata": "Q727"
+    }
+   ],
+   "nota": "Amsterdam è la capitale per costituzione. Governo e parlamento hanno sede all'Aia."
+  },
+  "NOR": {
+   "citta": [
+    {
+     "nome": "Oslo",
+     "lon": 10.748,
+     "lat": 59.9186,
+     "wikidata": "Q585"
+    }
+   ]
+  },
+  "NPL": {
+   "citta": [
+    {
+     "nome": "Katmandu",
+     "lon": 85.3147,
+     "lat": 27.7186,
+     "wikidata": "Q3037"
+    }
+   ]
+  },
+  "NRU": {
+   "escludi": true,
+   "nota": "Nauru non ha una capitale ufficiale. Gli uffici di governo sono nel distretto di Yaren."
+  },
+  "NZL": {
+   "citta": [
+    {
+     "nome": "Wellington",
+     "lon": 174.7833,
+     "lat": -41.3,
+     "wikidata": "Q23661"
+    }
+   ]
+  },
+  "OMN": {
+   "citta": [
+    {
+     "nome": "Mascate",
+     "lon": 58.5933,
+     "lat": 23.6133,
+     "wikidata": "Q3826"
+    }
+   ]
+  },
+  "PAK": {
+   "citta": [
+    {
+     "nome": "Islamabad",
+     "lon": 73.1647,
+     "lat": 33.7019,
+     "wikidata": "Q1362"
+    }
+   ]
+  },
+  "PAN": {
+   "citta": [
+    {
+     "nome": "Panama",
+     "lon": -79.535,
+     "lat": 8.97,
+     "wikidata": "Q3306"
+    }
+   ]
+  },
+  "PER": {
+   "citta": [
+    {
+     "nome": "Lima",
+     "lon": -77.052,
+     "lat": -12.0461,
+     "wikidata": "Q2868"
+    }
+   ]
+  },
+  "PHL": {
+   "citta": [
+    {
+     "nome": "Manila",
+     "lon": 120.9803,
+     "lat": 14.6061,
+     "wikidata": "Q1461"
+    }
+   ]
+  },
+  "PLW": {
+   "citta": [
+    {
+     "nome": "Melekeok",
+     "lon": 134.6265,
+     "lat": 7.4874,
+     "wikidata": "Q154002"
+    }
+   ],
+   "nome_mostrato": "Ngerulmud",
+   "nota": "La capitale è Ngerulmud, nello stato di Melekeok (dal 2006). Il punto usato è quello di Melekeok in Natural Earth, a circa 1,5 km. Da verificare con Wikidata."
+  },
+  "PNG": {
+   "citta": [
+    {
+     "nome": "Port Moresby",
+     "lon": 147.1925,
+     "lat": -9.4647,
+     "wikidata": "Q36526"
+    }
+   ]
+  },
+  "POL": {
+   "citta": [
+    {
+     "nome": "Varsavia",
+     "lon": 20.9981,
+     "lat": 52.2519,
+     "wikidata": "Q270"
+    }
+   ]
+  },
+  "PRK": {
+   "citta": [
+    {
+     "nome": "Pyongyang",
+     "lon": 125.7527,
+     "lat": 39.0214,
+     "wikidata": "Q18808"
+    }
+   ]
+  },
+  "PRT": {
+   "citta": [
+    {
+     "nome": "Lisbona",
+     "lon": -9.1468,
+     "lat": 38.7247,
+     "wikidata": "Q597"
+    }
+   ]
+  },
+  "PRY": {
+   "citta": [
+    {
+     "nome": "Asunción",
+     "lon": -57.6435,
+     "lat": -25.2945,
+     "wikidata": "Q2933"
+    }
+   ]
+  },
+  "PSE": {
+   "escludi": true,
+   "nota": "La Palestina rivendica Gerusalemme Est come capitale; gli uffici amministrativi sono a Ramallah. Escluso dal quiz Capitali."
+  },
+  "QAT": {
+   "citta": [
+    {
+     "nome": "Doha",
+     "lon": 51.533,
+     "lat": 25.2866,
+     "wikidata": "Q3861"
+    }
+   ]
+  },
+  "ROU": {
+   "citta": [
+    {
+     "nome": "Bucarest",
+     "lon": 26.098,
+     "lat": 44.4353,
+     "wikidata": "Q19660"
+    }
+   ]
+  },
+  "RUS": {
+   "citta": [
+    {
+     "nome": "Mosca",
+     "lon": 37.6136,
+     "lat": 55.7541,
+     "wikidata": "Q649"
+    }
+   ]
+  },
+  "RWA": {
+   "citta": [
+    {
+     "nome": "Kigali",
+     "lon": 30.0586,
+     "lat": -1.9516,
+     "wikidata": "Q3859"
+    }
+   ]
+  },
+  "SAU": {
+   "citta": [
+    {
+     "nome": "Riad",
+     "lon": 46.7708,
+     "lat": 24.6428,
+     "wikidata": "Q3692"
+    }
+   ]
+  },
+  "SDN": {
+   "citta": [
+    {
+     "nome": "Khartum",
+     "lon": 32.5322,
+     "lat": 15.59,
+     "wikidata": "Q1963"
+    }
+   ]
+  },
+  "SEN": {
+   "citta": [
+    {
+     "nome": "Dakar",
+     "lon": -17.4751,
+     "lat": 14.7178,
+     "wikidata": "Q3718"
+    }
+   ]
+  },
+  "SGP": {
+   "citta": [
+    {
+     "nome": "Singapore",
+     "lon": 103.8539,
+     "lat": 1.295,
+     "wikidata": "Q334"
+    }
+   ]
+  },
+  "SLB": {
+   "citta": [
+    {
+     "nome": "Honiara",
+     "lon": 159.9498,
+     "lat": -9.438,
+     "wikidata": "Q40921"
+    }
+   ]
+  },
+  "SLE": {
+   "citta": [
+    {
+     "nome": "Freetown",
+     "lon": -13.2362,
+     "lat": 8.472,
+     "wikidata": "Q3780"
+    }
+   ]
+  },
+  "SLV": {
+   "citta": [
+    {
+     "nome": "San Salvador",
+     "lon": -89.205,
+     "lat": 13.7119,
+     "wikidata": "Q3110"
+    }
+   ]
+  },
+  "SMR": {
+   "citta": [
+    {
+     "nome": "Città di San Marino",
+     "lon": 12.4418,
+     "lat": 43.9361,
+     "wikidata": "Q1848"
+    }
+   ]
+  },
+  "SOM": {
+   "citta": [
+    {
+     "nome": "Mogadiscio",
+     "lon": 45.3647,
+     "lat": 2.0686,
+     "wikidata": "Q2449"
+    }
+   ]
+  },
+  "SRB": {
+   "citta": [
+    {
+     "nome": "Belgrado",
+     "lon": 20.466,
+     "lat": 44.8206,
+     "wikidata": "Q3711"
+    }
+   ]
+  },
+  "SSD": {
+   "citta": [
+    {
+     "nome": "Giuba",
+     "lon": 31.58,
+     "lat": 4.83,
+     "wikidata": "Q1947"
+    }
+   ]
+  },
+  "STP": {
+   "citta": [
+    {
+     "nome": "São Tomé",
+     "lon": 6.7333,
+     "lat": 0.3334,
+     "wikidata": "Q3932"
+    }
+   ]
+  },
+  "SUR": {
+   "citta": [
+    {
+     "nome": "Paramaribo",
+     "lon": -55.167,
+     "lat": 5.835,
+     "wikidata": "Q3001"
+    }
+   ]
+  },
+  "SVK": {
+   "citta": [
+    {
+     "nome": "Bratislava",
+     "lon": 17.117,
+     "lat": 48.15,
+     "wikidata": "Q1780"
+    }
+   ]
+  },
+  "SVN": {
+   "citta": [
+    {
+     "nome": "Lubiana",
+     "lon": 14.515,
+     "lat": 46.0553,
+     "wikidata": "Q437"
+    }
+   ]
+  },
+  "SWE": {
+   "citta": [
+    {
+     "nome": "Stoccolma",
+     "lon": 18.0954,
+     "lat": 59.3527,
+     "wikidata": "Q1754"
+    }
+   ]
+  },
+  "SWZ": {
+   "citta": [
+    {
+     "nome": "Mbabane",
+     "lon": 31.1333,
+     "lat": -26.3167,
+     "wikidata": "Q3904"
+    },
+    {
+     "nome": "Lobamba",
+     "lon": 31.2,
+     "lat": -26.4667,
+     "wikidata": "Q101418"
+    }
+   ],
+   "nota": "Mbabane è la capitale amministrativa, Lobamba quella reale e legislativa."
+  },
+  "SYC": {
+   "citta": [
+    {
+     "nome": "Victoria",
+     "lon": 55.45,
+     "lat": -4.6166,
+     "wikidata": "Q3940"
+    }
+   ]
+  },
+  "SYR": {
+   "citta": [
+    {
+     "nome": "Damasco",
+     "lon": 36.2981,
+     "lat": 33.502,
+     "wikidata": "Q3766"
+    }
+   ]
+  },
+  "TCD": {
+   "citta": [
+    {
+     "nome": "N’Djamena",
+     "lon": 15.0472,
+     "lat": 12.115,
+     "wikidata": "Q3659"
+    }
+   ]
+  },
+  "TGO": {
+   "citta": [
+    {
+     "nome": "Lomé",
+     "lon": 1.2208,
+     "lat": 6.1339,
+     "wikidata": "Q3792"
+    }
+   ]
+  },
+  "THA": {
+   "citta": [
+    {
+     "nome": "Bangkok",
+     "lon": 100.5147,
+     "lat": 13.7519,
+     "wikidata": "Q1861"
+    }
+   ]
+  },
+  "TJK": {
+   "citta": [
+    {
+     "nome": "Dušanbe",
+     "lon": 68.7739,
+     "lat": 38.56,
+     "wikidata": "Q9365"
+    }
+   ]
+  },
+  "TKM": {
+   "citta": [
+    {
+     "nome": "Aşgabat",
+     "lon": 58.3833,
+     "lat": 37.95,
+     "wikidata": "Q23438"
+    }
+   ]
+  },
+  "TLS": {
+   "citta": [
+    {
+     "nome": "Dili",
+     "lon": 125.5795,
+     "lat": -8.5594,
+     "wikidata": "Q9310"
+    }
+   ]
+  },
+  "TON": {
+   "citta": [
+    {
+     "nome": "Nukuʻalofa",
+     "lon": -175.2206,
+     "lat": -21.1385,
+     "wikidata": "Q38834"
+    }
+   ]
+  },
+  "TTO": {
+   "citta": [
+    {
+     "nome": "Port of Spain",
+     "lon": -61.517,
+     "lat": 10.652,
+     "wikidata": "Q39178"
+    }
+   ]
+  },
+  "TUN": {
+   "citta": [
+    {
+     "nome": "Tunisi",
+     "lon": 10.1797,
+     "lat": 36.8028,
+     "wikidata": "Q3572"
+    }
+   ]
+  },
+  "TUR": {
+   "citta": [
+    {
+     "nome": "Ankara",
+     "lon": 32.8624,
+     "lat": 39.9292,
+     "wikidata": "Q3640"
+    }
+   ]
+  },
+  "TUV": {
+   "citta": [
+    {
+     "nome": "Funafuti",
+     "lon": 179.2166,
+     "lat": -8.5167,
+     "wikidata": "Q34126"
+    }
+   ]
+  },
+  "TZA": {
+   "citta": [
+    {
+     "nome": "Dodoma",
+     "lon": 35.75,
+     "lat": -6.1833,
+     "wikidata": "Q3866"
+    }
+   ],
+   "nota": "Dodoma è la capitale ufficiale. Dar es Salaam è la città più grande ed era la capitale precedente."
+  },
+  "UGA": {
+   "citta": [
+    {
+     "nome": "Kampala",
+     "lon": 32.5814,
+     "lat": 0.3186,
+     "wikidata": "Q3894"
+    }
+   ]
+  },
+  "UKR": {
+   "citta": [
+    {
+     "nome": "Kiev",
+     "lon": 30.5147,
+     "lat": 50.4353,
+     "wikidata": "Q1899"
+    }
+   ]
+  },
+  "URY": {
+   "citta": [
+    {
+     "nome": "Montevideo",
+     "lon": -56.173,
+     "lat": -34.8561,
+     "wikidata": "Q1335"
+    }
+   ]
+  },
+  "USA": {
+   "citta": [
+    {
+     "nome": "Washington",
+     "lon": -77.0114,
+     "lat": 38.9015,
+     "wikidata": "Q61"
+    }
+   ]
+  },
+  "UZB": {
+   "citta": [
+    {
+     "nome": "Tashkent",
+     "lon": 69.293,
+     "lat": 41.3136,
+     "wikidata": "Q269"
+    }
+   ]
+  },
+  "VAT": {
+   "citta": [
+    {
+     "nome": "Città del Vaticano",
+     "lon": 12.4534,
+     "lat": 41.9033,
+     "wikidata": "Q237"
+    }
+   ]
+  },
+  "VCT": {
+   "citta": [
+    {
+     "nome": "Kingstown",
+     "lon": -61.2121,
+     "lat": 13.1483,
+     "wikidata": "Q41474"
+    }
+   ]
+  },
+  "VEN": {
+   "citta": [
+    {
+     "nome": "Caracas",
+     "lon": -66.919,
+     "lat": 10.5029,
+     "wikidata": "Q1533"
+    }
+   ]
+  },
+  "VNM": {
+   "citta": [
+    {
+     "nome": "Hanoi",
+     "lon": 105.8481,
+     "lat": 21.0353,
+     "wikidata": "Q1858"
+    }
+   ]
+  },
+  "VUT": {
+   "citta": [
+    {
+     "nome": "Port Vila",
+     "lon": 168.3166,
+     "lat": -17.7334,
+     "wikidata": "Q37806"
+    }
+   ]
+  },
+  "WSM": {
+   "citta": [
+    {
+     "nome": "Apia",
+     "lon": -171.7386,
+     "lat": -13.8415,
+     "wikidata": "Q36260"
+    }
+   ]
+  },
+  "YEM": {
+   "citta": [
+    {
+     "nome": "Sana'a",
+     "lon": 44.2046,
+     "lat": 15.3567,
+     "wikidata": "Q2471"
+    }
+   ]
+  },
+  "ZAF": {
+   "citta": [
+    {
+     "nome": "Pretoria",
+     "lon": 28.2275,
+     "lat": -25.705,
+     "wikidata": "Q3926"
+    },
+    {
+     "nome": "Città del Capo",
+     "lon": 18.433,
+     "lat": -33.9181,
+     "wikidata": "Q5465"
+    },
+    {
+     "nome": "Bloemfontein",
+     "lon": 26.2299,
+     "lat": -29.12,
+     "wikidata": "Q37701"
+    }
+   ],
+   "nota": "Il Sudafrica ha tre capitali: Pretoria (governo), Città del Capo (parlamento), Bloemfontein (giustizia). Johannesburg, segnata come capitale in Natural Earth, non lo è."
+  },
+  "ZMB": {
+   "citta": [
+    {
+     "nome": "Lusaka",
+     "lon": 28.2814,
+     "lat": -15.4147,
+     "wikidata": "Q3881"
+    }
+   ]
+  },
+  "ZWE": {
+   "citta": [
+    {
+     "nome": "Harare",
+     "lon": 31.0428,
+     "lat": -17.8158,
+     "wikidata": "Q3921"
+    }
+   ]
+  }
+ }
+}
