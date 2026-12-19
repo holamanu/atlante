@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { geoArea } from 'd3-geo';
+import { neighbors } from 'topojson-client';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const src = (f) => path.join(root, 'sources', f);
@@ -65,6 +66,25 @@ ms(['-i', tmpBig, tmpSmall, 'combine-files', '-merge-layers', 'force', 'name=pae
 const tmpAll = path.join(root, 'sources', '_all.geojson');
 fs.writeFileSync(tmpAll, JSON.stringify({ type: 'FeatureCollection', features }));
 ms([tmpAll, '-simplify', 'interval=15000', 'keep-shapes', '-o', 'format=topojson', 'quantization=100000', path.join(outDir, 'globe.topo.json')]);
+
+// Confini terrestri: due stati confinano se nei dati a piena risoluzione condividono un tratto di contorno
+const tmpTopo = path.join(root, 'sources', '_all.topo.json');
+ms([tmpAll, 'snap', '-o', 'format=topojson', tmpTopo]);
+const topoAll = readJSON(tmpTopo);
+const geoms = topoAll.objects[Object.keys(topoAll.objects)[0]].geometries;
+const nb = neighbors(geoms);
+const borders = {};
+geoms.forEach((g, i) => {
+  if (!g.properties.gioca) return;
+  borders[g.properties.id] = [...new Set(nb[i].map((j) => geoms[j]).filter((x) => x.properties.gioca).map((x) => x.properties.id))].sort();
+});
+for (const { tra: [a, b] } of readJSON(path.join(root, 'data/borders-overrides.json')).aggiungi) {
+  if (!borders[a] || !borders[b]) { report.errori.push(`Confine ${a}-${b}: stato sconosciuto`); continue; }
+  if (!borders[a].includes(b)) borders[a] = [...borders[a], b].sort();
+  if (!borders[b].includes(a)) borders[b] = [...borders[b], a].sort();
+}
+fs.writeFileSync(path.join(outDir, 'borders.json'), JSON.stringify(borders));
+fs.unlinkSync(tmpTopo);
 fs.unlinkSync(tmpAll);
 fs.unlinkSync(tmpBig);
 fs.unlinkSync(tmpSmall);
@@ -111,6 +131,27 @@ for (const f of features) {
   fs.copyFileSync(file, path.join(flagOut, `${iso2}.svg`));
 }
 const flagVersion = JSON.parse(fs.readFileSync(path.join(root, 'node_modules/flag-icons/package.json'), 'utf8')).version;
+
+// Statistiche della Banca Mondiale (data/worldbank.csv, da scripts/fetch-worldbank.mjs)
+const wbLines = fs.readFileSync(path.join(root, 'data/worldbank.csv'), 'utf8').trim().split('\n');
+const wbUpdated = wbLines[0].match(/aggiornamento (\d{4}-\d{2}-\d{2})/)?.[1];
+if (!wbUpdated) report.errori.push('worldbank.csv: data di aggiornamento mancante');
+const wbCodes = wbLines[1].split(',').slice(1).filter((_, i) => i % 2 === 0);
+const statValues = {};
+for (const line of wbLines.slice(2)) {
+  const [iso, ...cells] = line.split(',');
+  if (!playable.has(iso)) { report.errori.push(`worldbank.csv: ${iso} non è uno stato giocabile`); continue; }
+  const row = {};
+  wbCodes.forEach((code, i) => {
+    const v = cells[2 * i], y = cells[2 * i + 1];
+    if (v !== '' && v != null) row[code] = [Number(v), Number(y)];
+  });
+  statValues[iso] = row;
+}
+for (const iso of playable) if (!statValues[iso]) report.errori.push(`worldbank.csv: manca ${iso}`);
+fs.writeFileSync(path.join(outDir, 'stats.json'), JSON.stringify({
+  fonte: 'Banca Mondiale, World Development Indicators', licenza: 'CC BY 4.0', aggiornato: wbUpdated, valori: statValues,
+}));
 
 const meta = { fonte: 'Natural Earth (punto di vista Italia)', versione: versions.natural_earth, scaricato: versions.downloaded, generato: new Date().toISOString().slice(0, 10), bandiere: `flag-icons ${flagVersion} (MIT)` };
 fs.writeFileSync(path.join(outDir, 'capitals.json'), JSON.stringify({ meta, capitali: capitals }, null, 1));

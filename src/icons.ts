@@ -4,6 +4,8 @@ export const ICONS = {
   stato: svg('<path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>'),
   capitale: svg('<path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M4 21h16"/>'),
   daily: svg('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="M10 15l1.5 1.5L15 13"/>'),
+  confini: svg('<circle cx="5.5" cy="18" r="2.2"/><circle cx="18.5" cy="6" r="2.2"/><path d="M7.5 17c3-1 2-5 5-6s3-3 4-3.5"/>'),
+  chi: svg('<path d="M5 20V11M12 20V5M19 20v-6"/><path d="M3 20h18"/>'),
   bulb: svg('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'),
   chevron: svg('<path d="M9 6l6 6-6 6"/>'),
   close: svg('<path d="M6 6l12 12M18 6L6 18"/>'),

@@ -68,6 +68,24 @@ for (const [iso, c] of Object.entries(caps).sort()) {
   else ok++;
 }
 
+// 3. Confini: i nostri (terrestri, da Natural Earth) contro "confina con" (P47) di Wikidata.
+// P47 include anche confini marittimi, quindi conta soprattutto il primo elenco.
+const borders = JSON.parse(fs.readFileSync(path.join(root, 'public/data/borders.json'), 'utf8'));
+const brows = await sparql(`
+SELECT ?a ?b WHERE {
+  VALUES ?a { ${isoList} }
+  ?s wdt:P298 ?a . ?s p:P47 ?st . ?st ps:P47 ?n . FILTER NOT EXISTS { ?st pq:P582 ?end }
+  ?n wdt:P298 ?b .
+}`);
+const wdB = new Set(brows.map((r) => `${r.a.value}-${r.b.value}`));
+const notInWd = [];
+for (const [a, list] of Object.entries(borders)) for (const b of list) if (a < b && !wdB.has(`${a}-${b}`) && !wdB.has(`${b}-${a}`)) notInWd.push(`${a}-${b}`);
+const playable = new Set(Object.keys(borders));
+const onlyWd = [...new Set([...wdB].map((k) => k.split('-').sort().join('-')))].filter((k) => {
+  const [a, b] = k.split('-');
+  return playable.has(a) && playable.has(b) && !borders[a].includes(b);
+});
+
 const today = new Date().toISOString().slice(0, 10);
 const md = `# Controllo con Wikidata (${today})
 
@@ -76,6 +94,12 @@ Membri ONU su Wikidata: ${wdUn.size}. Nella nostra lista ma non su Wikidata: ${e
 Capitali concordi: ${ok}. Da rivedere a mano: ${lines.length}.
 
 ${lines.join('\n')}
+
+## Confini
+
+Confini terrestri nostri: ${Object.values(borders).reduce((n, l) => n + l.length, 0) / 2}.
+Nostri ma assenti su Wikidata (da rivedere): ${notInWd.join(', ') || 'nessuno'}.
+Su Wikidata ma non nostri (spesso confini marittimi): ${onlyWd.length}. ${onlyWd.join(', ')}
 `;
 fs.writeFileSync(path.join(root, 'data/report-wikidata.md'), md);
 console.log(md);

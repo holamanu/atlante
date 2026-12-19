@@ -1,0 +1,7 @@
+{
+  "_nota": "Confini terrestri che Natural Earth non coglie dalla geometria. Ogni voce dice perché. Controllo: npm run data:check-wikidata.",
+  "aggiungi": [
+    { "tra": ["BWA", "ZMB"], "nota": "Botswana e Zambia si toccano per circa 150 metri sul fiume Zambesi, a Kazungula (ponte aperto nel 2021). Troppo corto per i contorni di Natural Earth." },
+    { "tra": ["ISR", "SYR"], "nota": "Israele e Siria confinano sulle alture del Golan (linea di armistizio). Con i confini secondo l'Italia i due poligoni non si toccano per una fascia sottile." }
+  ]
+}

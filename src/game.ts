@@ -121,7 +121,7 @@ export function skipped(q: Question): Answer {
   return { question: q, correct: false, points: 0, saltata: true };
 }
 
-export const square = (a: Answer) => (a.points >= 80 ? '🟩' : a.points >= 40 ? '🟨' : '🟥');
+export const square = (a: { points: number }) => (a.points >= 80 ? '🟩' : a.points >= 40 ? '🟨' : '🟥');
 
 export function shareText(day: string, answers: Answer[]): string {
   const total = answers.reduce((s, a) => s + a.points, 0);

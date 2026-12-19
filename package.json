@@ -9,7 +9,8 @@
     "test": "vitest run",
     "data:fetch": "bash scripts/fetch-sources.sh",
     "data:build": "node scripts/build-data.mjs",
-    "data:check-wikidata": "node scripts/check-wikidata.mjs"
+    "data:check-wikidata": "node scripts/check-wikidata.mjs",
+    "data:worldbank": "node scripts/fetch-worldbank.mjs"
   },
   "license": "MIT",
   "dependencies": {
