@@ -317,3 +317,10 @@ ul.recent .v.good { color: var(--good); } ul.recent .v.ok { color: var(--ok); } 
 .empty { color: var(--ink-soft); margin: 16px 0 !important; }
 .stats-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; }
 .stats-link .ico { width: 18px; height: 18px; }
+
+/* account */
+.acc-form { display: grid; gap: 8px; margin-top: 8px; }
+.acc-form input { font: inherit; font-size: 16px; color: var(--ink); background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-height: 46px; }
+.acc-form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.acc-form .row button { margin-top: 2px; }
+#account .secondary { margin-top: 4px; }

@@ -1,14 +1,18 @@
 // Account con Supabase: accesso con email e password, progressi salvati online.
-// Attivo solo se il build ha VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY (vedi .env.example).
+// Attivo solo se src/config.ts (o VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY) ha i valori del progetto.
 // Dentro il link Claude i collegamenti esterni sono bloccati: lì l'account non compare.
 import type { SupabaseClient, Session } from '@supabase/supabase-js';
 import { mergeProgress } from './history';
 import type { Progress } from './progress';
 
-const URL_ = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from './config';
 
-export const accountConfigured = () => !!(URL_ && KEY);
+const URL_ = (import.meta.env.VITE_SUPABASE_URL as string | undefined) || SUPABASE_URL;
+const KEY = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) || SUPABASE_ANON_KEY;
+/** Nel link Claude (dove esiste window.claude) i collegamenti esterni sono bloccati. */
+const inClaudeLink = () => typeof window !== 'undefined' && 'claude' in window;
+
+export const accountConfigured = () => !!(URL_ && KEY) && !inClaudeLink();
 
 export interface AccountState { email: string | null; sync: 'off' | 'ok' | 'saving' | 'error'; lastSync: string | null }
 

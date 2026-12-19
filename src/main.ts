@@ -9,6 +9,7 @@ import { Globe } from './globe';
 import { ROUTE_COST, ROUTE_ROUNDS, borderOf, makeRoutes, scoreRoute, shortestPath, type Borders, type Route } from './borders';
 import { DUEL_ROUNDS, INDICATORS, makeDuels, winner, type Duel, type StatsFile } from './stats';
 import { addGame, computeStats, exportFile, importFile, type Turno } from './history';
+import { accountConfigured, initAccount, schedulePush, signIn, signOut, signUp, type AccountState } from './account';
 import { icon } from './icons';
 import { MapView } from './map';
 import { loadProgress, mastery, recordAnswer, saveProgress } from './progress';
@@ -26,6 +27,12 @@ let stats: StatsFile;
 let map: MapView;
 let globe: Globe;
 let progress = loadProgress();
+let account: AccountState = { email: null, sync: 'off', lastSync: null };
+/** Salva in questo browser e, se c'è un account, anche online. */
+function persist() {
+  saveProgress(progress);
+  schedulePush(progress);
+}
 const store = {
   get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* niente salvataggio */ } },
@@ -123,7 +130,7 @@ function showHome(refocus = true) {
       modeRow('confini', routesOk() ? T.modeSub.confini() : T.modeSub.confiniOff(), !routesOk()),
       modeRow('chi', T.modeSub.chi())),
     h('button', { class: 'stats-entry', onclick: () => showStats() }, icon('trend'),
-      h('span', {}, T.stats.title()), h('span', { class: 'n' }, progress.partite.length ? T.stats.gamesCount(progress.partite.length) : ''), icon('chevron')),
+      h('span', {}, T.stats.title()), h('span', { class: 'n' }, account.email ?? (progress.partite.length ? T.stats.gamesCount(progress.partite.length) : (accountConfigured() ? T.account.title() : ''))), icon('chevron')),
     sourceLine(),
   );
 }
@@ -373,7 +380,7 @@ function answer(a: Answer) {
     km: a.km != null && Number.isFinite(a.km) ? Math.round(a.km) : undefined, nome: a.nomeGiusto, saltata: a.saltata || undefined,
   });
   recordAnswer(progress, a);
-  saveProgress(progress);
+  persist();
   vibrate(a.correct ? 15 : [30, 40, 30]);
   const q = a.question;
   const c = q.country;
@@ -555,7 +562,7 @@ function finish() {
     if (total > (progress.record[key] ?? -1)) { progress.record[key] = total; recordMsg = T.newRecord(); }
   }
   addGame(progress, { t: new Date().toISOString(), gioco: session.kind, zona: session.kind === 'giornaliera' ? null : continente, punti: total, max, turni: session.turni });
-  saveProgress(progress);
+  persist();
   map.clearMarks();
   map.highlight(null);
   for (const r of session.results) map.mark(r.country.id, r.points >= 40 ? 'right' : 'wrong');
@@ -585,6 +592,51 @@ function finish() {
   );
 }
 
+
+
+// ---------- Account ----------
+function accountSection(): HTMLElement | null {
+  if (!accountConfigured()) return null;
+  const box = h('section', { id: 'account' }, h('h2', {}, T.account.title()));
+  if (account.email) {
+    const when = account.lastSync ? new Date(account.lastSync).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' }) : null;
+    box.append(
+      h('p', {}, T.account.signedIn(), h('strong', {}, account.email)),
+      h('p', { class: 'hint' }, account.sync === 'error' ? T.account.syncError() : account.sync === 'saving' ? T.account.syncing() : when ? T.account.synced(when) : ''),
+      h('button', { class: 'secondary', onclick: () => void signOut() }, T.account.signOut()));
+    return box;
+  }
+  const email = h('input', { type: 'email', id: 'acc-email', autocomplete: 'email', placeholder: T.account.email(), required: true }) as HTMLInputElement;
+  const pass = h('input', { type: 'password', id: 'acc-pass', autocomplete: 'current-password', placeholder: T.account.password(), minlength: '8', required: true }) as HTMLInputElement;
+  const msg = h('p', { class: 'hint', 'aria-live': 'polite' }, T.account.why());
+  const busy = (on: boolean) => box.querySelectorAll('button,input').forEach((x) => ((x as HTMLInputElement).disabled = on));
+  const go = async (mode: 'in' | 'up') => {
+    if (!email.reportValidity() || !pass.reportValidity()) return;
+    busy(true);
+    msg.className = 'hint';
+    msg.textContent = '…';
+    const r = mode === 'in' ? await signIn(email.value.trim(), pass.value) : await signUp(email.value.trim(), pass.value);
+    busy(false);
+    if (!r.ok) { msg.className = 'hint bad'; msg.textContent = T.account.error(r.message); return; }
+    if (mode === 'up' && r.confirm) msg.textContent = T.account.checkEmail(email.value.trim());
+  };
+  const form = h('form', { class: 'acc-form', onsubmit: (e: Event) => { e.preventDefault(); void go('in'); } },
+    email, pass,
+    h('div', { class: 'row' },
+      h('button', { class: 'primary', type: 'submit' }, T.account.signIn()),
+      h('button', { class: 'secondary', type: 'button', onclick: () => void go('up') }, T.account.signUp())));
+  box.append(msg, form);
+  return box;
+}
+
+function onAccount(s: AccountState) {
+  account = s;
+  const old = document.getElementById('account');
+  const fresh = accountSection();
+  if (old && fresh) old.replaceWith(fresh);
+  const tag = document.querySelector('.stats-entry .n');
+  if (tag && account.email) tag.textContent = account.email;
+}
 
 // ---------- I tuoi risultati ----------
 const percent = (x: number) => `${fmt(x * 100)}%`;
@@ -698,7 +750,7 @@ function showStats(note?: string) {
     if (!f) return;
     try {
       progress = importFile(await f.text(), progress);
-      saveProgress(progress);
+      persist();
       showStats(T.stats.imported());
     } catch {
       showStats(T.stats.importFailed());
@@ -726,6 +778,7 @@ function showStats(note?: string) {
       h('button', { class: 'icon-btn', 'aria-label': T.back(), onclick: () => showHome() }, icon('back')),
       h('h1', {}, T.stats.title())),
     note ? h('p', { class: 'clue' }, note) : null,
+    accountSection(),
     ...body,
     section(T.stats.saveTitle(), h('p', { class: 'hint' }, T.stats.saveNote()),
       h('div', { class: 'row' }, exportBtn, h('button', { class: 'secondary', onclick: () => fileIn.click() }, T.stats.import()), fileIn)),
@@ -765,6 +818,7 @@ function showStats(note?: string) {
   new MutationObserver(syncInsets).observe(app, { attributes: true, attributeFilter: ['data-view'] });
   syncInsets();
   showHome();
+  void initAccount(() => progress, (p) => { progress = p; saveProgress(progress); if (app.dataset.view === 'home' && panel.classList.contains('home')) showHome(false); }, onAccount);
 })().catch((e) => {
   panel.textContent = T.loadError(e.message);
 });

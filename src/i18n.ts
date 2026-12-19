@@ -143,6 +143,23 @@ export const T = {
     imported: () => L('Progressi importati e uniti a quelli che avevi.', 'Progress imported and merged with what you had.'),
     importFailed: () => L('Questo file non sembra un salvataggio di Atlante.', 'This file does not look like an Atlante save.'),
   },
+  account: {
+    title: () => L('Account', 'Account'),
+    why: () => L('Accedi per salvare i progressi online e ritrovarli su tutti i tuoi dispositivi.', 'Sign in to save your progress online and find it on all your devices.'),
+    email: () => L('Email', 'Email'),
+    password: () => L('Password (almeno 8 caratteri)', 'Password (at least 8 characters)'),
+    signIn: () => L('Accedi', 'Sign in'),
+    signUp: () => L('Crea account', 'Create account'),
+    signOut: () => L('Esci', 'Sign out'),
+    signedIn: () => L('Sei dentro come ', 'Signed in as '),
+    synced: (t: string) => L(`Progressi salvati online alle ${t}.`, `Progress saved online at ${t}.`),
+    syncing: () => L('Salvo i progressi online…', 'Saving your progress online…'),
+    syncError: () => L('Non riesco a salvare online: riprovo alla prossima partita. In questo browser è tutto salvato.', "Couldn't save online: I'll retry after your next game. Everything is saved in this browser."),
+    checkEmail: (e: string) => L(`Ti ho mandato un'email a ${e}: apri il link per confermare, poi accedi.`, `We sent an email to ${e}: open the link to confirm, then sign in.`),
+    error: (m: string) => L(
+      /invalid login/i.test(m) ? 'Email o password sbagliate.' : /already registered/i.test(m) ? 'Esiste già un account con questa email: accedi.' : /not confirmed/i.test(m) ? "Conferma prima l'email con il link che ti abbiamo mandato." : /fetch|network/i.test(m) ? 'Connessione non riuscita: controlla la rete e riprova.' : `Errore: ${m}`,
+      /invalid login/i.test(m) ? 'Wrong email or password.' : /already registered/i.test(m) ? 'An account with this email already exists: sign in.' : /not confirmed/i.test(m) ? 'Please confirm your email with the link we sent first.' : /fetch|network/i.test(m) ? 'Connection failed: check your network and try again.' : `Error: ${m}`),
+  },
   // fine
   newRecord: () => L('Nuovo record!', 'New record!'),
   copied: () => L('Copiato!', 'Copied!'),
