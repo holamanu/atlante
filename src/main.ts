@@ -265,16 +265,21 @@ function askCapitalName(q: Question) {
   const slotRow = h('div', { class: 'slots', 'aria-live': 'polite' });
   const tileRow = h('div', { class: 'tiles' });
   const open = () => slots.map((s, i) => i).filter((i) => slots[i] === null && !locked.has(i));
+  // Le parole non si spezzano a metà riga; le caselle si stringono se la parola è lunga
+  slotRow.style.setProperty('--n', String(Math.max(...right.split(' ').map((w) => [...w].length))));
   const render = () => {
-    slotRow.replaceChildren(...slots.map((fixed, i) => {
-      if (fixed !== null) return h('span', { class: fixed === ' ' ? 'gap' : 'fixed' }, fixed === ' ' ? '' : fixed);
+    const words: HTMLElement[] = [h('span', { class: 'word' })];
+    slots.forEach((fixed, i) => {
+      if (fixed === ' ') { words.push(h('span', { class: 'word' })); return; }
       const t = filled[i];
-      if (locked.has(i)) return h('span', { class: 'fixed hinted' }, tiles[t!]);
-      return h('button', {
-        class: 'slot' + (t != null ? ' full' : ''), 'aria-label': t != null ? `Togli ${tiles[t]}` : 'Casella vuota',
-        onclick: () => { if (t != null) { filled[i] = null; render(); } },
-      }, t != null ? tiles[t] : '');
-    }));
+      words.at(-1)!.append(fixed !== null ? h('span', { class: 'fixed' }, fixed)
+        : locked.has(i) ? h('span', { class: 'fixed hinted' }, tiles[t!])
+        : h('button', {
+          class: 'slot' + (t != null ? ' full' : ''), 'aria-label': t != null ? `Togli ${tiles[t]}` : 'Casella vuota',
+          onclick: () => { if (t != null) { filled[i] = null; render(); } },
+        }, t != null ? tiles[t] : ''));
+    });
+    slotRow.replaceChildren(...words);
     const used = new Set(filled.filter((x) => x != null));
     tileRow.replaceChildren(...tiles.map((ch, ti) => h('button', {
       class: 'tile', disabled: used.has(ti),
@@ -360,7 +365,7 @@ function answer(a: Answer) {
 
   let headline: string;
   if (q.mode === 'stato') {
-    headline = a.correct ? 'Esatto!' : a.tapped ? `Quello è ${a.tapped.nome}` : 'Non è uno stato';
+    headline = a.correct ? 'Esatto!' : a.tapped ? `Quello è ${a.tapped.nome}` : 'Fuori bersaglio';
     if (!a.correct && a.tapPoint) map.pin(a.tapPoint, 'tap');
     map.focus(a.tapped && !a.correct ? [c.feature, a.tapped.feature] : [c.feature], 6);
   } else {
@@ -483,7 +488,7 @@ function askDuel(d: Duel) {
   updateHud();
   map.mark(d.a.id, 'target');
   map.mark(d.b.id, 'target');
-  map.focus([d.a.feature, d.b.feature], 6);
+  map.focus([d.a.feature, d.b.feature], 10);
   const btn = (c: Country) => h('button', { class: 'duel-opt', onclick: () => pick(c) },
     flag(c, 'flag big'), h('span', { class: 'n' }, c.nome), h('span', { class: 'v' }));
   const ba = btn(d.a), bb = btn(d.b);

@@ -81,7 +81,8 @@ export class MapView {
     this.height = r.height;
     this.svg.attr('viewBox', `0 0 ${r.width} ${r.height}`);
     // Su schermi stretti il pannello copre metà schermo: il mondo va nello spazio sopra.
-    const bottom = r.width < 700 ? this.inset.bottom : 0;
+    // Su schermi larghi il pannello è basso: si lascia spazio anche lì se non toglie troppo alla mappa.
+    const bottom = r.width < 700 || this.inset.bottom < r.height * 0.3 ? this.inset.bottom : 0;
     this.projection.fitExtent([[8, 8 + this.inset.top], [r.width - 8, Math.max(this.inset.top + 120, r.height - 8 - bottom)]], { type: 'Sphere' } as any);
     this.zoomer.translateExtent([[-r.width * 0.5, -r.height * 0.5], [r.width * 1.5, r.height * 1.5]]).extent([[0, 0], [r.width, r.height]]);
     this.draw();
@@ -216,11 +217,20 @@ export class MapView {
   /** Inquadra uno o più stati con un'animazione morbida. */
   focus(features: CountryFeature[] | null, maxK = 8, animate = true) {
     this.lastFocus = (a) => this.focus(features, maxK, a);
-    if (!features?.length) { this.applyTransform(zoomIdentity, animate); return; }
+    if (!features?.length) { this.applyTransform(this.worldView(), animate); return; }
     const [[x0, y0], [x1, y1]] = this.path.bounds({ type: 'FeatureCollection', features } as any);
     const k = Math.max(1, Math.min(maxK, 0.7 / Math.max((x1 - x0) / this.width, (y1 - y0) / this.visibleHeight())));
     const t = zoomIdentity.translate(...this.center()).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
     this.applyTransform(t, animate);
+  }
+
+  /** Vista del mondo intero; sui telefoni un po' più vicina, così la mappa riempie lo spazio libero. */
+  private worldView(): ZoomTransform {
+    if (this.width >= 700) return zoomIdentity;
+    const [[, y0], [, y1]] = this.path.bounds({ type: 'Sphere' } as any);
+    const k = Math.max(1, Math.min(1.6, (this.visibleHeight() * 0.92) / (y1 - y0)));
+    const [cx, cy] = this.projection([12, 8]) ?? [this.width / 2, this.height / 2];
+    return zoomIdentity.translate(...this.center()).scale(k).translate(-cx, -cy);
   }
 
   /** Inquadra un riquadro [[ovest, sud], [est, nord]] in gradi. */
