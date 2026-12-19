@@ -18,3 +18,7 @@ create policy "aggiorno i miei progressi" on public.progressi
   for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
 create policy "cancello i miei progressi" on public.progressi
   for delete using (auth.uid() = user_id);
+
+-- Nei progetti Supabase recenti le tabelle nuove non hanno permessi automatici:
+-- gli utenti con accesso (ruolo "authenticated") devono poter leggere e scrivere la propria riga.
+grant select, insert, update, delete on public.progressi to authenticated;
