@@ -110,7 +110,6 @@ function showHome(refocus = true) {
   panel.replaceChildren(
     h('div', { class: 'top' },
       h('div', {}, h('h1', {}, 'Atlante'), h('p', { class: 'tagline' }, T.tagline())),
-      langSwitch(),
       h('button', { class: 'ring', style: `--p:${pct}`, title: T.ringTitle(), 'aria-label': T.stats.title(), onclick: () => showStats() },
         h('strong', {}, String(known)), h('span', {}, `/${pool.length}`))),
     h('div', { class: 'chips', role: 'radiogroup', 'aria-label': T.zone() },
@@ -131,7 +130,7 @@ function showHome(refocus = true) {
       modeRow('chi', T.modeSub.chi())),
     h('button', { class: 'stats-entry', onclick: () => showStats() }, icon('trend'),
       h('span', {}, T.stats.title()), h('span', { class: 'n' }, account.email ?? (progress.partite.length ? T.stats.gamesCount(progress.partite.length) : (accountConfigured() ? T.account.title() : ''))), icon('chevron')),
-    sourceLine(),
+    h('div', { class: 'foot' }, sourceLine(), langSwitch()),
   );
 }
 
