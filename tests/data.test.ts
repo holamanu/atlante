@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import { buildData } from '../src/data';
-import { kmToCountry } from '../src/geo';
-import { dailyQuestions, letterTiles, pool, scoreCapital, scoreState } from '../src/game';
+import { kmBetween, kmToCountry } from '../src/geo';
+import { candidates, dailyQuestions, hintArea, letterTiles, pool, scoreCapital, scoreState } from '../src/game';
 import { seeded } from '../src/rng';
 
 const read = (p: string) => JSON.parse(fs.readFileSync(new URL('../public/data/' + p, import.meta.url), 'utf8'));
@@ -114,5 +114,20 @@ describe('gioco', () => {
     expect(a).toEqual(b);
     expect(a).not.toEqual(c);
     expect(new Set(a.map((x) => x.slice(-3))).size).toBe(5);
+  });
+
+  it('aiuti: tolgono punti e restano onesti', () => {
+    const ita = data.byId.get('ITA')!;
+    expect(scoreState({ mode: 'stato', country: ita }, ita, [12.5, 42], 50).points).toBe(50);
+    const fra = data.byId.get('FRA')!;
+    expect(scoreCapital({ mode: 'capitale', country: fra }, [2.35, 48.86], true, 30, 20).points).toBe(60);
+    const cs = candidates(data, ita, seeded(2));
+    expect(cs.length).toBe(4);
+    expect(new Set(cs.map((c) => c.id)).size).toBe(4);
+    expect(cs.some((c) => c.id === 'ITA')).toBe(true);
+    for (let i = 0; i < 50; i++) {
+      const a = hintArea([2.35, 48.86], seeded(i));
+      expect(kmBetween(a.center, [2.35, 48.86])).toBeLessThanOrEqual(a.rKm * 0.6 + 0.01);
+    }
   });
 });

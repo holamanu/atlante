@@ -2,7 +2,7 @@ import './style.css';
 import { capitalName, capitalPrimary, loadData, type Country, type CountryFeature, type GameData } from './data';
 import { formatKm } from './geo';
 import {
-  DAILY_ROUNDS, MODE_LABEL, dailyQuestions, letterTiles, makeQuestions,
+  DAILY_ROUNDS, HELP, MODE_LABEL, candidates, dailyQuestions, hintArea, letterTiles, makeQuestions,
   scoreCapital, scoreState, shareText, skipped, square, type Answer, type Mode, type Question,
 } from './game';
 import { Globe } from './globe';
@@ -165,10 +165,30 @@ function ask() {
   panel.className = 'sheet prompt';
   if (q.mode === 'stato') {
     frameGame();
+    let penalita = 0;
+    const value = h('p', { class: 'hint' }, 'Tocca lo stato sulla mappa. Puoi ingrandire con due dita.');
+    const used = () => (value.textContent = `Ora vale fino a ${100 - penalita} punti.`);
+    const zona = helpBtn('Zona', HELP.zona, () => {
+      const ids = data.playable.filter((c) => c.regione === q.country.regione);
+      map.highlight(new Set(ids.map((c) => c.id)));
+      map.focusPoints(ids.map((c) => c.centroid), 10, true, 0.7);
+      value.before(h('p', { class: 'clue' }, 'Si trova in: ', h('strong', {}, q.country.regione)));
+      penalita += HELP.zona;
+      used();
+    });
+    const cand = helpBtn('4 candidati', HELP.candidati, () => {
+      const cs = candidates(data, q.country);
+      map.highlight(new Set(cs.map((c) => c.id)));
+      map.focusPoints(cs.map((c) => c.centroid), 10, true, 0.6);
+      zona.disabled = true;
+      penalita += HELP.candidati;
+      used();
+    });
     panel.replaceChildren(
       h('div', { class: 'ask-row' }, flag(q.country, 'flag big'), h('p', { class: 'ask' }, 'Trova ', h('strong', {}, q.country.nome))),
-      h('p', { class: 'hint' }, 'Tocca lo stato sulla mappa. Puoi ingrandire con due dita.'));
-    map.setTapHandler((p, c) => answer(scoreState(q, c, p)));
+      value,
+      h('div', { class: 'helps' }, zona, cand));
+    map.setTapHandler((p, c) => answer(scoreState(q, c, p, penalita)));
   } else if (q.mode === 'capitale') {
     map.highlight(null);
     map.mark(q.country.id, 'target');
@@ -178,25 +198,39 @@ function ask() {
   }
 }
 
+/** Pulsante d'aiuto: si usa una volta, toglie punti. */
+function helpBtn(label: string, cost: number, use: () => void) {
+  const b = h('button', { class: 'help', onclick: () => { b.disabled = true; use(); } }, icon('bulb'), `${label} · −${cost}`);
+  return b;
+}
+
 // Capitali, passo 1: indovinare il nome
 function askCapitalName(q: Question) {
   const right = capitalPrimary(q.country);
   const head = h('div', { class: 'ask-row' }, flag(q.country, 'flag big'),
     h('p', { class: 'ask' }, 'Qual è la capitale di ', h('strong', {}, q.country.nome), '?'));
+  let revealed = 0;
+  const value = h('p', { class: 'hint' });
+  const updValue = () => (value.textContent = `Il nome vale ${puntiNome()} punti.`);
+  const puntiNome = () => Math.max(10, 50 - revealed * HELP.lettera);
   const done = (ok: boolean) => {
     vibrate(ok ? 15 : [30, 40, 30]);
-    setTimeout(() => askCapitalPlace(q, ok), ok ? 600 : 1300);
+    setTimeout(() => askCapitalPlace(q, ok, ok ? puntiNome() : 0), ok ? 600 : 1300);
   };
 
   // Anagramma: tocca le lettere nell'ordine giusto
   const { slots, tiles } = letterTiles(right);
+  const target = [...right.toLocaleUpperCase('it-IT')];
   const filled: (number | null)[] = slots.map(() => null); // indice della tessera usata in ogni casella
+  const locked = new Set<number>(); // caselle rivelate dall'aiuto
   const slotRow = h('div', { class: 'slots', 'aria-live': 'polite' });
   const tileRow = h('div', { class: 'tiles' });
+  const open = () => slots.map((s, i) => i).filter((i) => slots[i] === null && !locked.has(i));
   const render = () => {
     slotRow.replaceChildren(...slots.map((fixed, i) => {
       if (fixed !== null) return h('span', { class: fixed === ' ' ? 'gap' : 'fixed' }, fixed === ' ' ? '' : fixed);
       const t = filled[i];
+      if (locked.has(i)) return h('span', { class: 'fixed hinted' }, tiles[t!]);
       return h('button', {
         class: 'slot' + (t != null ? ' full' : ''), 'aria-label': t != null ? `Togli ${tiles[t]}` : 'Casella vuota',
         onclick: () => { if (t != null) { filled[i] = null; render(); } },
@@ -218,27 +252,57 @@ function askCapitalName(q: Question) {
     const guess = slots.map((s, i) => s ?? tiles[filled[i]!]).join('');
     const ok = guess === right.toLocaleUpperCase('it-IT');
     slotRow.classList.add(ok ? 'right' : 'wrong');
-    tileRow.querySelectorAll('button').forEach((b) => ((b as HTMLButtonElement).disabled = true));
+    panel.querySelectorAll('button').forEach((b) => ((b as HTMLButtonElement).disabled = true));
     if (!ok) panel.append(h('p', { class: 'reveal' }, 'Era ', h('strong', {}, right)));
     done(ok);
   };
+  // Aiuto: mette al suo posto la prossima lettera (libera prima le caselle non bloccate)
+  const reveal = () => {
+    for (const i of open()) filled[i] = null;
+    const i = open()[0];
+    const ti = tiles.findIndex((ch, k) => ch === target[i] && !filled.includes(k));
+    filled[i] = ti;
+    locked.add(i);
+    revealed++;
+    updValue();
+    render();
+    if (open().length > 1) letterBtn.disabled = false;
+  };
+  const letterBtn = helpBtn('Rivela una lettera', HELP.lettera, reveal);
+  if (open().length <= 1) letterBtn.disabled = true;
+  updValue();
   render();
-  panel.replaceChildren(head, slotRow, tileRow,
+  panel.replaceChildren(head, slotRow, tileRow, value,
+    h('div', { class: 'helps' }, letterBtn),
     h('div', { class: 'row small' },
-      h('button', { class: 'ghost', onclick: () => { filled.fill(null); render(); } }, 'Cancella'),
+      h('button', { class: 'ghost', onclick: () => { for (const i of open()) filled[i] = null; render(); } }, 'Cancella'),
       h('button', { class: 'ghost', onclick: () => answer(skipped(q)) }, 'Salta la domanda')));
 }
 
 // Capitali, passo 2: posizionarla sulla mappa
-function askCapitalPlace(q: Question, nomeGiusto: boolean) {
+function askCapitalPlace(q: Question, nomeGiusto: boolean, puntiNome: number) {
   const name = capitalPrimary(q.country);
+  let penalita = 0;
+  const value = h('p', { class: 'hint' });
+  const upd = () => (value.textContent = `${nomeGiusto ? `${puntiNome} punti per il nome. ` : 'Nome sbagliato. '}La posizione vale fino a ${50 - penalita} punti.`);
+  upd();
   panel.className = 'sheet prompt';
   panel.replaceChildren(
     h('div', { class: 'ask-row' }, flag(q.country, 'flag big'),
       h('p', { class: 'ask' }, nomeGiusto ? 'Giusto! ' : '', 'Ora tocca dove si trova ', h('strong', {}, name))),
-    h('p', { class: 'hint' }, nomeGiusto ? '50 punti per il nome. Altri 50 se la posizioni con precisione.' : 'Il nome era sbagliato, ma puoi ancora prendere fino a 50 punti.'),
-    h('div', { class: 'row small' }, h('button', { class: 'ghost', onclick: () => answer({ ...skipped(q), nomeGiusto, points: nomeGiusto ? 50 : 0 }) }, 'Salta')));
-  map.setTapHandler((p) => answer(scoreCapital(q, p, nomeGiusto)));
+    value,
+    h('div', { class: 'helps' }, helpBtn("Mostra l'area", HELP.area, () => {
+      const c = q.country.capitale!.citta![0];
+      const area = hintArea([c.lon, c.lat]);
+      map.hintCircle(area.center, area.rKm);
+      const r = area.rKm * 1.3;
+      const dLat = r / 111, dLon = r / (111 * Math.max(0.2, Math.cos((area.center[1] * Math.PI) / 180)));
+      map.focusPoints([[area.center[0] - dLon, area.center[1] - dLat], [area.center[0] + dLon, area.center[1] + dLat]], 30);
+      penalita += HELP.area;
+      upd();
+    })),
+    h('div', { class: 'row small' }, h('button', { class: 'ghost', onclick: () => answer({ ...skipped(q), nomeGiusto, points: nomeGiusto ? puntiNome : 0 }) }, 'Salta')));
+  map.setTapHandler((p) => answer(scoreCapital(q, p, nomeGiusto, puntiNome, penalita)));
 }
 
 function answer(a: Answer) {

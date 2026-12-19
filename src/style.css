@@ -209,3 +209,14 @@ svg.shape path { fill: var(--accent); }
   .txt .sub { font-size: 12.5px; }
   .ask { font-size: 20px; }
 }
+
+/* aiuti */
+.helps { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+.help { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px 8px 10px; border-radius: 999px; min-height: 38px;
+  background: rgba(245, 185, 65, .14); color: var(--accent); font-size: 14px; font-weight: 600; transition: opacity .2s, background .2s; }
+.help .ico { width: 18px; height: 18px; }
+.help:hover:not(:disabled) { background: rgba(245, 185, 65, .24); }
+.help:disabled { opacity: .35; cursor: default; }
+.clue { font-size: 15px; color: var(--accent); }
+.slots .fixed.hinted { color: var(--accent); }
+.hint-area { fill: rgba(245, 185, 65, .18); stroke: var(--accent); stroke-width: calc(1.5px / var(--k, 1)); stroke-dasharray: calc(6px / var(--k, 1)) calc(4px / var(--k, 1)); pointer-events: none; }

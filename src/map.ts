@@ -1,4 +1,4 @@
-import { geoGraticule10, geoNaturalEarth1, geoPath, geoContains, type GeoProjection } from 'd3-geo';
+import { geoCircle, geoGraticule10, geoNaturalEarth1, geoPath, geoContains, type GeoProjection } from 'd3-geo';
 import 'd3-transition';
 import { select, type Selection } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
@@ -115,6 +115,8 @@ export class MapView {
       dots.node()!.appendChild(d);
       this.dots.set(c.id, d);
     }
+    this.hintsG = g.append('g').attr('class', 'hints');
+    this.drawHints();
     this.reapplyMarks();
     this.redrawOverlay();
   }
@@ -146,7 +148,24 @@ export class MapView {
     this.dots.get(id)?.classList.toggle(cls, on);
   }
 
+  // Aree di aiuto (cerchi geografici: scalano con lo zoom)
+  private hints: { center: LonLat; rDeg: number }[] = [];
+  private hintsG: Selection<SVGGElement, unknown, null, undefined> | null = null;
+  hintCircle(center: LonLat, rKm: number) {
+    this.hints.push({ center, rDeg: (rKm / 6371) * (180 / Math.PI) });
+    this.drawHints();
+  }
+  private drawHints() {
+    if (!this.hintsG) return;
+    this.hintsG.selectAll('*').remove();
+    for (const h of this.hints) {
+      this.hintsG.append('path').attr('class', 'hint-area').attr('d', this.path(geoCircle().center(h.center).radius(h.rDeg)()) ?? '');
+    }
+  }
+
   clearMarks() {
+    this.hints = [];
+    this.drawHints();
     for (const [id, set] of this.marks) for (const c of set) this.mark(id, c, false);
     this.marks.clear();
     this.pins = [];
