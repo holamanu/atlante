@@ -3,7 +3,6 @@ const svg = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="current
 export const ICONS = {
   stato: svg('<path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>'),
   capitale: svg('<path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M4 21h16"/>'),
-  sagoma: svg('<path d="M5 8l4-3 3 2 4-2 3 4-2 4 1 4-5 2-3-2-4 1-2-5 2-2z"/>'),
   daily: svg('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="M10 15l1.5 1.5L15 13"/>'),
   chevron: svg('<path d="M9 6l6 6-6 6"/>'),
   close: svg('<path d="M6 6l12 12M18 6L6 18"/>'),

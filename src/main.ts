@@ -2,12 +2,12 @@ import './style.css';
 import { capitalName, capitalPrimary, loadData, type Country, type CountryFeature, type GameData } from './data';
 import { formatKm } from './geo';
 import {
-  DAILY_ROUNDS, MAX_LETTERS, MODE_LABEL, dailyQuestions, letterTiles, lettersCount, makeQuestions,
-  scoreCapital, scoreShape, scoreState, shareText, square, type Answer, type CapitalGuess, type Mode, type Question,
+  DAILY_ROUNDS, MODE_LABEL, dailyQuestions, letterTiles, makeQuestions,
+  scoreCapital, scoreState, shareText, skipped, square, type Answer, type Mode, type Question,
 } from './game';
 import { Globe } from './globe';
 import { icon } from './icons';
-import { MapView, shapeSvg } from './map';
+import { MapView } from './map';
 import { loadProgress, mastery, recordAnswer, saveProgress } from './progress';
 import { REGIONS, regionByName } from './regions';
 import { todayKey } from './rng';
@@ -25,7 +25,6 @@ const store = {
   set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* niente salvataggio */ } },
 };
 let continente: string | null = regionByName(store.get('atlante.continente'))?.nome ?? null;
-let capMode: CapitalGuess = store.get('atlante.capMode') === 'lettere' ? 'lettere' : 'opzioni';
 
 function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, any> = {}, ...children: (Node | string | null | undefined | false)[]) {
   const el = document.createElement(tag);
@@ -113,15 +112,7 @@ function showHome(refocus = true) {
       icon('chevron')),
     h('div', { class: 'modes' },
       modeRow('stato', 'Tocca lo stato giusto sulla mappa'),
-      modeRow('capitale', capMode === 'opzioni' ? 'Indovina il nome tra 4, poi posizionala' : 'Riordina le lettere, poi posizionala'),
-      modeRow('sagoma', 'Riconosci lo stato dalla forma')),
-    h('div', { class: 'setting' },
-      h('span', {}, 'Nome della capitale'),
-      h('div', { class: 'seg', role: 'radiogroup' },
-        ...(['opzioni', 'lettere'] as CapitalGuess[]).map((m) => h('button', {
-          class: m === capMode ? 'on' : '', role: 'radio', 'aria-checked': String(m === capMode),
-          onclick: () => { capMode = m; store.set('atlante.capMode', m); showHome(false); },
-        }, m === 'opzioni' ? 'Opzioni' : 'Lettere')))),
+      modeRow('capitale', 'Riordina le lettere del nome, poi posizionala')),
     sourceLine(),
   );
 }
@@ -184,16 +175,6 @@ function ask() {
     map.focus([q.country.feature], 14);
     map.setTapHandler(null);
     askCapitalName(q);
-  } else {
-    map.setTapHandler(null);
-    map.highlight(null);
-    map.focus(null);
-    panel.className = 'sheet prompt shape-q';
-    panel.replaceChildren(
-      h('p', { class: 'ask' }, 'Di quale stato è questa sagoma?'),
-      shapeSvg(q.country, 220, q.rotation ?? 0),
-      h('div', { class: 'options' }, ...q.options!.map((o) => h('button', { class: 'option', 'data-id': o.id, onclick: () => answer(scoreShape(q, o)) }, o.nome))),
-    );
   }
 }
 
@@ -202,29 +183,10 @@ function askCapitalName(q: Question) {
   const right = capitalPrimary(q.country);
   const head = h('div', { class: 'ask-row' }, flag(q.country, 'flag big'),
     h('p', { class: 'ask' }, 'Qual è la capitale di ', h('strong', {}, q.country.nome), '?'));
-  const useLetters = capMode === 'lettere' && lettersCount(right) <= MAX_LETTERS;
   const done = (ok: boolean) => {
     vibrate(ok ? 15 : [30, 40, 30]);
     setTimeout(() => askCapitalPlace(q, ok), ok ? 600 : 1300);
   };
-
-  if (!useLetters) {
-    const opts = h('div', { class: 'options' }, ...q.options!.map((o) => h('button', {
-      class: 'option', 'data-id': o.id,
-      onclick: () => {
-        const ok = o.id === q.country.id;
-        opts.querySelectorAll<HTMLButtonElement>('.option').forEach((b) => {
-          b.disabled = true;
-          if (b.dataset.id === q.country.id) b.classList.add('right');
-          else if (b === document.activeElement || b.dataset.id === o.id) b.classList.add('wrong');
-        });
-        done(ok);
-      },
-    }, capitalPrimary(o))));
-    panel.replaceChildren(head, opts,
-      capMode === 'lettere' ? h('p', { class: 'hint' }, 'Nome troppo lungo per le lettere: scegli tra le opzioni.') : '');
-    return;
-  }
 
   // Anagramma: tocca le lettere nell'ordine giusto
   const { slots, tiles } = letterTiles(right);
@@ -264,7 +226,7 @@ function askCapitalName(q: Question) {
   panel.replaceChildren(head, slotRow, tileRow,
     h('div', { class: 'row small' },
       h('button', { class: 'ghost', onclick: () => { filled.fill(null); render(); } }, 'Cancella'),
-      h('button', { class: 'ghost', onclick: () => { slotRow.classList.add('wrong'); panel.append(h('p', { class: 'reveal' }, 'Era ', h('strong', {}, right))); tileRow.querySelectorAll('button').forEach((b) => ((b as HTMLButtonElement).disabled = true)); done(false); } }, 'Non lo so')));
+      h('button', { class: 'ghost', onclick: () => answer(skipped(q)) }, 'Salta la domanda')));
 }
 
 // Capitali, passo 2: posizionarla sulla mappa
@@ -274,7 +236,8 @@ function askCapitalPlace(q: Question, nomeGiusto: boolean) {
   panel.replaceChildren(
     h('div', { class: 'ask-row' }, flag(q.country, 'flag big'),
       h('p', { class: 'ask' }, nomeGiusto ? 'Giusto! ' : '', 'Ora tocca dove si trova ', h('strong', {}, name))),
-    h('p', { class: 'hint' }, nomeGiusto ? '50 punti per il nome. Altri 50 se la posizioni con precisione.' : 'Il nome era sbagliato, ma puoi ancora prendere fino a 50 punti.'));
+    h('p', { class: 'hint' }, nomeGiusto ? '50 punti per il nome. Altri 50 se la posizioni con precisione.' : 'Il nome era sbagliato, ma puoi ancora prendere fino a 50 punti.'),
+    h('div', { class: 'row small' }, h('button', { class: 'ghost', onclick: () => answer({ ...skipped(q), nomeGiusto, points: nomeGiusto ? 50 : 0 }) }, 'Salta')));
   map.setTapHandler((p) => answer(scoreCapital(q, p, nomeGiusto)));
 }
 
@@ -289,32 +252,25 @@ function answer(a: Answer) {
 
   map.mark(c.id, 'target', false);
   map.mark(c.id, 'right');
-  if (a.tapped && a.tapped.id !== c.id && q.mode !== 'sagoma') map.mark(a.tapped.id, 'wrong');
+  if (a.tapped && a.tapped.id !== c.id) map.mark(a.tapped.id, 'wrong');
 
   let headline: string;
   if (q.mode === 'stato') {
     headline = a.correct ? 'Esatto!' : a.tapped ? `Quello è ${a.tapped.nome}` : 'Non è uno stato';
     if (!a.correct && a.tapPoint) map.pin(a.tapPoint, 'tap');
     map.focus(a.tapped && !a.correct ? [c.feature, a.tapped.feature] : [c.feature], 6);
-  } else if (q.mode === 'capitale') {
-    headline = a.points >= 95 ? 'Perfetto!' : a.correct ? 'Molto bene' : a.nomeGiusto ? 'Nome giusto, posizione lontana' : 'Da ripassare';
-    for (const city of c.capitale!.citta!) map.pin([city.lon, city.lat], 'capital', c.capitale!.nome_mostrato ?? city.nome);
-    map.pin(a.tapPoint!, 'tap', undefined, a.nearestCapital);
-    map.focusPoints([a.tapPoint!, ...c.capitale!.citta!.map((x) => [x.lon, x.lat] as [number, number])]);
   } else {
-    headline = a.correct ? 'Esatto!' : `Era ${c.nome}`;
-    panel.querySelectorAll<HTMLButtonElement>('.option').forEach((b) => {
-      b.disabled = true;
-      if (b.dataset.id === c.id) b.classList.add('right');
-      else if (b.dataset.id === a.tapped?.id) b.classList.add('wrong');
-    });
-    map.focus([c.feature], 5);
+    headline = a.saltata ? 'Domanda saltata' : a.points >= 95 ? 'Perfetto!' : a.correct ? 'Molto bene' : a.nomeGiusto ? 'Nome giusto, posizione lontana' : 'Da ripassare';
+    const cities = c.capitale!.citta!.map((x) => [x.lon, x.lat] as [number, number]);
+    for (const city of c.capitale!.citta!) map.pin([city.lon, city.lat], 'capital', c.capitale!.nome_mostrato ?? city.nome);
+    if (a.tapPoint) map.pin(a.tapPoint, 'tap', undefined, a.nearestCapital);
+    map.focusPoints(a.tapPoint ? [a.tapPoint, ...cities] : cities);
   }
   updateHud();
 
   const facts: (string | Node)[] = [];
   if (q.mode === 'stato' && !a.correct && a.km != null) facts.push(`Eri a ${formatKm(a.km)} dal confine.`);
-  if (q.mode === 'capitale') facts.push(`Nome ${a.nomeGiusto ? 'giusto' : 'sbagliato'} · distanza ${formatKm(a.km!)}.`);
+  if (q.mode === 'capitale' && a.km != null) facts.push(`Nome ${a.nomeGiusto ? 'giusto' : 'sbagliato'} · distanza ${formatKm(a.km)}.`);
   const capLine = c.capitale?.escludi ? 'Capitale: vedi nota' : `Capitale: ${capitalName(c)}`;
 
   const isLast = session.i === session.questions.length - 1;
@@ -325,8 +281,8 @@ function answer(a: Answer) {
     c.capitale?.nota && (q.mode === 'capitale' || c.capitale.escludi) ? h('p', { class: 'note' }, c.capitale.nota) : null,
     h('button', { class: 'primary', onclick: () => { if (isLast) finish(); else { session.i++; ask(); } } }, isLast ? 'Vedi il risultato' : 'Avanti'),
   );
-  if (q.mode === 'sagoma') panel.append(card);
-  else { panel.className = 'sheet answer'; panel.replaceChildren(card); }
+  panel.className = 'sheet answer';
+  panel.replaceChildren(card);
   card.querySelector<HTMLButtonElement>('button.primary')?.focus({ preventScroll: true });
 }
 

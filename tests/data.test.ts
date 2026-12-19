@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
-import { buildData, capitalPrimary } from '../src/data';
+import { buildData } from '../src/data';
 import { kmToCountry } from '../src/geo';
-import { dailyQuestions, letterTiles, makeQuestions, pool, scoreCapital, scoreState } from '../src/game';
+import { dailyQuestions, letterTiles, pool, scoreCapital, scoreState } from '../src/game';
 import { seeded } from '../src/rng';
 
 const read = (p: string) => JSON.parse(fs.readFileSync(new URL('../public/data/' + p, import.meta.url), 'utf8'));
@@ -78,19 +78,24 @@ describe('gioco', () => {
     expect(a.correct).toBe(false);
   });
 
-  it('capitali: le 4 opzioni sono capitali diverse e una è giusta', () => {
-    for (const q of makeQuestions(data, 'capitale', null, seeded(7))) {
-      const names = q.options!.map(capitalPrimary);
-      expect(new Set(names).size).toBe(4);
-      expect(q.options!.some((o) => o.id === q.country.id)).toBe(true);
-    }
-  });
-
   it('lettere: le tessere sono una permutazione del nome senza spazi', () => {
-    const { slots, tiles } = letterTiles("Città del Capo", seeded(3));
+    const { slots, tiles } = letterTiles("Città del Capo", seeded(3), false);
     expect(slots.filter((x) => x === null).length).toBe(tiles.length);
     expect([...tiles].sort().join('')).toBe([..."CITTÀDELCAPO"].sort().join(''));
     expect(slots[5]).toBe(' ');
+  });
+
+  it('lettere: nei nomi lunghi l\'iniziale di ogni parola è già al suo posto', () => {
+    const { slots } = letterTiles('Sri Jayawardenapura Kotte', seeded(3));
+    expect(slots[0]).toBe('S');
+    expect(slots[4]).toBe('J');
+    expect(slots[20]).toBe('K');
+    expect(slots[1]).toBe(null);
+  });
+
+  it('la sfida del giorno ha 3 stati e 2 capitali', () => {
+    const modes = dailyQuestions(data, '2026-12-19').map((q) => q.mode).sort();
+    expect(modes).toEqual(['capitale', 'capitale', 'stato', 'stato', 'stato']);
   });
 
   it('ogni stato giocabile ha la sua bandiera', () => {
@@ -109,12 +114,5 @@ describe('gioco', () => {
     expect(a).toEqual(b);
     expect(a).not.toEqual(c);
     expect(new Set(a.map((x) => x.slice(-3))).size).toBe(5);
-  });
-
-  it('le sagome hanno 4 opzioni diverse e una è giusta', () => {
-    for (const q of makeQuestions(data, 'sagoma', null, seeded(1))) {
-      expect(new Set(q.options!.map((o) => o.id)).size).toBe(4);
-      expect(q.options!.some((o) => o.id === q.country.id)).toBe(true);
-    }
   });
 });

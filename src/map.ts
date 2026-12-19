@@ -1,4 +1,4 @@
-import { geoGraticule10, geoNaturalEarth1, geoOrthographic, geoPath, geoContains, type GeoProjection } from 'd3-geo';
+import { geoGraticule10, geoNaturalEarth1, geoPath, geoContains, type GeoProjection } from 'd3-geo';
 import 'd3-transition';
 import { select, type Selection } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
@@ -230,20 +230,4 @@ export class MapView {
     const t = zoomIdentity.translate(...this.center()).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
     this.applyTransform(t, animate);
   }
-}
-
-/** Disegna la sagoma di uno stato da sola, con proiezione ortografica centrata (forma non distorta). */
-export function shapeSvg(c: Country, size: number, rotation: number): SVGSVGElement {
-  const proj = geoOrthographic().rotate([-c.centroid[0], -c.centroid[1]]).fitExtent([[12, 12], [size - 12, size - 12]], c.feature);
-  const p = geoPath(proj);
-  const svg = document.createElementNS(SVGNS, 'svg');
-  svg.setAttribute('viewBox', `0 0 ${size} ${size}`);
-  svg.setAttribute('class', 'shape');
-  const g = document.createElementNS(SVGNS, 'g');
-  g.setAttribute('transform', `rotate(${rotation} ${size / 2} ${size / 2})`);
-  const path = document.createElementNS(SVGNS, 'path');
-  path.setAttribute('d', p(c.feature) ?? '');
-  g.appendChild(path);
-  svg.appendChild(g);
-  return svg;
 }
